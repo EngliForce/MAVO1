@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self' about: https://www.youtube-nocookie.com; child-src 'self' about: https://www.youtube-nocookie.com; connect-src 'none'; font-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>EngliForce Academy: Mission 3 – The UK | Vocabulary Briefing</title>
+    <style>
+        :root {
+            --hero-purple-main: #c62828; /* Aangepast van paars naar oranje */
+            --hero-purple-dark: #b71c1c; /* Donkeroranje variant */
+            --hero-yellow: #ffb703;
+            --hero-cyan: #ff9b9b;
+            --dark-bg: #101010;
+            --hero-orange: #c62828;
+            --thumb-up: #4caf50;
+            --success-green: #2ecc71;
+        }
+        body {
+            font-family: 'Trebuchet MS', Arial, sans-serif, sans-serif;
+            background: radial-gradient(circle at center, #202020 0%, #080808 100%);
+            color: white;
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        header {
+            background: var(--hero-purple-main);
+            padding: 2.5rem 1rem;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            border-bottom: 5px solid var(--hero-yellow);
+        }
+        h1 { font-family: Impact, 'Arial Narrow', sans-serif, cursive; font-size: 3.5rem; letter-spacing: 3px; margin: 0; text-shadow: 4px 4px 0px var(--hero-purple-dark); }
+        h2 { font-family: Impact, 'Arial Narrow', sans-serif, cursive; color: var(--hero-yellow); font-size: 2.2rem; margin-top: 10px; margin-bottom: 20px; border-bottom: 2px solid rgba(255,255,255,0.1); display: inline-block; padding-bottom: 5px; }
+        h3 { color: var(--hero-cyan); font-family: Impact, 'Arial Narrow', sans-serif; font-size: 1.8rem; margin-top: 0;}
+        main { max-width: 1200px; margin: 20px auto; padding: 20px; text-align: center; }
+        .section-divider {
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--hero-cyan), transparent);
+            margin: 50px 0;
+            opacity: 0.8;
+            border-radius: 2px;
+            box-shadow: 0 0 15px var(--hero-cyan);
+        }
+        .briefing-box {
+            background: rgba(32,32,32,0.9);
+            border: 2px solid var(--hero-cyan);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            text-align: left;
+        }
+        .explanation-text {
+            font-size: 1.1rem; line-height: 1.6; margin-bottom: 25px;
+            border-left: 4px solid var(--hero-orange); padding-left: 20px;
+            background: rgba(198, 40, 40, 0.05); padding-top: 10px; padding-bottom: 10px;
+        }
+        .keyword { color: #ff9b9b; font-weight: 700; }
+        .toggle-container { display: flex; gap: 10px; justify-content: center; margin-bottom: 30px; flex-wrap: wrap; }
+        .btn-toggle {
+            background: var(--hero-purple-main); color: white; border: none;
+            padding: 10px 20px; border-radius: 50px; font-family: Impact, 'Arial Narrow', sans-serif, cursive;
+            font-size: 1.1rem; cursor: pointer; transition: 0.2s; border-bottom: 4px solid var(--hero-purple-dark);
+        }
+        .btn-toggle:hover { transform: translateY(-2px); background: var(--hero-cyan); color: var(--hero-purple-dark); }
+        .btn-video { background: var(--hero-orange); border-bottom-color: #b71c1c; }
+        .btn-video:hover { background: #ef7777; color: white; }
+
+        .table-container { overflow-x:auto; width: 100%; border-radius: 15px; background: #202020; overflow-y:hidden; margin-top: 20px; text-align: left; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: var(--hero-purple-main); padding: 15px; text-align: left; font-family: Impact, 'Arial Narrow', sans-serif; }
+        td { padding: 12px 15px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+        .content-section { display: none; animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* FLASHCARDS */
+        .controls { background: rgba(32,32,32,0.8); padding: 20px; border-radius: 15px; border: 1px solid var(--hero-cyan); display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; align-items: center; margin-bottom: 30px; }
+        .controls label { font-family: Impact, 'Arial Narrow', sans-serif; font-size: 1.1rem; color: var(--hero-cyan); display: flex; align-items: center; gap: 5px; cursor: pointer; }
+        .flashcards-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; margin-top: 20px; min-height: 300px; }
+        
+        .card { width: 280px; height: 260px; perspective: 1000px; position: relative; transition: transform 0.4s, opacity 0.4s; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; cursor: pointer; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; border: 4px solid var(--hero-cyan); }
+        .card-front { background: var(--hero-purple-dark); color: white; font-size: 1.8rem; font-family: Impact, 'Arial Narrow', sans-serif; transition: border-color 0.3s, box-shadow 0.3s; }
+        .card-back { background: var(--hero-yellow); color: var(--dark-bg); transform: rotateY(180deg); font-size: 1.6rem; font-family: Impact, 'Arial Narrow', sans-serif; }
+        
+        /* Bekend Status */
+        .known-btn {
+            margin-top: 15px;
+            background: rgba(0,0,0,0.1);
+            color: var(--dark-bg);
+            border: 2px solid var(--dark-bg);
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-family: 'Trebuchet MS', Arial, sans-serif, sans-serif;
+            font-weight: bold;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .known-btn:hover { background: rgba(0,0,0,0.2); transform: scale(1.05); }
+        .card.is-known .card-front { border-color: var(--success-green); box-shadow: 0 0 15px rgba(46, 204, 113, 0.6); }
+
+        .card-example { font-family: 'Trebuchet MS', Arial, sans-serif, sans-serif; font-size: 0.85rem; margin-top: 10px; font-style: italic; color: rgba(255,255,255,0.8); backface-visibility: hidden; }
+        .card-back .card-example { color: rgba(0,0,0,0.7); }
+
+        /* PICKLE GRID */
+        .pickle-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; margin-top: 20px; }
+        .mission-card { background: #202020; border: 3px solid #3b3b3b; border-radius: 20px; padding: 25px; text-align: center; cursor: pointer; transition: 0.3s; width: 220px; display: flex; flex-direction: column; justify-content: space-between; }
+        .mission-card:hover { border-color: var(--hero-yellow); transform: translateY(-5px); }
+        .mission-card .title { font-family: Impact, 'Arial Narrow', sans-serif; font-size: 1.5rem; color: var(--hero-yellow); margin: 5px 0; }
+        .like-btn { background: rgba(255, 255, 255, 0.05); border: 2px solid var(--hero-cyan); border-radius: 10px; color: white; padding: 8px; margin-top: 15px; cursor: pointer; transition: 0.3s; font-family: 'Trebuchet MS', Arial, sans-serif, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .like-btn.liked { background: var(--thumb-up); border-color: white; }
+
+        /* EFFECTS */
+        .flash-effect { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; opacity: 0; pointer-events: none; z-index: 1999; }
+        .boom-text { position: fixed; pointer-events: none; font-family: Impact, 'Arial Narrow', sans-serif, cursive; color: var(--hero-yellow); font-size: 4rem; z-index: 2001; text-shadow: 3px 3px 0px #000; animation: boomAnim 0.6s ease-out forwards; }
+        @keyframes boomAnim { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+        .shake { animation: shake 0.2s ease-in-out; }
+        @keyframes shake { 0%, 100% { transform: translate(0,0); } 25% { transform: translate(-5px, 5px); } 50% { transform: translate(5px, -5px); } }
+        footer { text-align: center; padding: 40px; color: rgba(255,255,255,0.5); font-size: 0.9rem; }
+    
+.country-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.country-card{display:flex;flex-direction:column;gap:8px;padding:12px;background:#202020;border:2px solid #525252;border-radius:12px}
+.country-card a{text-decoration:none;display:block}.country-card .country-achieved{background:#3b3b3b;font-size:.95rem}
+.country-card.done{border-color:#ff8585}.country-card.done .country-achieved{background:#b71c1c}
+.country-card.done .country-achieved::before{content:'✓ '}
+@media(max-width:600px){.country-links{grid-template-columns:1fr}}
+</style>
+<style>html{overflow-x:hidden;overflow-y:auto} body{overflow-y:visible} .back-to-vocab{display:block;margin:20px auto 10px} @media(max-width:650px){ header h1{font-size:clamp(1.7rem,7vw,2.5rem);letter-spacing:1px} main,.container{padding:12px} .briefing-box{padding:18px} .mission-card{width:min(100%,250px)} .exercise-grid{grid-template-columns:1fr} .toggle-container{gap:8px} .language-select{flex-wrap:wrap;border-radius:16px} } </style>
+<style>
+#vocab-page.hidden-page {display:none !important;}
+.pickle-page {display:none;width:100%;height:800px;min-height:800px;border:0;overflow:hidden;background:#080808;}
+.pickle-page.active {display:block;}
+</style>
+<style id="engliforce-readable-type-v2">
+/* Grotere, beter leesbare letters: alleen typografie; kleuren, navigatie en YouTube ongewijzigd. */
+#vocab-page { font-size: 19px; line-height: 1.5; }
+#vocab-page header p { font-size: 1.35rem; }
+#vocab-page .explanation-text { font-size: 1.25rem; line-height: 1.65; }
+#vocab-page .toggle-container .btn-toggle { font-size: 1.3rem; padding: 12px 24px; }
+#vocab-page .content-section table { font-size: 1.2rem; line-height: 1.45; }
+#vocab-page .content-section th { font-size: 1.3rem; padding: 16px 18px; }
+#vocab-page .content-section td { font-size: 1.2rem; padding: 14px 18px; }
+#vocab-page .content-section td small { font-size: 0.95em; line-height: 1.5; }
+#vocab-page .controls label { font-size: 1.24rem; }
+#vocab-page .controls select { font-size: 1.08rem; padding: 5px 7px; }
+#vocab-page .controls .btn-toggle { font-size: 1.06rem !important; }
+#vocab-page .card { width: 300px; height: 285px; }
+#vocab-page .card-front { font-size: 2rem; }
+#vocab-page .card-back { font-size: 1.85rem; }
+#vocab-page .card-example { font-size: 1rem; line-height: 1.4; }
+#vocab-page .known-btn { font-size: 1rem; }
+#vocab-page .mission-card .title { font-size: 1.88rem; }
+#vocab-page .mission-card p { font-size: 1.18rem; line-height: 1.4; }
+#vocab-page .like-btn { font-size: 1.12rem; }
+#vocab-page footer { font-size: 1.05rem; }
+
+@media (max-width: 650px) {
+  #vocab-page { font-size: 18px; }
+  #vocab-page .explanation-text { font-size: 1.12rem; }
+  #vocab-page .toggle-container .btn-toggle { font-size: 1.12rem; padding: 10px 16px; }
+  #vocab-page .content-section th { font-size: 1.1rem; padding: 13px 12px; }
+  #vocab-page .content-section td { font-size: 1.09rem; padding: 12px; overflow-wrap:anywhere; }
+  #vocab-page .card { width: min(100%, 320px); height: 270px; }
+  #vocab-page .card-front { font-size: 1.85rem; }
+  #vocab-page .card-back { font-size: 1.75rem; }
+  #vocab-page .controls { gap: 12px; }
+  #vocab-page .mission-card { width: min(100%, 270px); }
+}
+</style>
+
+<style id="theme2-review-style">
+/* Keuzeschuifjes: geen extra scripts, geen externe diensten. */
+.theme-selector{max-width:1000px;margin:0 auto 32px;padding:20px 22px;background:#202020;border:2px solid #c62828;border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.theme-selector-heading{margin:0 0 14px;text-align:center;font-size:1.3rem;font-weight:700;color:#fff}
+.theme-toggle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.theme-switch{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:66px;padding:11px 16px;background:#161616;border:2px solid #4c4c4c;border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s;user-select:none}
+.theme-switch[data-selected="true"]{border-color:#ff9b9b;background:#113826}
+.theme-switch:focus-within{outline:3px solid #ffb703;outline-offset:2px}
+.theme-switch-name{font-size:1.16rem;line-height:1.35;font-weight:700;color:#f8fafc;flex:1}
+.theme-switch input{appearance:none;-webkit-appearance:none;box-sizing:border-box;position:relative;margin:0;flex:none;width:53px;height:30px;border-radius:99px;background:#5c5c5c;border:2px solid #b0b0b0;cursor:pointer;transition:background .2s,border-color .2s}
+.theme-switch input:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:transform .2s}
+.theme-switch input:checked{background:#c62828;border-color:#ff9b9b}
+.theme-switch input:checked:before{transform:translateX(22px)}
+.theme-selection-count{margin:14px 0 0;text-align:center;color:#d3f0da;font-size:1.08rem;font-weight:700}
+.theme-selection-tip{margin:6px 0 0;text-align:center;color:#d0d0d0;font-size:.97rem}
+#vocab-page .theme-header-row td{background:#244c43;color:#ffdc72;font-size:1.22rem;font-weight:bold;letter-spacing:.25px;padding:13px 18px}
+#vocab-page .table-container{overflow-x:auto}
+#vocab-page .content-section table{min-width:450px}
+#vocab-page #context-list .table-container table{min-width:520px}
+#vocab-page #context-table-body small{display:block;margin-top:5px}
+#vocab-page .controls{text-align:center}
+@media(max-width:650px){
+  .theme-selector{padding:14px 12px}
+  .theme-toggle-grid{grid-template-columns:1fr;gap:9px}
+  .theme-switch{min-height:58px;padding:9px 13px}
+  .theme-switch-name{font-size:1.08rem}
+  #vocab-page .content-section table{min-width:0}
+  #vocab-page #context-list .table-container table{min-width:0}
+  #vocab-page .theme-header-row td{font-size:1.08rem}
+}
+
+/* Video: dezelfde groen/donkere EngliForce-stijl; iframes worden pas na klik toegevoegd. */
+#vocab-page .video-privacy-notice {font-size:1.15rem;line-height:1.55;max-width:960px;margin:0 auto 24px;text-align:left;}
+#vocab-page .theme-video-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:start;text-align:left;}
+#vocab-page .theme-video-card {background:#202020;border:2px solid #ff9b9b;border-radius:18px;padding:22px;min-width:0;}
+#vocab-page .theme-video-card h4 {font-size:1.4rem;margin:0 0 14px;color:var(--hero-yellow);}
+#vocab-page .video-activate {font-size:1.2rem;padding:12px 22px;}
+#vocab-page .video-frame-shell {position:relative;width:100%;aspect-ratio:16/9;border:4px solid #c62828;border-radius:12px;overflow:hidden;box-sizing:border-box;margin-top:16px;}
+#vocab-page .video-frame-shell iframe {position:absolute;inset:0;width:100%;height:100%;border:0;}
+#vocab-page .video-fallback {font-size:1.02rem;line-height:1.45;margin:12px 0 0;}
+#vocab-page .video-fallback a {color:var(--hero-yellow);text-decoration:underline;}
+@media(max-width:650px){#vocab-page .video-privacy-notice{font-size:1.06rem;}#vocab-page .theme-video-card{padding:14px;}}
+</style>
+
+<style>
+/* Zelfde terugnavigatie als bij de Mission 3 Grammar Briefings. */
+.ef-mission-back-nav { display:flex; justify-content:center; align-items:center; max-width:1200px; margin:12px auto 25px; padding:0 16px; }
+.ef-mission-back-link { display:inline-flex; align-items:center; justify-content:center; gap:8px; max-width:100%; padding:13px 24px; background:#b71c1c; color:#fff !important; border:2px solid #ff9b9b; border-bottom:5px solid #246829; border-radius:50px; text-decoration:none !important; font-family:'Trebuchet MS',Arial,sans-serif; font-size:1.06rem; font-weight:800; letter-spacing:.35px; line-height:1.25; text-align:center; box-shadow:0 5px 17px rgba(0,0,0,.32); transition:transform .16s ease,background .16s ease; }
+.ef-mission-back-link:hover { background:#c62828; transform:translateY(-2px); }
+.ef-mission-back-link:focus-visible { outline:3px solid #ffb703; outline-offset:3px; }
+@media(max-width:530px) { .ef-mission-back-link { font-size:.96rem; padding:12px 17px; width:100%; max-width:400px; } }
+</style>
+<style id="ef-mission3-dark-theme">
+/* EngliForce Academy · Mission 3 — red on charcoal */
+:root{color-scheme:dark;--dark-bg:#101010;--card-bg:#202020;--card-border:#3b3b3b;--card-bg-done:#080808}
+html{background:#080808}
+body{background:radial-gradient(ellipse at 50% 20%,#202020 0%,#080808 78%);color:#f5f5f5}
+::selection{background:#b71c1c;color:white}
+</style>
+</head>
+<body>
+<div id="vocab-page">
+
+<div class="flash-effect" id="flash"></div>
+<header>
+    <h1>ENGLIFORCE ACADEMY</h1>
+    <p>MISSION 3: THE UK</p>
+</header>
+
+<nav class="ef-mission-back-nav" aria-label="Terug naar Mission 3">
+  <a class="ef-mission-back-link" href="m1t3_theme_3.html">← TERUG NAAR MISSION 3</a>
+</nav>
+
+<main>
+    <section class="briefing-box">
+        <h2>🚨 MISSION: VOCABULARY BRIEFING</h2>
+        <div class="explanation-text">
+            Kies zelf welke woordenlijsten van Mission 3 je wilt oefenen: <strong>England, Wales, Scotland</strong> en <strong>Northern Ireland</strong>. Bekijk de woorden en contextzinnen, leer met flashcards en speel de drie type-Pickles.
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <div class="toggle-container">
+        <button class="btn-toggle" onclick="showSection(event, 'vocab-list', 'ZAP!')">Lijst</button>
+        <button class="btn-toggle" onclick="showSection(event, 'context-list', 'KA-POW!')">Context</button>
+        <button class="btn-toggle" onclick="showSection(event, 'flashcards-section', 'BOOST!')">Flashcards</button>
+        <button class="btn-toggle btn-video" onclick="showSection(event, 'video-section', 'BOOM!')">Video</button>
+    </div>
+
+
+    <section class="theme-selector" aria-labelledby="theme-choice-heading">
+        <h2 id="theme-choice-heading" class="theme-selector-heading">Welke woordenlijsten wil je oefenen?</h2>
+        <div class="theme-toggle-grid" role="group" aria-label="Kies één of meer woordenlijsten">
+            <label class="theme-switch" data-selected="true"><span class="theme-switch-name">💂 3.1 England</span><input type="checkbox" role="switch" data-theme="england" checked onchange="changeThemeToggle(this)" aria-label="England oefenen"></label>
+            <label class="theme-switch" data-selected="true"><span class="theme-switch-name">🐉 3.2 Wales</span><input type="checkbox" role="switch" data-theme="wales" checked onchange="changeThemeToggle(this)" aria-label="Wales oefenen"></label>
+            <label class="theme-switch" data-selected="true"><span class="theme-switch-name">🏰 3.3 Scotland</span><input type="checkbox" role="switch" data-theme="scotland" checked onchange="changeThemeToggle(this)" aria-label="Scotland oefenen"></label>
+            <label class="theme-switch" data-selected="true"><span class="theme-switch-name">☘️ 3.4 Northern Ireland</span><input type="checkbox" role="switch" data-theme="northernireland" checked onchange="changeThemeToggle(this)" aria-label="Northern Ireland oefenen"></label>
+        </div>
+        <p id="selected-count" class="theme-selection-count" role="status" aria-live="polite">4 lijsten geselecteerd · 60 woorden</p>
+        <p class="theme-selection-tip">Zet de schuifjes aan of uit. Je keuze geldt ook voor alle drie de Pickles.</p>
+    </section>
+
+    <div id="vocab-list" class="content-section" style="display: block;">
+        <h3>Tactisch Overzicht</h3>
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Engels</th><th>Nederlands</th></tr></thead>
+                <tbody id="vocab-table-body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="context-list" class="content-section">
+        <h3>Action Lab (Zinnen)</h3>
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Woord</th><th>Zin</th></tr></thead>
+                <tbody id="context-table-body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="flashcards-section" class="content-section">
+        <h3>Flashcard Simulator</h3>
+        <div class="controls">
+            <label>Aantal: 
+                <select id="card-count" onchange="generateCards()">
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="15" selected>15</option>
+                    <option value="30">30</option>
+                    <option value="60">Alle beschikbare woorden</option>
+                </select>
+            </label>
+            <label><input type="checkbox" id="show-examples" onchange="generateCards()"> Voorbeelden</label>
+            <label><input type="checkbox" id="reverse-cards" onchange="generateCards()"> NL → EN</label>
+            <label style="color: var(--success-green);"><input type="checkbox" id="hide-known" onchange="generateCards()"> Verberg gekende woorden</label>
+            <button class="btn-toggle" onclick="resetKnown()" style="padding: 5px 10px; font-size: 0.8rem; background: #444;">Reset voortgang</button>
+            <button class="btn-toggle btn-action" onclick="generateCards()">Husselen 🔄</button>
+        </div>
+        <div class="flashcards-container" id="flashcards-container"></div>
+    </div>
+
+    <div id="video-section" class="content-section" aria-labelledby="video-section-title">
+        <h3 id="video-section-title">🎬 Uitspraak Training</h3>
+        <div class="briefing-box video-privacy-notice">
+            <strong>Privacy:</strong> De video's worden <strong>niet automatisch geladen</strong>.
+            Pas als je voor een video op <strong>Video starten</strong> klikt, maakt je browser
+            verbinding met YouTube. YouTube kan daarbij gegevens verwerken. We gebruiken
+            <strong>youtube-nocookie.com</strong>, maar dit sluit gegevensverwerking door YouTube niet volledig uit.
+        </div>
+        <div id="theme-video-list" class="theme-video-list" aria-live="polite"></div>
+    </div>
+    <div class="section-divider"></div>
+
+    <h2>⚔️ PICKLE MISSIONS</h2>
+    <div class="pickle-grid">
+        <div class="mission-card" onclick="openPickle(event, 'pickle1', 'CRUNCH!')">
+            <div><div class="title">🧩 Pickle 1</div><p>Word Typing • <span class="selected-words-count">60</span> woorden</p></div>
+            <button class="like-btn" onclick="toggleLike(event, this)">🏆 ACHIEVED</button>
+        </div>
+        <div class="mission-card" onclick="openPickle(event, 'pickle2', 'SQUASH!')">
+            <div><div class="title">🧠 Pickle 2</div><p>Missing Words • <span class="selected-words-count">60</span> woorden</p></div>
+            <button class="like-btn" onclick="toggleLike(event, this)">🏆 ACHIEVED</button>
+        </div>
+        <div class="mission-card" onclick="openPickle(event, 'pickle3', 'KABOOM!')">
+            <div><div class="title">🔎 Pickle 3</div><p>Vocab Detective • <span class="selected-words-count">60</span> woorden</p></div>
+            <button class="like-btn" onclick="toggleLike(event, this)">🏆 ACHIEVED</button>
+        </div>
+    </div>
+<div class="section-divider"></div>
+<section class="briefing-box" aria-label="Oorspronkelijke lespagina's">
+<h2>🌍 COUNTRY MISSIONS</h2>
+<p>Open de lespagina van een land voor de oorspronkelijke oefeningen en alle Super Pickles.</p>
+<div class="country-links"><div class="country-card" id="t3v1"><a class="btn-toggle" href="m1t3_vocab_3_1_england.html">💂 3.1 England</a><button type="button" class="country-achieved btn-toggle" data-id="t3v1" aria-pressed="false">ACHIEVED</button></div><div class="country-card" id="t3v2"><a class="btn-toggle" href="m1t3_vocab_3_2_wales.html">🐉 3.2 Wales</a><button type="button" class="country-achieved btn-toggle" data-id="t3v2" aria-pressed="false">ACHIEVED</button></div><div class="country-card" id="t3v3"><a class="btn-toggle" href="m1t3_vocab_3_3_scotland.html">🏰 3.3 Scotland</a><button type="button" class="country-achieved btn-toggle" data-id="t3v3" aria-pressed="false">ACHIEVED</button></div><div class="country-card" id="t3v4"><a class="btn-toggle" href="m1t3_vocab_3_4_northern_ireland.html">☘️ 3.4 Northern Ireland</a><button type="button" class="country-achieved btn-toggle" data-id="t3v4" aria-pressed="false">ACHIEVED</button></div></div></section>
+</main>
+
+<nav class="ef-mission-back-nav" aria-label="Terug naar Mission 3">
+  <a class="ef-mission-back-link" href="m1t3_theme_3.html">← TERUG NAAR MISSION 3</a>
+</nav>
+
+<footer><p>&copy; 2026 EngliForce: Make English Your Superpower!</p></footer>
+</div>
+
+<iframe id="frame-pickle1" class="pickle-page" title="Pickle 1: Word Typing" scrolling="no"></iframe>
+<iframe id="frame-pickle2" class="pickle-page" title="Pickle 2: Missing Words" scrolling="no"></iframe>
+<iframe id="frame-pickle3" class="pickle-page" title="Pickle 3: Vocab Detective" scrolling="no"></iframe>
+
+
+<script>
+    /* Theme 3: 60 afgesproken leerwoorden uit de vier subthema’s. */
+    const flashcardsData = [{"en":"complicated","nl":"ingewikkeld","exEN":"This topic is very complicated.","exNL":"Dit onderwerp is heel ingewikkeld.","highlight":"complicated","theme":"england"},{"en":"country","nl":"land","exEN":"France is a beautiful country.","exNL":"Frankrijk is een mooi land.","highlight":"country","theme":"england"},{"en":"difficult","nl":"moeilijk","exEN":"This test is difficult.","exNL":"Deze toets is moeilijk.","highlight":"difficult","theme":"england"},{"en":"exactly","nl":"precies","exEN":"That’s exactly what I meant.","exNL":"Dat is precies wat ik bedoelde.","highlight":"exactly","theme":"england"},{"en":"government","nl":"regering","exEN":"The government made a new law.","exNL":"De regering maakte een nieuwe wet.","highlight":"government","theme":"england"},{"en":"island","nl":"eiland","exEN":"They live on a small island.","exNL":"Ze wonen op een klein eiland.","highlight":"island","theme":"england"},{"en":"local","nl":"lokaal / plaatselijk","exEN":"We bought local food.","exNL":"We kochten lokaal eten.","highlight":"local","theme":"england"},{"en":"nation","nl":"natie / land","exEN":"Our nation is celebrating today.","exNL":"Onze natie viert feest vandaag.","highlight":"nation","theme":"england"},{"en":"state","nl":"staat","exEN":"California is a large state.","exNL":"Californië is een grote staat.","highlight":"state","theme":"england"},{"en":"United Kingdom (UK)","nl":"Verenigd Koninkrijk","exEN":"London is in the UK.","exNL":"Londen ligt in het Verenigd Koninkrijk.","highlight":"UK","theme":"england"},{"en":"Great Britain (GB)","nl":"Groot Brittannië","exEN":"Great Britain includes Scotland.","exNL":"Groot Brittannië omvat Schotland.","highlight":"Great Britain","theme":"england"},{"en":"remember (to)","nl":"onthouden","exEN":"Remember what you have learnt.","exNL":"Onthoud wat je geleerd hebt.","highlight":"Remember","theme":"england"},{"en":"explain (to)","nl":"uitleggen","exEN":"Please explain it again.","exNL":"Leg het alsjeblieft nog eens uit.","highlight":"explain","theme":"england"},{"en":"arrive (to)","nl":"aankomen","exEN":"They arrived late.","exNL":"Ze kwamen laat aan.","highlight":"arrived","theme":"england"},{"en":"travel (to)","nl":"reizen","exEN":"They love to travel abroad.","exNL":"Ze reizen graag naar het buitenland.","highlight":"travel","theme":"england"},{"en":"landscape","nl":"landschap","exEN":"The landscape is beautiful.","exNL":"Het landschap is prachtig.","highlight":"landscape","theme":"wales"},{"en":"valley","nl":"vallei / dal","exEN":"The valley is between two hills.","exNL":"De vallei ligt tussen twee heuvels.","highlight":"valley","theme":"wales"},{"en":"coastline","nl":"kustlijn / kust","exEN":"The coastline is long and rocky.","exNL":"De kustlijn is lang en rotsachtig.","highlight":"coastline","theme":"wales"},{"en":"farmer","nl":"boer","exEN":"The farmer works on the land.","exNL":"De boer werkt op het land.","highlight":"farmer","theme":"wales"},{"en":"Roman","nl":"Romein","exEN":"The Romans built many roads.","exNL":"De Romeinen bouwden veel wegen.","highlight":"Romans","theme":"wales"},{"en":"army","nl":"leger","exEN":"The army marched into the city.","exNL":"Het leger marcheerde de stad binnen.","highlight":"army","theme":"wales"},{"en":"fort","nl":"fort / vesting","exEN":"They defended the fort bravely.","exNL":"Ze verdedigden het fort dapper.","highlight":"fort","theme":"wales"},{"en":"tradition","nl":"traditie","exEN":"It is a family tradition.","exNL":"Het is een familietraditie.","highlight":"tradition","theme":"wales"},{"en":"symbol","nl":"symbool","exEN":"The dragon is a symbol of Wales.","exNL":"De draak is een symbool van Wales.","highlight":"symbol","theme":"wales"},{"en":"dragon","nl":"draak","exEN":"The dragon flies over the castle.","exNL":"De draak vliegt over het kasteel.","highlight":"dragon","theme":"wales"},{"en":"castle","nl":"kasteel","exEN":"They visited an old castle.","exNL":"Ze bezochten een oud kasteel.","highlight":"castle","theme":"wales"},{"en":"king","nl":"koning","exEN":"The king gave a speech.","exNL":"De koning hield een toespraak.","highlight":"king","theme":"wales"},{"en":"prince","nl":"prins","exEN":"The prince rode a white horse.","exNL":"De prins reed op een wit paard.","highlight":"prince","theme":"wales"},{"en":"battle","nl":"slag / gevecht","exEN":"The battle lasted for hours.","exNL":"De slag duurde uren.","highlight":"battle","theme":"wales"},{"en":"survive","nl":"overleven","exEN":"They survived the storm.","exNL":"Ze overleefden de storm.","highlight":"survived","theme":"wales"},{"en":"history","nl":"geschiedenis","exEN":"Scotland has a long and interesting history.","exNL":"Schotland heeft een lange en interessante geschiedenis.","highlight":"history","theme":"scotland"},{"en":"country","nl":"land","exEN":"Scotland is a beautiful country in the UK.","exNL":"Schotland is een prachtig land in het VK.","highlight":"country","theme":"scotland"},{"en":"brave","nl":"dapper","exEN":"The brave warrior protected his people.","exNL":"De dappere krijger beschermde zijn volk.","highlight":"brave","theme":"scotland"},{"en":"tribe","nl":"stam","exEN":"Long ago, each tribe had its own leader.","exNL":"Lang geleden had elke stam zijn eigen leider.","highlight":"tribe","theme":"scotland"},{"en":"castle","nl":"kasteel","exEN":"We visited a famous castle in Scotland.","exNL":"We bezochten een beroemd kasteel in Schotland.","highlight":"castle","theme":"scotland"},{"en":"king","nl":"koning","exEN":"The king lived in a large castle.","exNL":"De koning woonde in een groot kasteel.","highlight":"king","theme":"scotland"},{"en":"war","nl":"oorlog","exEN":"The war changed the country forever.","exNL":"De oorlog veranderde het land voorgoed.","highlight":"war","theme":"scotland"},{"en":"freedom","nl":"vrijheid","exEN":"Many people fought for freedom.","exNL":"Veel mensen vochten voor vrijheid.","highlight":"freedom","theme":"scotland"},{"en":"hero","nl":"held","exEN":"The hero helped the village in danger.","exNL":"De held hielp het dorp in gevaar.","highlight":"hero","theme":"scotland"},{"en":"culture","nl":"cultuur","exEN":"Scottish culture includes music and traditions.","exNL":"De Schotse cultuur bevat muziek en tradities.","highlight":"culture","theme":"scotland"},{"en":"heritage","nl":"erfgoed","exEN":"They are proud of their heritage.","exNL":"Ze zijn trots op hun erfgoed.","highlight":"heritage","theme":"scotland"},{"en":"soldier","nl":"soldaat","exEN":"The soldier marched with his team.","exNL":"De soldaat marcheerde met zijn team.","highlight":"soldier","theme":"scotland"},{"en":"village","nl":"dorp","exEN":"The village is small but friendly.","exNL":"Het dorp is klein maar vriendelijk.","highlight":"village","theme":"scotland"},{"en":"capital city","nl":"hoofdstad","exEN":"Edinburgh is Scotland’s capital city.","exNL":"Edinburgh is de hoofdstad van Schotland.","highlight":"capital city","theme":"scotland"},{"en":"future","nl":"toekomst","exEN":"We hope for a bright future.","exNL":"We hopen op een mooie toekomst.","highlight":"future","theme":"scotland"},{"en":"leader","nl":"leider","exEN":"A good leader listens to all sides.","exNL":"Een goede leider luistert naar alle kanten.","highlight":"leader","theme":"northernireland"},{"en":"race","nl":"wedstrijd","exEN":"The race started near the town and ended by the sea.","exNL":"De wedstrijd begon bij het stadje en eindigde bij de zee.","highlight":"race","theme":"northernireland"},{"en":"shore","nl":"kust / oever","exEN":"We walked along the shore and watched the waves.","exNL":"We liepen langs de kust / oever en keken naar de golven.","highlight":"shore","theme":"northernireland"},{"en":"sacrifice","nl":"offer","exEN":"Some people made a sacrifice to protect their community.","exNL":"Sommige mensen brachten een offer om hun gemeenschap te beschermen.","highlight":"sacrifice","theme":"northernireland"},{"en":"pain","nl":"pijn","exEN":"The conflict caused a lot of pain for many families.","exNL":"Het conflict veroorzaakte veel pijn voor veel families.","highlight":"pain","theme":"northernireland"},{"en":"legend","nl":"legende","exEN":"There is a legend about a ship lost at sea.","exNL":"Er is een legende over een schip dat op zee verdween.","highlight":"legend","theme":"northernireland"},{"en":"identity","nl":"identiteit","exEN":"For many people, identity is connected to history and culture.","exNL":"Voor veel mensen is identiteit verbonden met geschiedenis en cultuur.","highlight":"identity","theme":"northernireland"},{"en":"flag","nl":"vlag","exEN":"The flag can be a powerful symbol.","exNL":"De vlag kan een krachtig symbool zijn.","highlight":"flag","theme":"northernireland"},{"en":"choice","nl":"keuze","exEN":"It was a difficult choice, but we decided together.","exNL":"Het was een moeilijke keuze, maar we besloten samen.","highlight":"choice","theme":"northernireland"},{"en":"protect","nl":"beschermen","exEN":"People want to protect what is important to them.","exNL":"Mensen willen beschermen wat belangrijk voor hen is.","highlight":"protect","theme":"northernireland"},{"en":"generation","nl":"generatie","exEN":"Each generation learns the story in a different way.","exNL":"Elke generatie leert het verhaal op een andere manier.","highlight":"generation","theme":"northernireland"},{"en":"land","nl":"land","exEN":"This land has a long and complicated history.","exNL":"Dit land heeft een lange en ingewikkelde geschiedenis.","highlight":"land","theme":"northernireland"},{"en":"sea","nl":"zee","exEN":"The sea around Northern Ireland can be rough.","exNL":"De zee rond Noord-Ierland kan wild zijn.","highlight":"sea","theme":"northernireland"},{"en":"winner","nl":"winnaar","exEN":"The winner held the trophy and smiled.","exNL":"De winnaar hield de beker vast en glimlachte.","highlight":"winner","theme":"northernireland"},{"en":"rule","nl":"regel","exEN":"There is a rule: be respectful when talking about symbols.","exNL":"Er is een regel: wees respectvol wanneer je over symbolen praat.","highlight":"rule","theme":"northernireland"}];
+
+    let knownWords = []; try { knownWords = JSON.parse(localStorage.getItem('engliforce_theme3_review_known') || '[]'); } catch (_) {}
+
+    const themeTitles = {"england":"3.1: England","wales":"3.2: Wales","scotland":"3.3: Scotland","northernireland":"3.4: Northern Ireland"};
+    const orderedThemes = ["england","wales","scotland","northernireland"];
+    function getSelectedThemes() {
+        return [...document.querySelectorAll('.theme-switch input[data-theme]:checked')].map(input => input.dataset.theme);
+    }
+    function getFilteredData() {
+        const active = new Set(getSelectedThemes());
+        return flashcardsData.filter(item => active.has(item.theme));
+    }
+    function updateSelectionSummary(message) {
+        const selected=getSelectedThemes();
+        const amount=selected.length*15;
+        document.getElementById('selected-count').textContent=message || `${selected.length} ${selected.length===1?'lijst':'lijsten'} geselecteerd · ${amount} woorden`;
+        document.querySelectorAll('.selected-words-count').forEach(el=>el.textContent=amount);
+        document.querySelectorAll('.theme-switch').forEach(el=>el.dataset.selected=el.querySelector('input').checked?'true':'false');
+    }
+    function changeThemeToggle(control) {
+        if(getSelectedThemes().length===0) {
+            control.checked=true;
+            updateSelectionSummary('Kies minimaal één woordenlijst om te oefenen.');
+            return;
+        }
+        updateSelectionSummary();
+        renderLists(); generateCards();
+        renderVideoChoices();
+        if(typeof window.notifyPickleSelections==='function')window.notifyPickleSelections();
+    }
+    function renderLists() {
+        const vBody = document.getElementById('vocab-table-body');
+        const cBody = document.getElementById('context-table-body');
+        vBody.replaceChildren(); cBody.replaceChildren();
+        let lastTheme = '';
+        for (const item of getFilteredData()) {
+            if (item.theme !== lastTheme) {
+                lastTheme = item.theme;
+                for (const body of [vBody,cBody]) {
+                    const tr = document.createElement('tr');
+                    tr.className = 'theme-header-row';
+                    const td = document.createElement('td');
+                    td.colSpan = 2; td.textContent = 'VOCAB ' + themeTitles[item.theme];
+                    tr.appendChild(td); body.appendChild(tr);
+                }
+            }
+            const row = document.createElement('tr');
+            for (const value of [item.en,item.nl]) {
+                const td=document.createElement('td'); td.textContent=value; row.appendChild(td);
+            }
+            vBody.appendChild(row);
+            const contextRow=document.createElement('tr');
+            const wordCell=document.createElement('td');wordCell.textContent=item.en;
+            const contextCell=document.createElement('td');
+            const englishLine=document.createElement('div');
+            const term=item.highlight || item.en.replace(/^(to |a |an )/,'');
+            const lower=item.exEN.toLowerCase(), at=lower.indexOf(term.toLowerCase());
+            if(at>=0) {
+                englishLine.append(document.createTextNode(item.exEN.slice(0,at)));
+                const highlighted=document.createElement('span');
+                highlighted.className='keyword'; highlighted.textContent=item.exEN.slice(at,at+term.length);
+                englishLine.append(highlighted,document.createTextNode(item.exEN.slice(at+term.length)));
+            } else englishLine.textContent=item.exEN;
+            const dutchLine=document.createElement('small');
+            dutchLine.style.opacity='0.8'; dutchLine.textContent=item.exNL;
+            contextCell.append(englishLine,dutchLine);
+            contextRow.append(wordCell,contextCell); cBody.appendChild(contextRow);
+        }
+    }
+    function init() { updateSelectionSummary(); renderLists(); generateCards(); }
+
+    function generateCards() {
+        const container = document.getElementById('flashcards-container');
+        const countSelect = document.getElementById('card-count');
+        const count = countSelect.value === "60" ? getFilteredData().length : parseInt(countSelect.value,10);
+        const showEx = document.getElementById('show-examples').checked;
+        const reversed = document.getElementById('reverse-cards').checked;
+        const hideKnown = document.getElementById('hide-known').checked;
+        
+        container.innerHTML = '';
+        
+        let filteredData = [...getFilteredData()];
+        if (hideKnown) {
+            filteredData = filteredData.filter(word => !knownWords.includes(word.theme+'|'+word.en));
+        }
+
+        let data = filteredData.sort(() => 0.5 - Math.random()).slice(0, count);
+        
+        if (data.length === 0 && hideKnown) {
+            container.innerHTML = "<p style='font-family:Impact,Arial,sans-serif; font-size:1.5rem; color:var(--hero-yellow);'>Missie volbracht! Geen ongekende woorden meer in deze selectie.</p>";
+            return;
+        }
+
+        data.forEach(word => {
+            const isKnown = knownWords.includes(word.theme+'|'+word.en);
+            const cardWrap = document.createElement('div'); 
+            cardWrap.className = `card ${isKnown ? 'is-known' : ''}`;
+            
+            const inner = document.createElement('div'); 
+            inner.className = 'card-inner';
+            inner.onclick = () => cardWrap.classList.toggle('flipped');
+
+            const front = document.createElement('div'); 
+            front.className = 'card-front';
+            front.innerHTML = reversed ? word.nl : word.en;
+            if (showEx) front.innerHTML += `<div class="card-example">${reversed ? word.exNL : word.exEN}</div>`;
+
+            const back = document.createElement('div'); 
+            back.className = 'card-back';
+            back.innerHTML = reversed ? word.en : word.nl;
+            if (showEx) back.innerHTML += `<div class="card-example">${reversed ? word.exEN : word.exNL}</div>`;
+
+            const kBtn = document.createElement('button');
+            kBtn.className = 'known-btn';
+            
+            updateBtnStyle(kBtn, isKnown);
+            
+            kBtn.onclick = (e) => {
+                e.stopPropagation();
+                toggleKnown(e, word.theme+'|'+word.en, cardWrap, kBtn);
+            };
+
+            back.appendChild(kBtn);
+            inner.appendChild(front); 
+            inner.appendChild(back);
+            cardWrap.appendChild(inner);
+            container.appendChild(cardWrap);
+        });
+    }
+
+    function toggleKnown(e, wordEn, cardElem, btn) {
+        const index = knownWords.indexOf(wordEn);
+        const hideKnown = document.getElementById('hide-known').checked;
+
+        if (index === -1) {
+            knownWords.push(wordEn);
+            createExplosion(e, 'CHECK!');
+            
+            if (hideKnown) {
+                cardElem.style.transform = 'scale(0)';
+                cardElem.style.opacity = '0';
+                setTimeout(() => generateCards(), 400);
+            } else {
+                cardElem.classList.add('is-known');
+                updateBtnStyle(btn, true);
+            }
+        } else {
+            knownWords.splice(index, 1);
+            createExplosion(e, 'RESET!');
+            cardElem.classList.remove('is-known');
+            updateBtnStyle(btn, false);
+        }
+        
+        try { localStorage.setItem('engliforce_theme3_review_known', JSON.stringify(knownWords)); } catch (_) {}
+    }
+
+    function updateBtnStyle(btn, isKnown) {
+        if (isKnown) {
+            btn.innerHTML = '✅ Gekend';
+            btn.style.background = 'var(--success-green)';
+            btn.style.color = 'white';
+            btn.style.borderColor = 'white';
+        } else {
+            btn.innerHTML = '✔️ Ken ik';
+            btn.style.background = 'rgba(0,0,0,0.1)';
+            btn.style.color = 'var(--dark-bg)';
+            btn.style.borderColor = 'var(--dark-bg)';
+        }
+    }
+
+    function resetKnown() {
+        if(confirm("Wil je al je voortgang wissen?")) {
+            knownWords = [];
+            try { localStorage.removeItem('engliforce_theme3_review_known'); } catch (_) {}
+            generateCards();
+        }
+    }
+
+    function toggleLike(e, btn) {
+        e.stopPropagation();
+        btn.classList.toggle('liked');
+        btn.innerText = btn.classList.contains('liked') ? '✅ ACHIEVED' : '🏆 ACHIEVED';
+        try { localStorage.setItem('engliforce_theme3_review_achieved', JSON.stringify(Array.from(document.querySelectorAll('.like-btn')).map(b => b.classList.contains('liked')))); } catch (_) {}
+        if(btn.classList.contains('liked')) createExplosion(e, 'AWESOME!');
+    }
+
+    function openPickle(e, url, msg) {
+        createExplosion(e, msg);
+        setTimeout(() => showPage(url), 250);
+    }
+
+    // Vier eerdere goedgekeurde videolinks; alleen geselecteerde thema's worden getoond.
+    const themeVideos = {"england":{"title":"💂 3.1 England","id":"cGkgWruwi-Y"},"wales":{"title":"🐉 3.2 Wales","id":"p0jMah7Sjkc"},"scotland":{"title":"🏰 3.3 Scotland","id":"iudS8PytqfI"},"northernireland":{"title":"☘️ 3.4 Northern Ireland","id":"E_-SNL1Z8u0"}};
+
+    function renderVideoChoices() {
+        const list = document.getElementById('theme-video-list');
+        if (!list) return;
+        list.replaceChildren(); // verwijdert ook eventuele lopende YouTube-spelers
+        for (const theme of getSelectedThemes()) {
+            const video = themeVideos[theme];
+            const card = document.createElement('article');
+            card.className = 'theme-video-card';
+            const heading = document.createElement('h4');
+            heading.textContent = video.title;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'btn-toggle btn-video video-activate';
+            button.textContent = '▶ Video starten';
+            button.addEventListener('click', () => loadThemeVideo(theme, card, button));
+            card.append(heading, button);
+            list.appendChild(card);
+        }
+    }
+
+    function loadThemeVideo(theme, card, button) {
+        const video = themeVideos[theme];
+        if (!video || !getSelectedThemes().includes(theme) || card.querySelector('iframe,.video-fallback')) return;
+        const fallback = document.createElement('p');
+        fallback.className = 'video-fallback';
+        const link = document.createElement('a');
+        link.href = `https://www.youtube.com/watch?v=${video.id}`;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Video rechtstreeks op YouTube bekijken ↗';
+        if (location.protocol === 'file:') {
+            // YouTube kan op lokale file://-pagina's fout 153 tonen.
+            fallback.append('Voor de ingesloten speler publiceer je de pagina eerst op GitHub Pages. ', link);
+            card.appendChild(fallback);
+            button.hidden = true;
+            return;
+        }
+        const shell = document.createElement('div');
+        shell.className = 'video-frame-shell';
+        const iframe = document.createElement('iframe');
+        iframe.title = `${video.title} – YouTube no-cookie`;
+        iframe.src = `https://www.youtube-nocookie.com/embed/${video.id}?rel=0`;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        shell.appendChild(iframe);
+        fallback.append('Werkt de speler niet? ', link);
+        card.append(shell, fallback);
+        button.hidden = true;
+    }
+
+    function showSection(e, id, msg) {
+        if (id !== 'video-section') renderVideoChoices(); // stopt video's bij verlaten tab
+        document.querySelectorAll('.content-section').forEach(s => s.style.display = 'none');
+        document.getElementById(id).style.display = 'block';
+        createExplosion(e, msg);
+    }
+
+    function createExplosion(e, message) {
+        const x = e.clientX || window.innerWidth/2; 
+        const y = e.clientY || window.innerHeight/2;
+        const flash = document.getElementById('flash');
+        flash.style.opacity = '0.3'; 
+        document.body.classList.add('shake');
+        setTimeout(() => { flash.style.opacity = '0'; document.body.classList.remove('shake'); }, 200);
+        const txt = document.createElement('div'); 
+        txt.className = 'boom-text'; 
+        txt.innerText = message;
+        txt.style.left = (x - 50) + 'px'; 
+        txt.style.top = (y - 50) + 'px';
+        document.body.appendChild(txt); 
+        setTimeout(() => txt.remove(), 600);
+    }
+
+    function restoreAchieved() {
+        let saved = [];
+        try { saved = JSON.parse(localStorage.getItem('engliforce_theme3_review_achieved') || '[]'); } catch (_) {}
+        document.querySelectorAll('.like-btn').forEach((btn, index) => {
+          if (saved[index]) { btn.classList.add('liked'); btn.innerText = '✅ ACHIEVED'; }
+        });
+    }
+    function restoreCountryProgress(){
+  const key='hero_progress_t3';
+  const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{return {};}};
+  document.querySelectorAll('.country-achieved').forEach(btn=>{
+    const card=btn.closest('.country-card');
+    const reflect=done=>{card.classList.toggle('done',done);btn.setAttribute('aria-pressed',String(done));};
+    reflect(Boolean(read()[btn.dataset.id]));
+    btn.addEventListener('click',()=>{let p=read(),done=!card.classList.contains('done');p[btn.dataset.id]=done;reflect(done);try{localStorage.setItem(key,JSON.stringify(p));}catch{}});
+  });
+}
+window.onload = () => { init(); renderVideoChoices(); restoreAchieved(); restoreCountryProgress(); };
+</script>
+
+<script>
+(function(){
+  const pickleDocuments={"pickle1":"<!DOCTYPE html><html lang=\"nl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>EngliForce Typing Pickle<\/title><style>\n:root{--green:#c62828;--light:#ff9b9b;--yellow:#ffb703}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at center,#202020 0%,#080808 100%);color:white;font:19px/1.5 'Trebuchet MS',Arial,sans-serif}header{background:var(--green);text-align:center;padding:25px 12px 38px;clip-path:polygon(0 0,100% 0,100% 85%,0 100%);border-bottom:5px solid var(--yellow)}h1{font:clamp(26px,4vw,45px) Impact,'Arial Narrow',Arial,sans-serif;margin:0}header p{margin:5px}.wrap{max-width:900px;margin:auto;padding:20px 16px 60px}button,select,input{font:inherit}button{cursor:pointer}.back,.btn{background:var(--green);color:#fff;border:0;border-bottom:4px solid #871717;border-radius:28px;padding:12px 22px;font-weight:bold}.back{display:block;margin:12px auto 25px}.btn:disabled{opacity:.5;cursor:not-allowed}.intro{text-align:center;color:#ffd0d0;margin:8px 0 25px}.settings{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:15px;padding:16px;margin-bottom:22px;background:#202020;border:2px solid var(--light);border-radius:16px}.settings label{display:flex;align-items:center;gap:8px}select{background:#fff;color:#121212;border-radius:8px;padding:7px}.question{background:#202020;border:2px solid var(--light);border-radius:18px;padding:24px;box-shadow:0 10px 26px #0005}.top{display:flex;justify-content:space-between;gap:10px;color:var(--yellow);font-weight:bold}.progress{height:9px;border-radius:20px;background:#515151;margin:15px 0 30px;overflow:hidden}.bar{height:100%;background:var(--green);transition:width .25s}.prompt{font-size:clamp(23px,3.6vw,33px);font-weight:bold;text-align:center;overflow-wrap:anywhere;padding:12px 0}.hint{text-align:center;color:#ffcf57;min-height:45px;margin-bottom:12px}.answer{width:100%;border:3px solid #ffcdd2;border-radius:12px;padding:15px;font-size:22px;color:#121212;background:white}.actions{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}.feedback{padding:14px;border-radius:12px;margin-top:15px;text-align:center;background:#414141}.good{border:2px solid #6ade84}.bad{border:2px solid #ffb703}.results{text-align:center}.results strong{color:var(--yellow);font-size:2rem}.mistakes{margin-top:20px;text-align:left;background:#202020;border-radius:14px;padding:20px}.mistakes li{margin:8px 0}small{color:#d0d0d0}.hidden{display:none!important}.chip{display:inline-block;background:#414141;border-radius:20px;padding:5px 12px;font-size:.9rem}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}@media(max-width:600px){.wrap{padding:12px}.question{padding:16px}}\n<\/style><style id=\"ef-mission3-dark-theme\">\n/* EngliForce Academy · Mission 3 — red on charcoal */\n:root{color-scheme:dark;--dark-bg:#101010;--card-bg:#202020;--card-border:#3b3b3b;--card-bg-done:#080808}\nhtml{background:#080808}\nbody{background:radial-gradient(ellipse at 50% 20%,#202020 0%,#080808 78%);color:#f5f5f5}\n::selection{background:#b71c1c;color:white}\n<\/style>\n<\/head><body><header><h1 id=\"heading\">PICKLE<\/h1><p>ENGLIFORCE ACADEMY · MISSION 3: THE UK<\/p><\/header><div class=\"wrap\"><button class=\"back\" id=\"back\">← TERUG NAAR VOCABULARY<\/button><p class=\"intro\">Elke ronde 10 typevragen · 120 vragen in de vragenbank<\/p><div class=\"settings\" id=\"settings\"><label id=\"directionControl\">Richting <select id=\"direction\"><option value=\"both\">NL → EN + EN → NL<\/option><option value=\"nl-en\">NL → EN<\/option><option value=\"en-nl\">EN → NL<\/option><\/select><\/label><span class=\"chip\" id=\"scope\">60 woorden<\/span><button class=\"btn\" id=\"start\">Start 10 questions<\/button><\/div><div class=\"question hidden\" id=\"quiz\"><div class=\"top\"><span id=\"number\"><\/span><span id=\"points\"><\/span><\/div><div class=\"progress\"><div class=\"bar\" id=\"bar\"><\/div><\/div><p class=\"prompt\" id=\"prompt\"><\/p><div class=\"hint\" id=\"hint\"><\/div><form id=\"answerform\"><input class=\"answer\" id=\"answer\" type=\"text\" autocomplete=\"off\" spellcheck=\"false\" autocapitalize=\"off\" aria-label=\"Typ je antwoord\" placeholder=\"Type your answer...\" required><div class=\"actions\"><button class=\"btn\" id=\"check\" type=\"submit\">Check answer<\/button><button class=\"btn hidden\" id=\"next\" type=\"button\">Next question →<\/button><\/div><\/form><div class=\"feedback hidden\" id=\"feedback\" role=\"status\" aria-live=\"polite\"><\/div><\/div><div class=\"results hidden\" id=\"results\"><h2>🏆 MISSION COMPLETED!<\/h2><p><strong id=\"finalscore\"><\/strong><\/p><p id=\"finalnote\"><\/p><div id=\"wronglist\"><\/div><div class=\"actions\"><button class=\"btn\" id=\"retry\">New 10 questions<\/button><button class=\"btn hidden\" id=\"practise\">Practice mistakes<\/button><\/div><\/div><\/div><script>\nconst PICKLE_KIND=1;\nconst BANK=[{\"theme\":\"england\",\"en\":\"complicated\",\"nl\":\"ingewikkeld\",\"id\":\"1-0-a\",\"prompt\":\"ingewikkeld\",\"direction\":\"NL → EN\",\"answer\":\"complicated\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"complicated\"]},{\"theme\":\"england\",\"en\":\"complicated\",\"nl\":\"ingewikkeld\",\"id\":\"1-0-b\",\"prompt\":\"complicated\",\"direction\":\"EN → NL\",\"answer\":\"ingewikkeld\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"ingewikkeld\"]},{\"theme\":\"england\",\"en\":\"country\",\"nl\":\"land\",\"id\":\"1-1-a\",\"prompt\":\"land\",\"direction\":\"NL → EN\",\"answer\":\"country\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"country\"]},{\"theme\":\"england\",\"en\":\"country\",\"nl\":\"land\",\"id\":\"1-1-b\",\"prompt\":\"country\",\"direction\":\"EN → NL\",\"answer\":\"land\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"land\"]},{\"theme\":\"england\",\"en\":\"difficult\",\"nl\":\"moeilijk\",\"id\":\"1-2-a\",\"prompt\":\"moeilijk\",\"direction\":\"NL → EN\",\"answer\":\"difficult\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"difficult\"]},{\"theme\":\"england\",\"en\":\"difficult\",\"nl\":\"moeilijk\",\"id\":\"1-2-b\",\"prompt\":\"difficult\",\"direction\":\"EN → NL\",\"answer\":\"moeilijk\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"moeilijk\"]},{\"theme\":\"england\",\"en\":\"exactly\",\"nl\":\"precies\",\"id\":\"1-3-a\",\"prompt\":\"precies\",\"direction\":\"NL → EN\",\"answer\":\"exactly\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"exactly\"]},{\"theme\":\"england\",\"en\":\"exactly\",\"nl\":\"precies\",\"id\":\"1-3-b\",\"prompt\":\"exactly\",\"direction\":\"EN → NL\",\"answer\":\"precies\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"precies\"]},{\"theme\":\"england\",\"en\":\"government\",\"nl\":\"regering\",\"id\":\"1-4-a\",\"prompt\":\"regering\",\"direction\":\"NL → EN\",\"answer\":\"government\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"government\"]},{\"theme\":\"england\",\"en\":\"government\",\"nl\":\"regering\",\"id\":\"1-4-b\",\"prompt\":\"government\",\"direction\":\"EN → NL\",\"answer\":\"regering\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"regering\"]},{\"theme\":\"england\",\"en\":\"island\",\"nl\":\"eiland\",\"id\":\"1-5-a\",\"prompt\":\"eiland\",\"direction\":\"NL → EN\",\"answer\":\"island\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"island\"]},{\"theme\":\"england\",\"en\":\"island\",\"nl\":\"eiland\",\"id\":\"1-5-b\",\"prompt\":\"island\",\"direction\":\"EN → NL\",\"answer\":\"eiland\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"eiland\"]},{\"theme\":\"england\",\"en\":\"local\",\"nl\":\"lokaal / plaatselijk\",\"id\":\"1-6-a\",\"prompt\":\"lokaal / plaatselijk\",\"direction\":\"NL → EN\",\"answer\":\"local\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"local\"]},{\"theme\":\"england\",\"en\":\"local\",\"nl\":\"lokaal / plaatselijk\",\"id\":\"1-6-b\",\"prompt\":\"local\",\"direction\":\"EN → NL\",\"answer\":\"lokaal / plaatselijk\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"lokaal\",\"plaatselijk\"]},{\"theme\":\"england\",\"en\":\"nation\",\"nl\":\"natie / land\",\"id\":\"1-7-a\",\"prompt\":\"natie / land\",\"direction\":\"NL → EN\",\"answer\":\"nation\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"nation\"]},{\"theme\":\"england\",\"en\":\"nation\",\"nl\":\"natie / land\",\"id\":\"1-7-b\",\"prompt\":\"nation\",\"direction\":\"EN → NL\",\"answer\":\"natie / land\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"natie\",\"land\"]},{\"theme\":\"england\",\"en\":\"state\",\"nl\":\"staat\",\"id\":\"1-8-a\",\"prompt\":\"staat\",\"direction\":\"NL → EN\",\"answer\":\"state\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"state\"]},{\"theme\":\"england\",\"en\":\"state\",\"nl\":\"staat\",\"id\":\"1-8-b\",\"prompt\":\"state\",\"direction\":\"EN → NL\",\"answer\":\"staat\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"staat\"]},{\"theme\":\"england\",\"en\":\"United Kingdom (UK)\",\"nl\":\"Verenigd Koninkrijk\",\"id\":\"1-9-a\",\"prompt\":\"Verenigd Koninkrijk\",\"direction\":\"NL → EN\",\"answer\":\"United Kingdom (UK)\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"United Kingdom (UK)\",\"United Kingdom\",\"UK\"]},{\"theme\":\"england\",\"en\":\"United Kingdom (UK)\",\"nl\":\"Verenigd Koninkrijk\",\"id\":\"1-9-b\",\"prompt\":\"United Kingdom (UK)\",\"direction\":\"EN → NL\",\"answer\":\"Verenigd Koninkrijk\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"Verenigd Koninkrijk\"]},{\"theme\":\"england\",\"en\":\"Great Britain (GB)\",\"nl\":\"Groot Brittannië\",\"id\":\"1-10-a\",\"prompt\":\"Groot Brittannië\",\"direction\":\"NL → EN\",\"answer\":\"Great Britain (GB)\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"Great Britain (GB)\",\"Great Britain\",\"GB\"]},{\"theme\":\"england\",\"en\":\"Great Britain (GB)\",\"nl\":\"Groot Brittannië\",\"id\":\"1-10-b\",\"prompt\":\"Great Britain (GB)\",\"direction\":\"EN → NL\",\"answer\":\"Groot Brittannië\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"Groot Brittannië\"]},{\"theme\":\"england\",\"en\":\"remember (to)\",\"nl\":\"onthouden\",\"id\":\"1-11-a\",\"prompt\":\"onthouden\",\"direction\":\"NL → EN\",\"answer\":\"remember (to)\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"remember (to)\",\"remember\",\"to remember\"]},{\"theme\":\"england\",\"en\":\"remember (to)\",\"nl\":\"onthouden\",\"id\":\"1-11-b\",\"prompt\":\"remember (to)\",\"direction\":\"EN → NL\",\"answer\":\"onthouden\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"onthouden\"]},{\"theme\":\"england\",\"en\":\"explain (to)\",\"nl\":\"uitleggen\",\"id\":\"1-12-a\",\"prompt\":\"uitleggen\",\"direction\":\"NL → EN\",\"answer\":\"explain (to)\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"explain (to)\",\"explain\",\"to explain\"]},{\"theme\":\"england\",\"en\":\"explain (to)\",\"nl\":\"uitleggen\",\"id\":\"1-12-b\",\"prompt\":\"explain (to)\",\"direction\":\"EN → NL\",\"answer\":\"uitleggen\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"uitleggen\"]},{\"theme\":\"england\",\"en\":\"arrive (to)\",\"nl\":\"aankomen\",\"id\":\"1-13-a\",\"prompt\":\"aankomen\",\"direction\":\"NL → EN\",\"answer\":\"arrive (to)\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"arrive (to)\",\"arrive\",\"to arrive\"]},{\"theme\":\"england\",\"en\":\"arrive (to)\",\"nl\":\"aankomen\",\"id\":\"1-13-b\",\"prompt\":\"arrive (to)\",\"direction\":\"EN → NL\",\"answer\":\"aankomen\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"aankomen\"]},{\"theme\":\"england\",\"en\":\"travel (to)\",\"nl\":\"reizen\",\"id\":\"1-14-a\",\"prompt\":\"reizen\",\"direction\":\"NL → EN\",\"answer\":\"travel (to)\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"travel (to)\",\"travel\",\"to travel\"]},{\"theme\":\"england\",\"en\":\"travel (to)\",\"nl\":\"reizen\",\"id\":\"1-14-b\",\"prompt\":\"travel (to)\",\"direction\":\"EN → NL\",\"answer\":\"reizen\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"reizen\"]},{\"theme\":\"wales\",\"en\":\"landscape\",\"nl\":\"landschap\",\"id\":\"1-15-a\",\"prompt\":\"landschap\",\"direction\":\"NL → EN\",\"answer\":\"landscape\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"landscape\"]},{\"theme\":\"wales\",\"en\":\"landscape\",\"nl\":\"landschap\",\"id\":\"1-15-b\",\"prompt\":\"landscape\",\"direction\":\"EN → NL\",\"answer\":\"landschap\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"landschap\"]},{\"theme\":\"wales\",\"en\":\"valley\",\"nl\":\"vallei / dal\",\"id\":\"1-16-a\",\"prompt\":\"vallei / dal\",\"direction\":\"NL → EN\",\"answer\":\"valley\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"valley\"]},{\"theme\":\"wales\",\"en\":\"valley\",\"nl\":\"vallei / dal\",\"id\":\"1-16-b\",\"prompt\":\"valley\",\"direction\":\"EN → NL\",\"answer\":\"vallei / dal\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"vallei\",\"dal\"]},{\"theme\":\"wales\",\"en\":\"coastline\",\"nl\":\"kustlijn / kust\",\"id\":\"1-17-a\",\"prompt\":\"kustlijn / kust\",\"direction\":\"NL → EN\",\"answer\":\"coastline\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"coastline\"]},{\"theme\":\"wales\",\"en\":\"coastline\",\"nl\":\"kustlijn / kust\",\"id\":\"1-17-b\",\"prompt\":\"coastline\",\"direction\":\"EN → NL\",\"answer\":\"kustlijn / kust\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"kustlijn\",\"kust\"]},{\"theme\":\"wales\",\"en\":\"farmer\",\"nl\":\"boer\",\"id\":\"1-18-a\",\"prompt\":\"boer\",\"direction\":\"NL → EN\",\"answer\":\"farmer\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"farmer\"]},{\"theme\":\"wales\",\"en\":\"farmer\",\"nl\":\"boer\",\"id\":\"1-18-b\",\"prompt\":\"farmer\",\"direction\":\"EN → NL\",\"answer\":\"boer\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"boer\"]},{\"theme\":\"wales\",\"en\":\"Roman\",\"nl\":\"Romein\",\"id\":\"1-19-a\",\"prompt\":\"Romein\",\"direction\":\"NL → EN\",\"answer\":\"Roman\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"Roman\"]},{\"theme\":\"wales\",\"en\":\"Roman\",\"nl\":\"Romein\",\"id\":\"1-19-b\",\"prompt\":\"Roman\",\"direction\":\"EN → NL\",\"answer\":\"Romein\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"Romein\"]},{\"theme\":\"wales\",\"en\":\"army\",\"nl\":\"leger\",\"id\":\"1-20-a\",\"prompt\":\"leger\",\"direction\":\"NL → EN\",\"answer\":\"army\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"army\"]},{\"theme\":\"wales\",\"en\":\"army\",\"nl\":\"leger\",\"id\":\"1-20-b\",\"prompt\":\"army\",\"direction\":\"EN → NL\",\"answer\":\"leger\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"leger\"]},{\"theme\":\"wales\",\"en\":\"fort\",\"nl\":\"fort / vesting\",\"id\":\"1-21-a\",\"prompt\":\"fort / vesting\",\"direction\":\"NL → EN\",\"answer\":\"fort\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"fort\"]},{\"theme\":\"wales\",\"en\":\"fort\",\"nl\":\"fort / vesting\",\"id\":\"1-21-b\",\"prompt\":\"fort\",\"direction\":\"EN → NL\",\"answer\":\"fort / vesting\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"fort\",\"vesting\"]},{\"theme\":\"wales\",\"en\":\"tradition\",\"nl\":\"traditie\",\"id\":\"1-22-a\",\"prompt\":\"traditie\",\"direction\":\"NL → EN\",\"answer\":\"tradition\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"tradition\"]},{\"theme\":\"wales\",\"en\":\"tradition\",\"nl\":\"traditie\",\"id\":\"1-22-b\",\"prompt\":\"tradition\",\"direction\":\"EN → NL\",\"answer\":\"traditie\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"traditie\"]},{\"theme\":\"wales\",\"en\":\"symbol\",\"nl\":\"symbool\",\"id\":\"1-23-a\",\"prompt\":\"symbool\",\"direction\":\"NL → EN\",\"answer\":\"symbol\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"symbol\"]},{\"theme\":\"wales\",\"en\":\"symbol\",\"nl\":\"symbool\",\"id\":\"1-23-b\",\"prompt\":\"symbol\",\"direction\":\"EN → NL\",\"answer\":\"symbool\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"symbool\"]},{\"theme\":\"wales\",\"en\":\"dragon\",\"nl\":\"draak\",\"id\":\"1-24-a\",\"prompt\":\"draak\",\"direction\":\"NL → EN\",\"answer\":\"dragon\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"dragon\"]},{\"theme\":\"wales\",\"en\":\"dragon\",\"nl\":\"draak\",\"id\":\"1-24-b\",\"prompt\":\"dragon\",\"direction\":\"EN → NL\",\"answer\":\"draak\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"draak\"]},{\"theme\":\"wales\",\"en\":\"castle\",\"nl\":\"kasteel\",\"id\":\"1-25-a\",\"prompt\":\"kasteel\",\"direction\":\"NL → EN\",\"answer\":\"castle\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"castle\"]},{\"theme\":\"wales\",\"en\":\"castle\",\"nl\":\"kasteel\",\"id\":\"1-25-b\",\"prompt\":\"castle\",\"direction\":\"EN → NL\",\"answer\":\"kasteel\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"kasteel\"]},{\"theme\":\"wales\",\"en\":\"king\",\"nl\":\"koning\",\"id\":\"1-26-a\",\"prompt\":\"koning\",\"direction\":\"NL → EN\",\"answer\":\"king\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"king\"]},{\"theme\":\"wales\",\"en\":\"king\",\"nl\":\"koning\",\"id\":\"1-26-b\",\"prompt\":\"king\",\"direction\":\"EN → NL\",\"answer\":\"koning\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"koning\"]},{\"theme\":\"wales\",\"en\":\"prince\",\"nl\":\"prins\",\"id\":\"1-27-a\",\"prompt\":\"prins\",\"direction\":\"NL → EN\",\"answer\":\"prince\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"prince\"]},{\"theme\":\"wales\",\"en\":\"prince\",\"nl\":\"prins\",\"id\":\"1-27-b\",\"prompt\":\"prince\",\"direction\":\"EN → NL\",\"answer\":\"prins\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"prins\"]},{\"theme\":\"wales\",\"en\":\"battle\",\"nl\":\"slag / gevecht\",\"id\":\"1-28-a\",\"prompt\":\"slag / gevecht\",\"direction\":\"NL → EN\",\"answer\":\"battle\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"battle\"]},{\"theme\":\"wales\",\"en\":\"battle\",\"nl\":\"slag / gevecht\",\"id\":\"1-28-b\",\"prompt\":\"battle\",\"direction\":\"EN → NL\",\"answer\":\"slag / gevecht\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"slag\",\"gevecht\"]},{\"theme\":\"wales\",\"en\":\"survive\",\"nl\":\"overleven\",\"id\":\"1-29-a\",\"prompt\":\"overleven\",\"direction\":\"NL → EN\",\"answer\":\"survive\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"survive\"]},{\"theme\":\"wales\",\"en\":\"survive\",\"nl\":\"overleven\",\"id\":\"1-29-b\",\"prompt\":\"survive\",\"direction\":\"EN → NL\",\"answer\":\"overleven\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"overleven\"]},{\"theme\":\"scotland\",\"en\":\"history\",\"nl\":\"geschiedenis\",\"id\":\"1-30-a\",\"prompt\":\"geschiedenis\",\"direction\":\"NL → EN\",\"answer\":\"history\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"history\"]},{\"theme\":\"scotland\",\"en\":\"history\",\"nl\":\"geschiedenis\",\"id\":\"1-30-b\",\"prompt\":\"history\",\"direction\":\"EN → NL\",\"answer\":\"geschiedenis\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"geschiedenis\"]},{\"theme\":\"scotland\",\"en\":\"country\",\"nl\":\"land\",\"id\":\"1-31-a\",\"prompt\":\"land\",\"direction\":\"NL → EN\",\"answer\":\"country\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"country\"]},{\"theme\":\"scotland\",\"en\":\"country\",\"nl\":\"land\",\"id\":\"1-31-b\",\"prompt\":\"country\",\"direction\":\"EN → NL\",\"answer\":\"land\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"land\"]},{\"theme\":\"scotland\",\"en\":\"brave\",\"nl\":\"dapper\",\"id\":\"1-32-a\",\"prompt\":\"dapper\",\"direction\":\"NL → EN\",\"answer\":\"brave\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"brave\"]},{\"theme\":\"scotland\",\"en\":\"brave\",\"nl\":\"dapper\",\"id\":\"1-32-b\",\"prompt\":\"brave\",\"direction\":\"EN → NL\",\"answer\":\"dapper\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"dapper\"]},{\"theme\":\"scotland\",\"en\":\"tribe\",\"nl\":\"stam\",\"id\":\"1-33-a\",\"prompt\":\"stam\",\"direction\":\"NL → EN\",\"answer\":\"tribe\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"tribe\"]},{\"theme\":\"scotland\",\"en\":\"tribe\",\"nl\":\"stam\",\"id\":\"1-33-b\",\"prompt\":\"tribe\",\"direction\":\"EN → NL\",\"answer\":\"stam\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"stam\"]},{\"theme\":\"scotland\",\"en\":\"castle\",\"nl\":\"kasteel\",\"id\":\"1-34-a\",\"prompt\":\"kasteel\",\"direction\":\"NL → EN\",\"answer\":\"castle\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"castle\"]},{\"theme\":\"scotland\",\"en\":\"castle\",\"nl\":\"kasteel\",\"id\":\"1-34-b\",\"prompt\":\"castle\",\"direction\":\"EN → NL\",\"answer\":\"kasteel\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"kasteel\"]},{\"theme\":\"scotland\",\"en\":\"king\",\"nl\":\"koning\",\"id\":\"1-35-a\",\"prompt\":\"koning\",\"direction\":\"NL → EN\",\"answer\":\"king\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"king\"]},{\"theme\":\"scotland\",\"en\":\"king\",\"nl\":\"koning\",\"id\":\"1-35-b\",\"prompt\":\"king\",\"direction\":\"EN → NL\",\"answer\":\"koning\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"koning\"]},{\"theme\":\"scotland\",\"en\":\"war\",\"nl\":\"oorlog\",\"id\":\"1-36-a\",\"prompt\":\"oorlog\",\"direction\":\"NL → EN\",\"answer\":\"war\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"war\"]},{\"theme\":\"scotland\",\"en\":\"war\",\"nl\":\"oorlog\",\"id\":\"1-36-b\",\"prompt\":\"war\",\"direction\":\"EN → NL\",\"answer\":\"oorlog\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"oorlog\"]},{\"theme\":\"scotland\",\"en\":\"freedom\",\"nl\":\"vrijheid\",\"id\":\"1-37-a\",\"prompt\":\"vrijheid\",\"direction\":\"NL → EN\",\"answer\":\"freedom\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"freedom\"]},{\"theme\":\"scotland\",\"en\":\"freedom\",\"nl\":\"vrijheid\",\"id\":\"1-37-b\",\"prompt\":\"freedom\",\"direction\":\"EN → NL\",\"answer\":\"vrijheid\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"vrijheid\"]},{\"theme\":\"scotland\",\"en\":\"hero\",\"nl\":\"held\",\"id\":\"1-38-a\",\"prompt\":\"held\",\"direction\":\"NL → EN\",\"answer\":\"hero\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"hero\"]},{\"theme\":\"scotland\",\"en\":\"hero\",\"nl\":\"held\",\"id\":\"1-38-b\",\"prompt\":\"hero\",\"direction\":\"EN → NL\",\"answer\":\"held\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"held\"]},{\"theme\":\"scotland\",\"en\":\"culture\",\"nl\":\"cultuur\",\"id\":\"1-39-a\",\"prompt\":\"cultuur\",\"direction\":\"NL → EN\",\"answer\":\"culture\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"culture\"]},{\"theme\":\"scotland\",\"en\":\"culture\",\"nl\":\"cultuur\",\"id\":\"1-39-b\",\"prompt\":\"culture\",\"direction\":\"EN → NL\",\"answer\":\"cultuur\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"cultuur\"]},{\"theme\":\"scotland\",\"en\":\"heritage\",\"nl\":\"erfgoed\",\"id\":\"1-40-a\",\"prompt\":\"erfgoed\",\"direction\":\"NL → EN\",\"answer\":\"heritage\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"heritage\"]},{\"theme\":\"scotland\",\"en\":\"heritage\",\"nl\":\"erfgoed\",\"id\":\"1-40-b\",\"prompt\":\"heritage\",\"direction\":\"EN → NL\",\"answer\":\"erfgoed\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"erfgoed\"]},{\"theme\":\"scotland\",\"en\":\"soldier\",\"nl\":\"soldaat\",\"id\":\"1-41-a\",\"prompt\":\"soldaat\",\"direction\":\"NL → EN\",\"answer\":\"soldier\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"soldier\"]},{\"theme\":\"scotland\",\"en\":\"soldier\",\"nl\":\"soldaat\",\"id\":\"1-41-b\",\"prompt\":\"soldier\",\"direction\":\"EN → NL\",\"answer\":\"soldaat\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"soldaat\"]},{\"theme\":\"scotland\",\"en\":\"village\",\"nl\":\"dorp\",\"id\":\"1-42-a\",\"prompt\":\"dorp\",\"direction\":\"NL → EN\",\"answer\":\"village\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"village\"]},{\"theme\":\"scotland\",\"en\":\"village\",\"nl\":\"dorp\",\"id\":\"1-42-b\",\"prompt\":\"village\",\"direction\":\"EN → NL\",\"answer\":\"dorp\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"dorp\"]},{\"theme\":\"scotland\",\"en\":\"capital city\",\"nl\":\"hoofdstad\",\"id\":\"1-43-a\",\"prompt\":\"hoofdstad\",\"direction\":\"NL → EN\",\"answer\":\"capital city\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"capital city\"]},{\"theme\":\"scotland\",\"en\":\"capital city\",\"nl\":\"hoofdstad\",\"id\":\"1-43-b\",\"prompt\":\"capital city\",\"direction\":\"EN → NL\",\"answer\":\"hoofdstad\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"hoofdstad\"]},{\"theme\":\"scotland\",\"en\":\"future\",\"nl\":\"toekomst\",\"id\":\"1-44-a\",\"prompt\":\"toekomst\",\"direction\":\"NL → EN\",\"answer\":\"future\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"future\"]},{\"theme\":\"scotland\",\"en\":\"future\",\"nl\":\"toekomst\",\"id\":\"1-44-b\",\"prompt\":\"future\",\"direction\":\"EN → NL\",\"answer\":\"toekomst\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"toekomst\"]},{\"theme\":\"northernireland\",\"en\":\"leader\",\"nl\":\"leider\",\"id\":\"1-45-a\",\"prompt\":\"leider\",\"direction\":\"NL → EN\",\"answer\":\"leader\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"leader\"]},{\"theme\":\"northernireland\",\"en\":\"leader\",\"nl\":\"leider\",\"id\":\"1-45-b\",\"prompt\":\"leader\",\"direction\":\"EN → NL\",\"answer\":\"leider\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"leider\"]},{\"theme\":\"northernireland\",\"en\":\"race\",\"nl\":\"wedstrijd\",\"id\":\"1-46-a\",\"prompt\":\"wedstrijd\",\"direction\":\"NL → EN\",\"answer\":\"race\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"race\"]},{\"theme\":\"northernireland\",\"en\":\"race\",\"nl\":\"wedstrijd\",\"id\":\"1-46-b\",\"prompt\":\"race\",\"direction\":\"EN → NL\",\"answer\":\"wedstrijd\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"wedstrijd\"]},{\"theme\":\"northernireland\",\"en\":\"shore\",\"nl\":\"kust / oever\",\"id\":\"1-47-a\",\"prompt\":\"kust / oever\",\"direction\":\"NL → EN\",\"answer\":\"shore\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"shore\"]},{\"theme\":\"northernireland\",\"en\":\"shore\",\"nl\":\"kust / oever\",\"id\":\"1-47-b\",\"prompt\":\"shore\",\"direction\":\"EN → NL\",\"answer\":\"kust / oever\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"kust\",\"oever\"]},{\"theme\":\"northernireland\",\"en\":\"sacrifice\",\"nl\":\"offer\",\"id\":\"1-48-a\",\"prompt\":\"offer\",\"direction\":\"NL → EN\",\"answer\":\"sacrifice\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"sacrifice\"]},{\"theme\":\"northernireland\",\"en\":\"sacrifice\",\"nl\":\"offer\",\"id\":\"1-48-b\",\"prompt\":\"sacrifice\",\"direction\":\"EN → NL\",\"answer\":\"offer\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"offer\"]},{\"theme\":\"northernireland\",\"en\":\"pain\",\"nl\":\"pijn\",\"id\":\"1-49-a\",\"prompt\":\"pijn\",\"direction\":\"NL → EN\",\"answer\":\"pain\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"pain\"]},{\"theme\":\"northernireland\",\"en\":\"pain\",\"nl\":\"pijn\",\"id\":\"1-49-b\",\"prompt\":\"pain\",\"direction\":\"EN → NL\",\"answer\":\"pijn\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"pijn\"]},{\"theme\":\"northernireland\",\"en\":\"legend\",\"nl\":\"legende\",\"id\":\"1-50-a\",\"prompt\":\"legende\",\"direction\":\"NL → EN\",\"answer\":\"legend\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"legend\"]},{\"theme\":\"northernireland\",\"en\":\"legend\",\"nl\":\"legende\",\"id\":\"1-50-b\",\"prompt\":\"legend\",\"direction\":\"EN → NL\",\"answer\":\"legende\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"legende\"]},{\"theme\":\"northernireland\",\"en\":\"identity\",\"nl\":\"identiteit\",\"id\":\"1-51-a\",\"prompt\":\"identiteit\",\"direction\":\"NL → EN\",\"answer\":\"identity\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"identity\"]},{\"theme\":\"northernireland\",\"en\":\"identity\",\"nl\":\"identiteit\",\"id\":\"1-51-b\",\"prompt\":\"identity\",\"direction\":\"EN → NL\",\"answer\":\"identiteit\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"identiteit\"]},{\"theme\":\"northernireland\",\"en\":\"flag\",\"nl\":\"vlag\",\"id\":\"1-52-a\",\"prompt\":\"vlag\",\"direction\":\"NL → EN\",\"answer\":\"flag\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"flag\"]},{\"theme\":\"northernireland\",\"en\":\"flag\",\"nl\":\"vlag\",\"id\":\"1-52-b\",\"prompt\":\"flag\",\"direction\":\"EN → NL\",\"answer\":\"vlag\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"vlag\"]},{\"theme\":\"northernireland\",\"en\":\"choice\",\"nl\":\"keuze\",\"id\":\"1-53-a\",\"prompt\":\"keuze\",\"direction\":\"NL → EN\",\"answer\":\"choice\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"choice\"]},{\"theme\":\"northernireland\",\"en\":\"choice\",\"nl\":\"keuze\",\"id\":\"1-53-b\",\"prompt\":\"choice\",\"direction\":\"EN → NL\",\"answer\":\"keuze\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"keuze\"]},{\"theme\":\"northernireland\",\"en\":\"protect\",\"nl\":\"beschermen\",\"id\":\"1-54-a\",\"prompt\":\"beschermen\",\"direction\":\"NL → EN\",\"answer\":\"protect\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"protect\"]},{\"theme\":\"northernireland\",\"en\":\"protect\",\"nl\":\"beschermen\",\"id\":\"1-54-b\",\"prompt\":\"protect\",\"direction\":\"EN → NL\",\"answer\":\"beschermen\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"beschermen\"]},{\"theme\":\"northernireland\",\"en\":\"generation\",\"nl\":\"generatie\",\"id\":\"1-55-a\",\"prompt\":\"generatie\",\"direction\":\"NL → EN\",\"answer\":\"generation\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"generation\"]},{\"theme\":\"northernireland\",\"en\":\"generation\",\"nl\":\"generatie\",\"id\":\"1-55-b\",\"prompt\":\"generation\",\"direction\":\"EN → NL\",\"answer\":\"generatie\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"generatie\"]},{\"theme\":\"northernireland\",\"en\":\"land\",\"nl\":\"land\",\"id\":\"1-56-a\",\"prompt\":\"land\",\"direction\":\"NL → EN\",\"answer\":\"land\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"land\"]},{\"theme\":\"northernireland\",\"en\":\"land\",\"nl\":\"land\",\"id\":\"1-56-b\",\"prompt\":\"land\",\"direction\":\"EN → NL\",\"answer\":\"land\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"land\"]},{\"theme\":\"northernireland\",\"en\":\"sea\",\"nl\":\"zee\",\"id\":\"1-57-a\",\"prompt\":\"zee\",\"direction\":\"NL → EN\",\"answer\":\"sea\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"sea\"]},{\"theme\":\"northernireland\",\"en\":\"sea\",\"nl\":\"zee\",\"id\":\"1-57-b\",\"prompt\":\"sea\",\"direction\":\"EN → NL\",\"answer\":\"zee\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"zee\"]},{\"theme\":\"northernireland\",\"en\":\"winner\",\"nl\":\"winnaar\",\"id\":\"1-58-a\",\"prompt\":\"winnaar\",\"direction\":\"NL → EN\",\"answer\":\"winner\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"winner\"]},{\"theme\":\"northernireland\",\"en\":\"winner\",\"nl\":\"winnaar\",\"id\":\"1-58-b\",\"prompt\":\"winner\",\"direction\":\"EN → NL\",\"answer\":\"winnaar\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"winnaar\"]},{\"theme\":\"northernireland\",\"en\":\"rule\",\"nl\":\"regel\",\"id\":\"1-59-a\",\"prompt\":\"regel\",\"direction\":\"NL → EN\",\"answer\":\"rule\",\"hint\":\"Vertaal naar het Engels.\",\"accepted\":[\"rule\"]},{\"theme\":\"northernireland\",\"en\":\"rule\",\"nl\":\"regel\",\"id\":\"1-59-b\",\"prompt\":\"rule\",\"direction\":\"EN → NL\",\"answer\":\"regel\",\"hint\":\"Vertaal naar het Nederlands.\",\"accepted\":[\"regel\"]}];\nconst TITLES={1:'PICKLE 1 – WORD TYPING',2:'PICKLE 2 – MISSING WORDS',3:'PICKLE 3 – VOCAB DETECTIVE'};\nconst $=id=>document.getElementById(id);\n$('heading').textContent=TITLES[PICKLE_KIND];\nif(PICKLE_KIND!==1)$('directionControl').classList.add('hidden');\nlet themes=[\"england\",\"wales\",\"scotland\",\"northernireland\"],queue=[],index=0,score=0,misses=[],checked=false,previousIds=[],lastMistakes=[];\nconst simplify=s=>String(s).toLowerCase().trim().replace(/[’‘]/g,\"'\").replace(/\\s+/g,' ').replace(/[.!?]+$/,'');\nfunction answers(q){return [q.answer,...(q.accepted||[])].map(simplify)}\nfunction available(){return BANK.filter(q=>themes.includes(q.theme)&& (PICKLE_KIND!==1||$('direction').value==='both'||($('direction').value==='nl-en'?q.direction==='NL → EN':q.direction==='EN → NL')))}\nfunction shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}\nfunction updateScope(){let n=BANK.filter(q=>themes.includes(q.theme)).length;$('scope').textContent=themes.length+' lijsten · '+n+' vragen beschikbaar';}\nfunction start(bank){let pool=bank||available();let fresh=pool.filter(q=>!previousIds.includes(q.id));if(fresh.length<10){previousIds=[];fresh=pool.slice()}queue=shuffle(fresh.slice()).slice(0,10);previousIds.push(...queue.map(q=>q.id));index=0;score=0;misses=[];$('settings').classList.add('hidden');$('results').classList.add('hidden');$('quiz').classList.remove('hidden');render();}\nfunction render(){checked=false;const q=queue[index];$('number').textContent='QUESTION '+(index+1)+' / 10';$('points').textContent=score+' / 10 correct';$('bar').style.width=(index*10)+'%';$('prompt').textContent=q.prompt;$('hint').textContent=PICKLE_KIND===1?q.hint:PICKLE_KIND===2?'Nederlands: '+q.hint:'Lees de aanwijzing en typ het juiste Engelse woord.';$('answer').value='';$('answer').disabled=false;$('check').classList.remove('hidden');$('next').classList.add('hidden');$('feedback').classList.add('hidden');$('answer').focus();}\nfunction check(e){e.preventDefault();if(checked)return;const val=$('answer').value.trim();if(!val)return;checked=true;const q=queue[index],good=answers(q).includes(simplify(val));if(good)score++;else misses.push(q);$('points').textContent=score+' / 10 correct';$('answer').disabled=true;$('check').classList.add('hidden');$('next').classList.remove('hidden');$('feedback').className='feedback '+(good?'good':'bad');$('feedback').textContent=good?'✅ Correct! Well done!':'❌ Niet goed. Juiste antwoord: '+q.answer;$('next').textContent=index===9?'View results':'Next question →';$('next').focus();}\nfunction next(){if(index<9){index++;render()}else finish()}\nfunction finish(){lastMistakes=misses.slice();$('quiz').classList.add('hidden');$('results').classList.remove('hidden');$('finalscore').textContent=score+'/10 ('+(score*10)+'%)';$('finalnote').textContent=score===10?'Excellent! All answers correct.':misses.length+' woorden om extra te oefenen.';$('wronglist').replaceChildren();if(misses.length){let list=document.createElement('div');list.className='mistakes';let title=document.createElement('b');title.textContent='Review your mistakes';let ul=document.createElement('ul');misses.forEach(q=>{let li=document.createElement('li');li.textContent=q.prompt+' → '+q.answer;ul.append(li)});list.append(title,ul);$('wronglist').append(list)}$('practise').classList.toggle('hidden',misses.length===0);}\n$('start').onclick=()=>start();$('retry').onclick=()=>start();$('practise').onclick=()=>{let b=lastMistakes;let enough=b.length>=10?b:shuffle([...b,...available().filter(q=>!b.some(m=>m.id===q.id))]).slice(0,10);start(enough)};$('answerform').onsubmit=check;$('next').onclick=next;$('back').onclick=()=>parent.postMessage({type:'engliforce-nav',view:'vocab'},'*');$('direction').onchange=()=>{previousIds=[];updateScope()};window.addEventListener('message',e=>{if(e.source!==parent||!e.data||e.data.type!=='engliforce-theme-selection')return;let a=e.data.themes;if(Array.isArray(a)&&a.length){themes=a;previousIds=[];updateScope();if(!$('quiz').classList.contains('hidden')){ $('quiz').classList.add('hidden');$('settings').classList.remove('hidden');}}});updateScope();\nfunction reportHeight(){parent.postMessage({type:'engliforce-height',height:document.body.scrollHeight},'*')}new MutationObserver(reportHeight).observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true});window.addEventListener('load',reportHeight);\n<\/script><\/body><\/html>","pickle2":"<!DOCTYPE html><html lang=\"nl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>EngliForce Typing Pickle<\/title><style>\n:root{--green:#c62828;--light:#ff9b9b;--yellow:#ffb703}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at center,#202020 0%,#080808 100%);color:white;font:19px/1.5 'Trebuchet MS',Arial,sans-serif}header{background:var(--green);text-align:center;padding:25px 12px 38px;clip-path:polygon(0 0,100% 0,100% 85%,0 100%);border-bottom:5px solid var(--yellow)}h1{font:clamp(26px,4vw,45px) Impact,'Arial Narrow',Arial,sans-serif;margin:0}header p{margin:5px}.wrap{max-width:900px;margin:auto;padding:20px 16px 60px}button,select,input{font:inherit}button{cursor:pointer}.back,.btn{background:var(--green);color:#fff;border:0;border-bottom:4px solid #871717;border-radius:28px;padding:12px 22px;font-weight:bold}.back{display:block;margin:12px auto 25px}.btn:disabled{opacity:.5;cursor:not-allowed}.intro{text-align:center;color:#ffd0d0;margin:8px 0 25px}.settings{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:15px;padding:16px;margin-bottom:22px;background:#202020;border:2px solid var(--light);border-radius:16px}.settings label{display:flex;align-items:center;gap:8px}select{background:#fff;color:#121212;border-radius:8px;padding:7px}.question{background:#202020;border:2px solid var(--light);border-radius:18px;padding:24px;box-shadow:0 10px 26px #0005}.top{display:flex;justify-content:space-between;gap:10px;color:var(--yellow);font-weight:bold}.progress{height:9px;border-radius:20px;background:#515151;margin:15px 0 30px;overflow:hidden}.bar{height:100%;background:var(--green);transition:width .25s}.prompt{font-size:clamp(23px,3.6vw,33px);font-weight:bold;text-align:center;overflow-wrap:anywhere;padding:12px 0}.hint{text-align:center;color:#ffcf57;min-height:45px;margin-bottom:12px}.answer{width:100%;border:3px solid #ffcdd2;border-radius:12px;padding:15px;font-size:22px;color:#121212;background:white}.actions{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}.feedback{padding:14px;border-radius:12px;margin-top:15px;text-align:center;background:#414141}.good{border:2px solid #6ade84}.bad{border:2px solid #ffb703}.results{text-align:center}.results strong{color:var(--yellow);font-size:2rem}.mistakes{margin-top:20px;text-align:left;background:#202020;border-radius:14px;padding:20px}.mistakes li{margin:8px 0}small{color:#d0d0d0}.hidden{display:none!important}.chip{display:inline-block;background:#414141;border-radius:20px;padding:5px 12px;font-size:.9rem}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}@media(max-width:600px){.wrap{padding:12px}.question{padding:16px}}\n<\/style><style id=\"ef-mission3-dark-theme\">\n/* EngliForce Academy · Mission 3 — red on charcoal */\n:root{color-scheme:dark;--dark-bg:#101010;--card-bg:#202020;--card-border:#3b3b3b;--card-bg-done:#080808}\nhtml{background:#080808}\nbody{background:radial-gradient(ellipse at 50% 20%,#202020 0%,#080808 78%);color:#f5f5f5}\n::selection{background:#b71c1c;color:white}\n<\/style>\n<\/head><body><header><h1 id=\"heading\">PICKLE<\/h1><p>ENGLIFORCE ACADEMY · MISSION 3: THE UK<\/p><\/header><div class=\"wrap\"><button class=\"back\" id=\"back\">← TERUG NAAR VOCABULARY<\/button><p class=\"intro\">Elke ronde 10 typevragen · 60 vragen in de vragenbank<\/p><div class=\"settings\" id=\"settings\"><label id=\"directionControl\">Richting <select id=\"direction\"><option value=\"both\">NL → EN + EN → NL<\/option><option value=\"nl-en\">NL → EN<\/option><option value=\"en-nl\">EN → NL<\/option><\/select><\/label><span class=\"chip\" id=\"scope\">60 woorden<\/span><button class=\"btn\" id=\"start\">Start 10 questions<\/button><\/div><div class=\"question hidden\" id=\"quiz\"><div class=\"top\"><span id=\"number\"><\/span><span id=\"points\"><\/span><\/div><div class=\"progress\"><div class=\"bar\" id=\"bar\"><\/div><\/div><p class=\"prompt\" id=\"prompt\"><\/p><div class=\"hint\" id=\"hint\"><\/div><form id=\"answerform\"><input class=\"answer\" id=\"answer\" type=\"text\" autocomplete=\"off\" spellcheck=\"false\" autocapitalize=\"off\" aria-label=\"Typ je antwoord\" placeholder=\"Type your answer...\" required><div class=\"actions\"><button class=\"btn\" id=\"check\" type=\"submit\">Check answer<\/button><button class=\"btn hidden\" id=\"next\" type=\"button\">Next question →<\/button><\/div><\/form><div class=\"feedback hidden\" id=\"feedback\" role=\"status\" aria-live=\"polite\"><\/div><\/div><div class=\"results hidden\" id=\"results\"><h2>🏆 MISSION COMPLETED!<\/h2><p><strong id=\"finalscore\"><\/strong><\/p><p id=\"finalnote\"><\/p><div id=\"wronglist\"><\/div><div class=\"actions\"><button class=\"btn\" id=\"retry\">New 10 questions<\/button><button class=\"btn hidden\" id=\"practise\">Practice mistakes<\/button><\/div><\/div><\/div><script>\nconst PICKLE_KIND=2;\nconst BANK=[{\"theme\":\"england\",\"en\":\"complicated\",\"nl\":\"ingewikkeld\",\"id\":\"2-0-a\",\"prompt\":\"This topic is very _____.\",\"direction\":\"MISSING WORDS\",\"answer\":\"complicated\",\"hint\":\"ingewikkeld\",\"accepted\":[\"complicated\"]},{\"theme\":\"england\",\"en\":\"country\",\"nl\":\"land\",\"id\":\"2-1-a\",\"prompt\":\"France is a beautiful _____.\",\"direction\":\"MISSING WORDS\",\"answer\":\"country\",\"hint\":\"land\",\"accepted\":[\"country\"]},{\"theme\":\"england\",\"en\":\"difficult\",\"nl\":\"moeilijk\",\"id\":\"2-2-a\",\"prompt\":\"This test is _____.\",\"direction\":\"MISSING WORDS\",\"answer\":\"difficult\",\"hint\":\"moeilijk\",\"accepted\":[\"difficult\"]},{\"theme\":\"england\",\"en\":\"exactly\",\"nl\":\"precies\",\"id\":\"2-3-a\",\"prompt\":\"That’s _____ what I meant.\",\"direction\":\"MISSING WORDS\",\"answer\":\"exactly\",\"hint\":\"precies\",\"accepted\":[\"exactly\"]},{\"theme\":\"england\",\"en\":\"government\",\"nl\":\"regering\",\"id\":\"2-4-a\",\"prompt\":\"The _____ made a new law.\",\"direction\":\"MISSING WORDS\",\"answer\":\"government\",\"hint\":\"regering\",\"accepted\":[\"government\"]},{\"theme\":\"england\",\"en\":\"island\",\"nl\":\"eiland\",\"id\":\"2-5-a\",\"prompt\":\"They live on a small _____.\",\"direction\":\"MISSING WORDS\",\"answer\":\"island\",\"hint\":\"eiland\",\"accepted\":[\"island\"]},{\"theme\":\"england\",\"en\":\"local\",\"nl\":\"lokaal / plaatselijk\",\"id\":\"2-6-a\",\"prompt\":\"We bought _____ food.\",\"direction\":\"MISSING WORDS\",\"answer\":\"local\",\"hint\":\"lokaal / plaatselijk\",\"accepted\":[\"local\"]},{\"theme\":\"england\",\"en\":\"nation\",\"nl\":\"natie / land\",\"id\":\"2-7-a\",\"prompt\":\"Our _____ is celebrating today.\",\"direction\":\"MISSING WORDS\",\"answer\":\"nation\",\"hint\":\"natie / land\",\"accepted\":[\"nation\"]},{\"theme\":\"england\",\"en\":\"state\",\"nl\":\"staat\",\"id\":\"2-8-a\",\"prompt\":\"California is a large _____.\",\"direction\":\"MISSING WORDS\",\"answer\":\"state\",\"hint\":\"staat\",\"accepted\":[\"state\"]},{\"theme\":\"england\",\"en\":\"United Kingdom (UK)\",\"nl\":\"Verenigd Koninkrijk\",\"id\":\"2-9-a\",\"prompt\":\"London is in the _____.\",\"direction\":\"MISSING WORDS\",\"answer\":\"UK\",\"hint\":\"Verenigd Koninkrijk\",\"accepted\":[\"UK\"]},{\"theme\":\"england\",\"en\":\"Great Britain (GB)\",\"nl\":\"Groot Brittannië\",\"id\":\"2-10-a\",\"prompt\":\"_____ includes Scotland.\",\"direction\":\"MISSING WORDS\",\"answer\":\"Great Britain\",\"hint\":\"Groot Brittannië\",\"accepted\":[\"Great Britain\"]},{\"theme\":\"england\",\"en\":\"remember (to)\",\"nl\":\"onthouden\",\"id\":\"2-11-a\",\"prompt\":\"_____ what you have learnt.\",\"direction\":\"MISSING WORDS\",\"answer\":\"Remember\",\"hint\":\"onthouden\",\"accepted\":[\"Remember\"]},{\"theme\":\"england\",\"en\":\"explain (to)\",\"nl\":\"uitleggen\",\"id\":\"2-12-a\",\"prompt\":\"Please _____ it again.\",\"direction\":\"MISSING WORDS\",\"answer\":\"explain\",\"hint\":\"uitleggen\",\"accepted\":[\"explain\"]},{\"theme\":\"england\",\"en\":\"arrive (to)\",\"nl\":\"aankomen\",\"id\":\"2-13-a\",\"prompt\":\"They _____ late.\",\"direction\":\"MISSING WORDS\",\"answer\":\"arrived\",\"hint\":\"aankomen\",\"accepted\":[\"arrived\"]},{\"theme\":\"england\",\"en\":\"travel (to)\",\"nl\":\"reizen\",\"id\":\"2-14-a\",\"prompt\":\"They love to _____ abroad.\",\"direction\":\"MISSING WORDS\",\"answer\":\"travel\",\"hint\":\"reizen\",\"accepted\":[\"travel\"]},{\"theme\":\"wales\",\"en\":\"landscape\",\"nl\":\"landschap\",\"id\":\"2-15-a\",\"prompt\":\"The _____ is beautiful.\",\"direction\":\"MISSING WORDS\",\"answer\":\"landscape\",\"hint\":\"landschap\",\"accepted\":[\"landscape\"]},{\"theme\":\"wales\",\"en\":\"valley\",\"nl\":\"vallei / dal\",\"id\":\"2-16-a\",\"prompt\":\"The _____ is between two hills.\",\"direction\":\"MISSING WORDS\",\"answer\":\"valley\",\"hint\":\"vallei / dal\",\"accepted\":[\"valley\"]},{\"theme\":\"wales\",\"en\":\"coastline\",\"nl\":\"kustlijn / kust\",\"id\":\"2-17-a\",\"prompt\":\"The _____ is long and rocky.\",\"direction\":\"MISSING WORDS\",\"answer\":\"coastline\",\"hint\":\"kustlijn / kust\",\"accepted\":[\"coastline\"]},{\"theme\":\"wales\",\"en\":\"farmer\",\"nl\":\"boer\",\"id\":\"2-18-a\",\"prompt\":\"The _____ works on the land.\",\"direction\":\"MISSING WORDS\",\"answer\":\"farmer\",\"hint\":\"boer\",\"accepted\":[\"farmer\"]},{\"theme\":\"wales\",\"en\":\"Roman\",\"nl\":\"Romein\",\"id\":\"2-19-a\",\"prompt\":\"The _____ built many roads.\",\"direction\":\"MISSING WORDS\",\"answer\":\"Romans\",\"hint\":\"Romein\",\"accepted\":[\"Romans\"]},{\"theme\":\"wales\",\"en\":\"army\",\"nl\":\"leger\",\"id\":\"2-20-a\",\"prompt\":\"The _____ marched into the city.\",\"direction\":\"MISSING WORDS\",\"answer\":\"army\",\"hint\":\"leger\",\"accepted\":[\"army\"]},{\"theme\":\"wales\",\"en\":\"fort\",\"nl\":\"fort / vesting\",\"id\":\"2-21-a\",\"prompt\":\"They defended the _____ bravely.\",\"direction\":\"MISSING WORDS\",\"answer\":\"fort\",\"hint\":\"fort / vesting\",\"accepted\":[\"fort\"]},{\"theme\":\"wales\",\"en\":\"tradition\",\"nl\":\"traditie\",\"id\":\"2-22-a\",\"prompt\":\"It is a family _____.\",\"direction\":\"MISSING WORDS\",\"answer\":\"tradition\",\"hint\":\"traditie\",\"accepted\":[\"tradition\"]},{\"theme\":\"wales\",\"en\":\"symbol\",\"nl\":\"symbool\",\"id\":\"2-23-a\",\"prompt\":\"The dragon is a _____ of Wales.\",\"direction\":\"MISSING WORDS\",\"answer\":\"symbol\",\"hint\":\"symbool\",\"accepted\":[\"symbol\"]},{\"theme\":\"wales\",\"en\":\"dragon\",\"nl\":\"draak\",\"id\":\"2-24-a\",\"prompt\":\"The _____ flies over the castle.\",\"direction\":\"MISSING WORDS\",\"answer\":\"dragon\",\"hint\":\"draak\",\"accepted\":[\"dragon\"]},{\"theme\":\"wales\",\"en\":\"castle\",\"nl\":\"kasteel\",\"id\":\"2-25-a\",\"prompt\":\"They visited an old _____.\",\"direction\":\"MISSING WORDS\",\"answer\":\"castle\",\"hint\":\"kasteel\",\"accepted\":[\"castle\"]},{\"theme\":\"wales\",\"en\":\"king\",\"nl\":\"koning\",\"id\":\"2-26-a\",\"prompt\":\"The _____ gave a speech.\",\"direction\":\"MISSING WORDS\",\"answer\":\"king\",\"hint\":\"koning\",\"accepted\":[\"king\"]},{\"theme\":\"wales\",\"en\":\"prince\",\"nl\":\"prins\",\"id\":\"2-27-a\",\"prompt\":\"The _____ rode a white horse.\",\"direction\":\"MISSING WORDS\",\"answer\":\"prince\",\"hint\":\"prins\",\"accepted\":[\"prince\"]},{\"theme\":\"wales\",\"en\":\"battle\",\"nl\":\"slag / gevecht\",\"id\":\"2-28-a\",\"prompt\":\"The _____ lasted for hours.\",\"direction\":\"MISSING WORDS\",\"answer\":\"battle\",\"hint\":\"slag / gevecht\",\"accepted\":[\"battle\"]},{\"theme\":\"wales\",\"en\":\"survive\",\"nl\":\"overleven\",\"id\":\"2-29-a\",\"prompt\":\"They _____ the storm.\",\"direction\":\"MISSING WORDS\",\"answer\":\"survived\",\"hint\":\"overleven\",\"accepted\":[\"survived\"]},{\"theme\":\"scotland\",\"en\":\"history\",\"nl\":\"geschiedenis\",\"id\":\"2-30-a\",\"prompt\":\"Scotland has a long and interesting _____.\",\"direction\":\"MISSING WORDS\",\"answer\":\"history\",\"hint\":\"geschiedenis\",\"accepted\":[\"history\"]},{\"theme\":\"scotland\",\"en\":\"country\",\"nl\":\"land\",\"id\":\"2-31-a\",\"prompt\":\"Scotland is a beautiful _____ in the UK.\",\"direction\":\"MISSING WORDS\",\"answer\":\"country\",\"hint\":\"land\",\"accepted\":[\"country\"]},{\"theme\":\"scotland\",\"en\":\"brave\",\"nl\":\"dapper\",\"id\":\"2-32-a\",\"prompt\":\"The _____ warrior protected his people.\",\"direction\":\"MISSING WORDS\",\"answer\":\"brave\",\"hint\":\"dapper\",\"accepted\":[\"brave\"]},{\"theme\":\"scotland\",\"en\":\"tribe\",\"nl\":\"stam\",\"id\":\"2-33-a\",\"prompt\":\"Long ago, each _____ had its own leader.\",\"direction\":\"MISSING WORDS\",\"answer\":\"tribe\",\"hint\":\"stam\",\"accepted\":[\"tribe\"]},{\"theme\":\"scotland\",\"en\":\"castle\",\"nl\":\"kasteel\",\"id\":\"2-34-a\",\"prompt\":\"We visited a famous _____ in Scotland.\",\"direction\":\"MISSING WORDS\",\"answer\":\"castle\",\"hint\":\"kasteel\",\"accepted\":[\"castle\"]},{\"theme\":\"scotland\",\"en\":\"king\",\"nl\":\"koning\",\"id\":\"2-35-a\",\"prompt\":\"The _____ lived in a large castle.\",\"direction\":\"MISSING WORDS\",\"answer\":\"king\",\"hint\":\"koning\",\"accepted\":[\"king\"]},{\"theme\":\"scotland\",\"en\":\"war\",\"nl\":\"oorlog\",\"id\":\"2-36-a\",\"prompt\":\"The _____ changed the country forever.\",\"direction\":\"MISSING WORDS\",\"answer\":\"war\",\"hint\":\"oorlog\",\"accepted\":[\"war\"]},{\"theme\":\"scotland\",\"en\":\"freedom\",\"nl\":\"vrijheid\",\"id\":\"2-37-a\",\"prompt\":\"Many people fought for _____.\",\"direction\":\"MISSING WORDS\",\"answer\":\"freedom\",\"hint\":\"vrijheid\",\"accepted\":[\"freedom\"]},{\"theme\":\"scotland\",\"en\":\"hero\",\"nl\":\"held\",\"id\":\"2-38-a\",\"prompt\":\"The _____ helped the village in danger.\",\"direction\":\"MISSING WORDS\",\"answer\":\"hero\",\"hint\":\"held\",\"accepted\":[\"hero\"]},{\"theme\":\"scotland\",\"en\":\"culture\",\"nl\":\"cultuur\",\"id\":\"2-39-a\",\"prompt\":\"Scottish _____ includes music and traditions.\",\"direction\":\"MISSING WORDS\",\"answer\":\"culture\",\"hint\":\"cultuur\",\"accepted\":[\"culture\"]},{\"theme\":\"scotland\",\"en\":\"heritage\",\"nl\":\"erfgoed\",\"id\":\"2-40-a\",\"prompt\":\"They are proud of their _____.\",\"direction\":\"MISSING WORDS\",\"answer\":\"heritage\",\"hint\":\"erfgoed\",\"accepted\":[\"heritage\"]},{\"theme\":\"scotland\",\"en\":\"soldier\",\"nl\":\"soldaat\",\"id\":\"2-41-a\",\"prompt\":\"The _____ marched with his team.\",\"direction\":\"MISSING WORDS\",\"answer\":\"soldier\",\"hint\":\"soldaat\",\"accepted\":[\"soldier\"]},{\"theme\":\"scotland\",\"en\":\"village\",\"nl\":\"dorp\",\"id\":\"2-42-a\",\"prompt\":\"The _____ is small but friendly.\",\"direction\":\"MISSING WORDS\",\"answer\":\"village\",\"hint\":\"dorp\",\"accepted\":[\"village\"]},{\"theme\":\"scotland\",\"en\":\"capital city\",\"nl\":\"hoofdstad\",\"id\":\"2-43-a\",\"prompt\":\"Edinburgh is Scotland’s _____.\",\"direction\":\"MISSING WORDS\",\"answer\":\"capital city\",\"hint\":\"hoofdstad\",\"accepted\":[\"capital city\"]},{\"theme\":\"scotland\",\"en\":\"future\",\"nl\":\"toekomst\",\"id\":\"2-44-a\",\"prompt\":\"We hope for a bright _____.\",\"direction\":\"MISSING WORDS\",\"answer\":\"future\",\"hint\":\"toekomst\",\"accepted\":[\"future\"]},{\"theme\":\"northernireland\",\"en\":\"leader\",\"nl\":\"leider\",\"id\":\"2-45-a\",\"prompt\":\"A good _____ listens to all sides.\",\"direction\":\"MISSING WORDS\",\"answer\":\"leader\",\"hint\":\"leider\",\"accepted\":[\"leader\"]},{\"theme\":\"northernireland\",\"en\":\"race\",\"nl\":\"wedstrijd\",\"id\":\"2-46-a\",\"prompt\":\"The _____ started near the town and ended by the sea.\",\"direction\":\"MISSING WORDS\",\"answer\":\"race\",\"hint\":\"wedstrijd\",\"accepted\":[\"race\"]},{\"theme\":\"northernireland\",\"en\":\"shore\",\"nl\":\"kust / oever\",\"id\":\"2-47-a\",\"prompt\":\"We walked along the _____ and watched the waves.\",\"direction\":\"MISSING WORDS\",\"answer\":\"shore\",\"hint\":\"kust / oever\",\"accepted\":[\"shore\"]},{\"theme\":\"northernireland\",\"en\":\"sacrifice\",\"nl\":\"offer\",\"id\":\"2-48-a\",\"prompt\":\"Some people made a _____ to protect their community.\",\"direction\":\"MISSING WORDS\",\"answer\":\"sacrifice\",\"hint\":\"offer\",\"accepted\":[\"sacrifice\"]},{\"theme\":\"northernireland\",\"en\":\"pain\",\"nl\":\"pijn\",\"id\":\"2-49-a\",\"prompt\":\"The conflict caused a lot of _____ for many families.\",\"direction\":\"MISSING WORDS\",\"answer\":\"pain\",\"hint\":\"pijn\",\"accepted\":[\"pain\"]},{\"theme\":\"northernireland\",\"en\":\"legend\",\"nl\":\"legende\",\"id\":\"2-50-a\",\"prompt\":\"There is a _____ about a ship lost at sea.\",\"direction\":\"MISSING WORDS\",\"answer\":\"legend\",\"hint\":\"legende\",\"accepted\":[\"legend\"]},{\"theme\":\"northernireland\",\"en\":\"identity\",\"nl\":\"identiteit\",\"id\":\"2-51-a\",\"prompt\":\"For many people, _____ is connected to history and culture.\",\"direction\":\"MISSING WORDS\",\"answer\":\"identity\",\"hint\":\"identiteit\",\"accepted\":[\"identity\"]},{\"theme\":\"northernireland\",\"en\":\"flag\",\"nl\":\"vlag\",\"id\":\"2-52-a\",\"prompt\":\"The _____ can be a powerful symbol.\",\"direction\":\"MISSING WORDS\",\"answer\":\"flag\",\"hint\":\"vlag\",\"accepted\":[\"flag\"]},{\"theme\":\"northernireland\",\"en\":\"choice\",\"nl\":\"keuze\",\"id\":\"2-53-a\",\"prompt\":\"It was a difficult _____, but we decided together.\",\"direction\":\"MISSING WORDS\",\"answer\":\"choice\",\"hint\":\"keuze\",\"accepted\":[\"choice\"]},{\"theme\":\"northernireland\",\"en\":\"protect\",\"nl\":\"beschermen\",\"id\":\"2-54-a\",\"prompt\":\"People want to _____ what is important to them.\",\"direction\":\"MISSING WORDS\",\"answer\":\"protect\",\"hint\":\"beschermen\",\"accepted\":[\"protect\"]},{\"theme\":\"northernireland\",\"en\":\"generation\",\"nl\":\"generatie\",\"id\":\"2-55-a\",\"prompt\":\"Each _____ learns the story in a different way.\",\"direction\":\"MISSING WORDS\",\"answer\":\"generation\",\"hint\":\"generatie\",\"accepted\":[\"generation\"]},{\"theme\":\"northernireland\",\"en\":\"land\",\"nl\":\"land\",\"id\":\"2-56-a\",\"prompt\":\"This _____ has a long and complicated history.\",\"direction\":\"MISSING WORDS\",\"answer\":\"land\",\"hint\":\"land\",\"accepted\":[\"land\"]},{\"theme\":\"northernireland\",\"en\":\"sea\",\"nl\":\"zee\",\"id\":\"2-57-a\",\"prompt\":\"The _____ around Northern Ireland can be rough.\",\"direction\":\"MISSING WORDS\",\"answer\":\"sea\",\"hint\":\"zee\",\"accepted\":[\"sea\"]},{\"theme\":\"northernireland\",\"en\":\"winner\",\"nl\":\"winnaar\",\"id\":\"2-58-a\",\"prompt\":\"The _____ held the trophy and smiled.\",\"direction\":\"MISSING WORDS\",\"answer\":\"winner\",\"hint\":\"winnaar\",\"accepted\":[\"winner\"]},{\"theme\":\"northernireland\",\"en\":\"rule\",\"nl\":\"regel\",\"id\":\"2-59-a\",\"prompt\":\"There is a _____: be respectful when talking about symbols.\",\"direction\":\"MISSING WORDS\",\"answer\":\"rule\",\"hint\":\"regel\",\"accepted\":[\"rule\"]}];\nconst TITLES={1:'PICKLE 1 – WORD TYPING',2:'PICKLE 2 – MISSING WORDS',3:'PICKLE 3 – VOCAB DETECTIVE'};\nconst $=id=>document.getElementById(id);\n$('heading').textContent=TITLES[PICKLE_KIND];\nif(PICKLE_KIND!==1)$('directionControl').classList.add('hidden');\nlet themes=[\"england\",\"wales\",\"scotland\",\"northernireland\"],queue=[],index=0,score=0,misses=[],checked=false,previousIds=[],lastMistakes=[];\nconst simplify=s=>String(s).toLowerCase().trim().replace(/[’‘]/g,\"'\").replace(/\\s+/g,' ').replace(/[.!?]+$/,'');\nfunction answers(q){return [q.answer,...(q.accepted||[])].map(simplify)}\nfunction available(){return BANK.filter(q=>themes.includes(q.theme)&& (PICKLE_KIND!==1||$('direction').value==='both'||($('direction').value==='nl-en'?q.direction==='NL → EN':q.direction==='EN → NL')))}\nfunction shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}\nfunction updateScope(){let n=BANK.filter(q=>themes.includes(q.theme)).length;$('scope').textContent=themes.length+' lijsten · '+n+' vragen beschikbaar';}\nfunction start(bank){let pool=bank||available();let fresh=pool.filter(q=>!previousIds.includes(q.id));if(fresh.length<10){previousIds=[];fresh=pool.slice()}queue=shuffle(fresh.slice()).slice(0,10);previousIds.push(...queue.map(q=>q.id));index=0;score=0;misses=[];$('settings').classList.add('hidden');$('results').classList.add('hidden');$('quiz').classList.remove('hidden');render();}\nfunction render(){checked=false;const q=queue[index];$('number').textContent='QUESTION '+(index+1)+' / 10';$('points').textContent=score+' / 10 correct';$('bar').style.width=(index*10)+'%';$('prompt').textContent=q.prompt;$('hint').textContent=PICKLE_KIND===1?q.hint:PICKLE_KIND===2?'Nederlands: '+q.hint:'Lees de aanwijzing en typ het juiste Engelse woord.';$('answer').value='';$('answer').disabled=false;$('check').classList.remove('hidden');$('next').classList.add('hidden');$('feedback').classList.add('hidden');$('answer').focus();}\nfunction check(e){e.preventDefault();if(checked)return;const val=$('answer').value.trim();if(!val)return;checked=true;const q=queue[index],good=answers(q).includes(simplify(val));if(good)score++;else misses.push(q);$('points').textContent=score+' / 10 correct';$('answer').disabled=true;$('check').classList.add('hidden');$('next').classList.remove('hidden');$('feedback').className='feedback '+(good?'good':'bad');$('feedback').textContent=good?'✅ Correct! Well done!':'❌ Niet goed. Juiste antwoord: '+q.answer;$('next').textContent=index===9?'View results':'Next question →';$('next').focus();}\nfunction next(){if(index<9){index++;render()}else finish()}\nfunction finish(){lastMistakes=misses.slice();$('quiz').classList.add('hidden');$('results').classList.remove('hidden');$('finalscore').textContent=score+'/10 ('+(score*10)+'%)';$('finalnote').textContent=score===10?'Excellent! All answers correct.':misses.length+' woorden om extra te oefenen.';$('wronglist').replaceChildren();if(misses.length){let list=document.createElement('div');list.className='mistakes';let title=document.createElement('b');title.textContent='Review your mistakes';let ul=document.createElement('ul');misses.forEach(q=>{let li=document.createElement('li');li.textContent=q.prompt+' → '+q.answer;ul.append(li)});list.append(title,ul);$('wronglist').append(list)}$('practise').classList.toggle('hidden',misses.length===0);}\n$('start').onclick=()=>start();$('retry').onclick=()=>start();$('practise').onclick=()=>{let b=lastMistakes;let enough=b.length>=10?b:shuffle([...b,...available().filter(q=>!b.some(m=>m.id===q.id))]).slice(0,10);start(enough)};$('answerform').onsubmit=check;$('next').onclick=next;$('back').onclick=()=>parent.postMessage({type:'engliforce-nav',view:'vocab'},'*');$('direction').onchange=()=>{previousIds=[];updateScope()};window.addEventListener('message',e=>{if(e.source!==parent||!e.data||e.data.type!=='engliforce-theme-selection')return;let a=e.data.themes;if(Array.isArray(a)&&a.length){themes=a;previousIds=[];updateScope();if(!$('quiz').classList.contains('hidden')){ $('quiz').classList.add('hidden');$('settings').classList.remove('hidden');}}});updateScope();\nfunction reportHeight(){parent.postMessage({type:'engliforce-height',height:document.body.scrollHeight},'*')}new MutationObserver(reportHeight).observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true});window.addEventListener('load',reportHeight);\n<\/script><\/body><\/html>","pickle3":"<!DOCTYPE html><html lang=\"nl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>EngliForce Typing Pickle<\/title><style>\n:root{--green:#c62828;--light:#ff9b9b;--yellow:#ffb703}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at center,#202020 0%,#080808 100%);color:white;font:19px/1.5 'Trebuchet MS',Arial,sans-serif}header{background:var(--green);text-align:center;padding:25px 12px 38px;clip-path:polygon(0 0,100% 0,100% 85%,0 100%);border-bottom:5px solid var(--yellow)}h1{font:clamp(26px,4vw,45px) Impact,'Arial Narrow',Arial,sans-serif;margin:0}header p{margin:5px}.wrap{max-width:900px;margin:auto;padding:20px 16px 60px}button,select,input{font:inherit}button{cursor:pointer}.back,.btn{background:var(--green);color:#fff;border:0;border-bottom:4px solid #871717;border-radius:28px;padding:12px 22px;font-weight:bold}.back{display:block;margin:12px auto 25px}.btn:disabled{opacity:.5;cursor:not-allowed}.intro{text-align:center;color:#ffd0d0;margin:8px 0 25px}.settings{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:15px;padding:16px;margin-bottom:22px;background:#202020;border:2px solid var(--light);border-radius:16px}.settings label{display:flex;align-items:center;gap:8px}select{background:#fff;color:#121212;border-radius:8px;padding:7px}.question{background:#202020;border:2px solid var(--light);border-radius:18px;padding:24px;box-shadow:0 10px 26px #0005}.top{display:flex;justify-content:space-between;gap:10px;color:var(--yellow);font-weight:bold}.progress{height:9px;border-radius:20px;background:#515151;margin:15px 0 30px;overflow:hidden}.bar{height:100%;background:var(--green);transition:width .25s}.prompt{font-size:clamp(23px,3.6vw,33px);font-weight:bold;text-align:center;overflow-wrap:anywhere;padding:12px 0}.hint{text-align:center;color:#ffcf57;min-height:45px;margin-bottom:12px}.answer{width:100%;border:3px solid #ffcdd2;border-radius:12px;padding:15px;font-size:22px;color:#121212;background:white}.actions{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}.feedback{padding:14px;border-radius:12px;margin-top:15px;text-align:center;background:#414141}.good{border:2px solid #6ade84}.bad{border:2px solid #ffb703}.results{text-align:center}.results strong{color:var(--yellow);font-size:2rem}.mistakes{margin-top:20px;text-align:left;background:#202020;border-radius:14px;padding:20px}.mistakes li{margin:8px 0}small{color:#d0d0d0}.hidden{display:none!important}.chip{display:inline-block;background:#414141;border-radius:20px;padding:5px 12px;font-size:.9rem}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}@media(max-width:600px){.wrap{padding:12px}.question{padding:16px}}\n<\/style><style id=\"ef-mission3-dark-theme\">\n/* EngliForce Academy · Mission 3 — red on charcoal */\n:root{color-scheme:dark;--dark-bg:#101010;--card-bg:#202020;--card-border:#3b3b3b;--card-bg-done:#080808}\nhtml{background:#080808}\nbody{background:radial-gradient(ellipse at 50% 20%,#202020 0%,#080808 78%);color:#f5f5f5}\n::selection{background:#b71c1c;color:white}\n<\/style>\n<\/head><body><header><h1 id=\"heading\">PICKLE<\/h1><p>ENGLIFORCE ACADEMY · MISSION 3: THE UK<\/p><\/header><div class=\"wrap\"><button class=\"back\" id=\"back\">← TERUG NAAR VOCABULARY<\/button><p class=\"intro\">Elke ronde 10 typevragen · 60 vragen in de vragenbank<\/p><div class=\"settings\" id=\"settings\"><label id=\"directionControl\">Richting <select id=\"direction\"><option value=\"both\">NL → EN + EN → NL<\/option><option value=\"nl-en\">NL → EN<\/option><option value=\"en-nl\">EN → NL<\/option><\/select><\/label><span class=\"chip\" id=\"scope\">60 woorden<\/span><button class=\"btn\" id=\"start\">Start 10 questions<\/button><\/div><div class=\"question hidden\" id=\"quiz\"><div class=\"top\"><span id=\"number\"><\/span><span id=\"points\"><\/span><\/div><div class=\"progress\"><div class=\"bar\" id=\"bar\"><\/div><\/div><p class=\"prompt\" id=\"prompt\"><\/p><div class=\"hint\" id=\"hint\"><\/div><form id=\"answerform\"><input class=\"answer\" id=\"answer\" type=\"text\" autocomplete=\"off\" spellcheck=\"false\" autocapitalize=\"off\" aria-label=\"Typ je antwoord\" placeholder=\"Type your answer...\" required><div class=\"actions\"><button class=\"btn\" id=\"check\" type=\"submit\">Check answer<\/button><button class=\"btn hidden\" id=\"next\" type=\"button\">Next question →<\/button><\/div><\/form><div class=\"feedback hidden\" id=\"feedback\" role=\"status\" aria-live=\"polite\"><\/div><\/div><div class=\"results hidden\" id=\"results\"><h2>🏆 MISSION COMPLETED!<\/h2><p><strong id=\"finalscore\"><\/strong><\/p><p id=\"finalnote\"><\/p><div id=\"wronglist\"><\/div><div class=\"actions\"><button class=\"btn\" id=\"retry\">New 10 questions<\/button><button class=\"btn hidden\" id=\"practise\">Practice mistakes<\/button><\/div><\/div><\/div><script>\nconst PICKLE_KIND=3;\nconst BANK=[{\"theme\":\"england\",\"en\":\"complicated\",\"nl\":\"ingewikkeld\",\"id\":\"3-0-a\",\"prompt\":\"Dit onderwerp is heel ingewikkeld. (ingewikkeld)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"complicated\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"complicated\"]},{\"theme\":\"england\",\"en\":\"country\",\"nl\":\"land\",\"id\":\"3-1-a\",\"prompt\":\"Frankrijk is een mooi land. (land)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"country\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"country\"]},{\"theme\":\"england\",\"en\":\"difficult\",\"nl\":\"moeilijk\",\"id\":\"3-2-a\",\"prompt\":\"Deze toets is moeilijk. (moeilijk)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"difficult\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"difficult\"]},{\"theme\":\"england\",\"en\":\"exactly\",\"nl\":\"precies\",\"id\":\"3-3-a\",\"prompt\":\"Dat is precies wat ik bedoelde. (precies)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"exactly\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"exactly\"]},{\"theme\":\"england\",\"en\":\"government\",\"nl\":\"regering\",\"id\":\"3-4-a\",\"prompt\":\"De regering maakte een nieuwe wet. (regering)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"government\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"government\"]},{\"theme\":\"england\",\"en\":\"island\",\"nl\":\"eiland\",\"id\":\"3-5-a\",\"prompt\":\"Ze wonen op een klein eiland. (eiland)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"island\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"island\"]},{\"theme\":\"england\",\"en\":\"local\",\"nl\":\"lokaal / plaatselijk\",\"id\":\"3-6-a\",\"prompt\":\"We kochten lokaal eten. (lokaal / plaatselijk)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"local\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"local\"]},{\"theme\":\"england\",\"en\":\"nation\",\"nl\":\"natie / land\",\"id\":\"3-7-a\",\"prompt\":\"Onze natie viert feest vandaag. (natie / land)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"nation\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"nation\"]},{\"theme\":\"england\",\"en\":\"state\",\"nl\":\"staat\",\"id\":\"3-8-a\",\"prompt\":\"Californië is een grote staat. (staat)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"state\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"state\"]},{\"theme\":\"england\",\"en\":\"United Kingdom (UK)\",\"nl\":\"Verenigd Koninkrijk\",\"id\":\"3-9-a\",\"prompt\":\"Londen ligt in het Verenigd Koninkrijk. (Verenigd Koninkrijk)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"United Kingdom (UK)\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"United Kingdom (UK)\",\"United Kingdom\",\"UK\"]},{\"theme\":\"england\",\"en\":\"Great Britain (GB)\",\"nl\":\"Groot Brittannië\",\"id\":\"3-10-a\",\"prompt\":\"Groot Brittannië omvat Schotland. (Groot Brittannië)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"Great Britain (GB)\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"Great Britain (GB)\",\"Great Britain\",\"GB\"]},{\"theme\":\"england\",\"en\":\"remember (to)\",\"nl\":\"onthouden\",\"id\":\"3-11-a\",\"prompt\":\"Onthoud wat je geleerd hebt. (onthouden)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"remember (to)\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"remember (to)\",\"remember\",\"to remember\"]},{\"theme\":\"england\",\"en\":\"explain (to)\",\"nl\":\"uitleggen\",\"id\":\"3-12-a\",\"prompt\":\"Leg het alsjeblieft nog eens uit. (uitleggen)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"explain (to)\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"explain (to)\",\"explain\",\"to explain\"]},{\"theme\":\"england\",\"en\":\"arrive (to)\",\"nl\":\"aankomen\",\"id\":\"3-13-a\",\"prompt\":\"Ze kwamen laat aan. (aankomen)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"arrive (to)\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"arrive (to)\",\"arrive\",\"to arrive\"]},{\"theme\":\"england\",\"en\":\"travel (to)\",\"nl\":\"reizen\",\"id\":\"3-14-a\",\"prompt\":\"Ze reizen graag naar het buitenland. (reizen)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"travel (to)\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"travel (to)\",\"travel\",\"to travel\"]},{\"theme\":\"wales\",\"en\":\"landscape\",\"nl\":\"landschap\",\"id\":\"3-15-a\",\"prompt\":\"Het landschap is prachtig. (landschap)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"landscape\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"landscape\"]},{\"theme\":\"wales\",\"en\":\"valley\",\"nl\":\"vallei / dal\",\"id\":\"3-16-a\",\"prompt\":\"De vallei ligt tussen twee heuvels. (vallei / dal)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"valley\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"valley\"]},{\"theme\":\"wales\",\"en\":\"coastline\",\"nl\":\"kustlijn / kust\",\"id\":\"3-17-a\",\"prompt\":\"De kustlijn is lang en rotsachtig. (kustlijn / kust)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"coastline\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"coastline\"]},{\"theme\":\"wales\",\"en\":\"farmer\",\"nl\":\"boer\",\"id\":\"3-18-a\",\"prompt\":\"De boer werkt op het land. (boer)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"farmer\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"farmer\"]},{\"theme\":\"wales\",\"en\":\"Roman\",\"nl\":\"Romein\",\"id\":\"3-19-a\",\"prompt\":\"De Romeinen bouwden veel wegen. (Romein)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"Roman\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"Roman\"]},{\"theme\":\"wales\",\"en\":\"army\",\"nl\":\"leger\",\"id\":\"3-20-a\",\"prompt\":\"Het leger marcheerde de stad binnen. (leger)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"army\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"army\"]},{\"theme\":\"wales\",\"en\":\"fort\",\"nl\":\"fort / vesting\",\"id\":\"3-21-a\",\"prompt\":\"Ze verdedigden het fort dapper. (fort / vesting)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"fort\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"fort\"]},{\"theme\":\"wales\",\"en\":\"tradition\",\"nl\":\"traditie\",\"id\":\"3-22-a\",\"prompt\":\"Het is een familietraditie. (traditie)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"tradition\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"tradition\"]},{\"theme\":\"wales\",\"en\":\"symbol\",\"nl\":\"symbool\",\"id\":\"3-23-a\",\"prompt\":\"De draak is een symbool van Wales. (symbool)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"symbol\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"symbol\"]},{\"theme\":\"wales\",\"en\":\"dragon\",\"nl\":\"draak\",\"id\":\"3-24-a\",\"prompt\":\"De draak vliegt over het kasteel. (draak)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"dragon\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"dragon\"]},{\"theme\":\"wales\",\"en\":\"castle\",\"nl\":\"kasteel\",\"id\":\"3-25-a\",\"prompt\":\"Ze bezochten een oud kasteel. (kasteel)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"castle\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"castle\"]},{\"theme\":\"wales\",\"en\":\"king\",\"nl\":\"koning\",\"id\":\"3-26-a\",\"prompt\":\"De koning hield een toespraak. (koning)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"king\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"king\"]},{\"theme\":\"wales\",\"en\":\"prince\",\"nl\":\"prins\",\"id\":\"3-27-a\",\"prompt\":\"De prins reed op een wit paard. (prins)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"prince\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"prince\"]},{\"theme\":\"wales\",\"en\":\"battle\",\"nl\":\"slag / gevecht\",\"id\":\"3-28-a\",\"prompt\":\"De slag duurde uren. (slag / gevecht)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"battle\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"battle\"]},{\"theme\":\"wales\",\"en\":\"survive\",\"nl\":\"overleven\",\"id\":\"3-29-a\",\"prompt\":\"Ze overleefden de storm. (overleven)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"survive\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"survive\"]},{\"theme\":\"scotland\",\"en\":\"history\",\"nl\":\"geschiedenis\",\"id\":\"3-30-a\",\"prompt\":\"Schotland heeft een lange en interessante geschiedenis. (geschiedenis)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"history\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"history\"]},{\"theme\":\"scotland\",\"en\":\"country\",\"nl\":\"land\",\"id\":\"3-31-a\",\"prompt\":\"Schotland is een prachtig land in het VK. (land)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"country\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"country\"]},{\"theme\":\"scotland\",\"en\":\"brave\",\"nl\":\"dapper\",\"id\":\"3-32-a\",\"prompt\":\"De dappere krijger beschermde zijn volk. (dapper)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"brave\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"brave\"]},{\"theme\":\"scotland\",\"en\":\"tribe\",\"nl\":\"stam\",\"id\":\"3-33-a\",\"prompt\":\"Lang geleden had elke stam zijn eigen leider. (stam)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"tribe\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"tribe\"]},{\"theme\":\"scotland\",\"en\":\"castle\",\"nl\":\"kasteel\",\"id\":\"3-34-a\",\"prompt\":\"We bezochten een beroemd kasteel in Schotland. (kasteel)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"castle\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"castle\"]},{\"theme\":\"scotland\",\"en\":\"king\",\"nl\":\"koning\",\"id\":\"3-35-a\",\"prompt\":\"De koning woonde in een groot kasteel. (koning)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"king\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"king\"]},{\"theme\":\"scotland\",\"en\":\"war\",\"nl\":\"oorlog\",\"id\":\"3-36-a\",\"prompt\":\"De oorlog veranderde het land voorgoed. (oorlog)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"war\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"war\"]},{\"theme\":\"scotland\",\"en\":\"freedom\",\"nl\":\"vrijheid\",\"id\":\"3-37-a\",\"prompt\":\"Veel mensen vochten voor vrijheid. (vrijheid)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"freedom\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"freedom\"]},{\"theme\":\"scotland\",\"en\":\"hero\",\"nl\":\"held\",\"id\":\"3-38-a\",\"prompt\":\"De held hielp het dorp in gevaar. (held)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"hero\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"hero\"]},{\"theme\":\"scotland\",\"en\":\"culture\",\"nl\":\"cultuur\",\"id\":\"3-39-a\",\"prompt\":\"De Schotse cultuur bevat muziek en tradities. (cultuur)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"culture\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"culture\"]},{\"theme\":\"scotland\",\"en\":\"heritage\",\"nl\":\"erfgoed\",\"id\":\"3-40-a\",\"prompt\":\"Ze zijn trots op hun erfgoed. (erfgoed)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"heritage\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"heritage\"]},{\"theme\":\"scotland\",\"en\":\"soldier\",\"nl\":\"soldaat\",\"id\":\"3-41-a\",\"prompt\":\"De soldaat marcheerde met zijn team. (soldaat)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"soldier\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"soldier\"]},{\"theme\":\"scotland\",\"en\":\"village\",\"nl\":\"dorp\",\"id\":\"3-42-a\",\"prompt\":\"Het dorp is klein maar vriendelijk. (dorp)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"village\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"village\"]},{\"theme\":\"scotland\",\"en\":\"capital city\",\"nl\":\"hoofdstad\",\"id\":\"3-43-a\",\"prompt\":\"Edinburgh is de hoofdstad van Schotland. (hoofdstad)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"capital city\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"capital city\"]},{\"theme\":\"scotland\",\"en\":\"future\",\"nl\":\"toekomst\",\"id\":\"3-44-a\",\"prompt\":\"We hopen op een mooie toekomst. (toekomst)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"future\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"future\"]},{\"theme\":\"northernireland\",\"en\":\"leader\",\"nl\":\"leider\",\"id\":\"3-45-a\",\"prompt\":\"Een goede leider luistert naar alle kanten. (leider)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"leader\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"leader\"]},{\"theme\":\"northernireland\",\"en\":\"race\",\"nl\":\"wedstrijd\",\"id\":\"3-46-a\",\"prompt\":\"De wedstrijd begon bij het stadje en eindigde bij de zee. (wedstrijd)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"race\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"race\"]},{\"theme\":\"northernireland\",\"en\":\"shore\",\"nl\":\"kust / oever\",\"id\":\"3-47-a\",\"prompt\":\"We liepen langs de kust / oever en keken naar de golven. (kust / oever)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"shore\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"shore\"]},{\"theme\":\"northernireland\",\"en\":\"sacrifice\",\"nl\":\"offer\",\"id\":\"3-48-a\",\"prompt\":\"Sommige mensen brachten een offer om hun gemeenschap te beschermen. (offer)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"sacrifice\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"sacrifice\"]},{\"theme\":\"northernireland\",\"en\":\"pain\",\"nl\":\"pijn\",\"id\":\"3-49-a\",\"prompt\":\"Het conflict veroorzaakte veel pijn voor veel families. (pijn)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"pain\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"pain\"]},{\"theme\":\"northernireland\",\"en\":\"legend\",\"nl\":\"legende\",\"id\":\"3-50-a\",\"prompt\":\"Er is een legende over een schip dat op zee verdween. (legende)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"legend\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"legend\"]},{\"theme\":\"northernireland\",\"en\":\"identity\",\"nl\":\"identiteit\",\"id\":\"3-51-a\",\"prompt\":\"Voor veel mensen is identiteit verbonden met geschiedenis en cultuur. (identiteit)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"identity\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"identity\"]},{\"theme\":\"northernireland\",\"en\":\"flag\",\"nl\":\"vlag\",\"id\":\"3-52-a\",\"prompt\":\"De vlag kan een krachtig symbool zijn. (vlag)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"flag\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"flag\"]},{\"theme\":\"northernireland\",\"en\":\"choice\",\"nl\":\"keuze\",\"id\":\"3-53-a\",\"prompt\":\"Het was een moeilijke keuze, maar we besloten samen. (keuze)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"choice\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"choice\"]},{\"theme\":\"northernireland\",\"en\":\"protect\",\"nl\":\"beschermen\",\"id\":\"3-54-a\",\"prompt\":\"Mensen willen beschermen wat belangrijk voor hen is. (beschermen)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"protect\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"protect\"]},{\"theme\":\"northernireland\",\"en\":\"generation\",\"nl\":\"generatie\",\"id\":\"3-55-a\",\"prompt\":\"Elke generatie leert het verhaal op een andere manier. (generatie)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"generation\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"generation\"]},{\"theme\":\"northernireland\",\"en\":\"land\",\"nl\":\"land\",\"id\":\"3-56-a\",\"prompt\":\"Dit land heeft een lange en ingewikkelde geschiedenis. (land)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"land\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"land\"]},{\"theme\":\"northernireland\",\"en\":\"sea\",\"nl\":\"zee\",\"id\":\"3-57-a\",\"prompt\":\"De zee rond Noord-Ierland kan wild zijn. (zee)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"sea\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"sea\"]},{\"theme\":\"northernireland\",\"en\":\"winner\",\"nl\":\"winnaar\",\"id\":\"3-58-a\",\"prompt\":\"De winnaar hield de beker vast en glimlachte. (winnaar)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"winner\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"winner\"]},{\"theme\":\"northernireland\",\"en\":\"rule\",\"nl\":\"regel\",\"id\":\"3-59-a\",\"prompt\":\"Er is een regel: wees respectvol wanneer je over symbolen praat. (regel)\",\"direction\":\"VOCAB DETECTIVE\",\"answer\":\"rule\",\"hint\":\"Welke Engelse woordgroep past bij de Nederlandse aanwijzing?\",\"accepted\":[\"rule\"]}];\nconst TITLES={1:'PICKLE 1 – WORD TYPING',2:'PICKLE 2 – MISSING WORDS',3:'PICKLE 3 – VOCAB DETECTIVE'};\nconst $=id=>document.getElementById(id);\n$('heading').textContent=TITLES[PICKLE_KIND];\nif(PICKLE_KIND!==1)$('directionControl').classList.add('hidden');\nlet themes=[\"england\",\"wales\",\"scotland\",\"northernireland\"],queue=[],index=0,score=0,misses=[],checked=false,previousIds=[],lastMistakes=[];\nconst simplify=s=>String(s).toLowerCase().trim().replace(/[’‘]/g,\"'\").replace(/\\s+/g,' ').replace(/[.!?]+$/,'');\nfunction answers(q){return [q.answer,...(q.accepted||[])].map(simplify)}\nfunction available(){return BANK.filter(q=>themes.includes(q.theme)&& (PICKLE_KIND!==1||$('direction').value==='both'||($('direction').value==='nl-en'?q.direction==='NL → EN':q.direction==='EN → NL')))}\nfunction shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}\nfunction updateScope(){let n=BANK.filter(q=>themes.includes(q.theme)).length;$('scope').textContent=themes.length+' lijsten · '+n+' vragen beschikbaar';}\nfunction start(bank){let pool=bank||available();let fresh=pool.filter(q=>!previousIds.includes(q.id));if(fresh.length<10){previousIds=[];fresh=pool.slice()}queue=shuffle(fresh.slice()).slice(0,10);previousIds.push(...queue.map(q=>q.id));index=0;score=0;misses=[];$('settings').classList.add('hidden');$('results').classList.add('hidden');$('quiz').classList.remove('hidden');render();}\nfunction render(){checked=false;const q=queue[index];$('number').textContent='QUESTION '+(index+1)+' / 10';$('points').textContent=score+' / 10 correct';$('bar').style.width=(index*10)+'%';$('prompt').textContent=q.prompt;$('hint').textContent=PICKLE_KIND===1?q.hint:PICKLE_KIND===2?'Nederlands: '+q.hint:'Lees de aanwijzing en typ het juiste Engelse woord.';$('answer').value='';$('answer').disabled=false;$('check').classList.remove('hidden');$('next').classList.add('hidden');$('feedback').classList.add('hidden');$('answer').focus();}\nfunction check(e){e.preventDefault();if(checked)return;const val=$('answer').value.trim();if(!val)return;checked=true;const q=queue[index],good=answers(q).includes(simplify(val));if(good)score++;else misses.push(q);$('points').textContent=score+' / 10 correct';$('answer').disabled=true;$('check').classList.add('hidden');$('next').classList.remove('hidden');$('feedback').className='feedback '+(good?'good':'bad');$('feedback').textContent=good?'✅ Correct! Well done!':'❌ Niet goed. Juiste antwoord: '+q.answer;$('next').textContent=index===9?'View results':'Next question →';$('next').focus();}\nfunction next(){if(index<9){index++;render()}else finish()}\nfunction finish(){lastMistakes=misses.slice();$('quiz').classList.add('hidden');$('results').classList.remove('hidden');$('finalscore').textContent=score+'/10 ('+(score*10)+'%)';$('finalnote').textContent=score===10?'Excellent! All answers correct.':misses.length+' woorden om extra te oefenen.';$('wronglist').replaceChildren();if(misses.length){let list=document.createElement('div');list.className='mistakes';let title=document.createElement('b');title.textContent='Review your mistakes';let ul=document.createElement('ul');misses.forEach(q=>{let li=document.createElement('li');li.textContent=q.prompt+' → '+q.answer;ul.append(li)});list.append(title,ul);$('wronglist').append(list)}$('practise').classList.toggle('hidden',misses.length===0);}\n$('start').onclick=()=>start();$('retry').onclick=()=>start();$('practise').onclick=()=>{let b=lastMistakes;let enough=b.length>=10?b:shuffle([...b,...available().filter(q=>!b.some(m=>m.id===q.id))]).slice(0,10);start(enough)};$('answerform').onsubmit=check;$('next').onclick=next;$('back').onclick=()=>parent.postMessage({type:'engliforce-nav',view:'vocab'},'*');$('direction').onchange=()=>{previousIds=[];updateScope()};window.addEventListener('message',e=>{if(e.source!==parent||!e.data||e.data.type!=='engliforce-theme-selection')return;let a=e.data.themes;if(Array.isArray(a)&&a.length){themes=a;previousIds=[];updateScope();if(!$('quiz').classList.contains('hidden')){ $('quiz').classList.add('hidden');$('settings').classList.remove('hidden');}}});updateScope();\nfunction reportHeight(){parent.postMessage({type:'engliforce-height',height:document.body.scrollHeight},'*')}new MutationObserver(reportHeight).observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true});window.addEventListener('load',reportHeight);\n<\/script><\/body><\/html>"};
+  const pickleFrames={};
+  const loaded={pickle1:false,pickle2:false,pickle3:false};
+  const vocabPage=document.getElementById('vocab-page');
+  for(const key of Object.keys(pickleDocuments)) {
+    const frame=document.getElementById('frame-'+key);
+    pickleFrames[key]=frame;
+    frame.addEventListener('load',()=>{
+      if(loaded[key] && frame.contentWindow)frame.contentWindow.postMessage({type:'engliforce-theme-selection',themes:getSelectedThemes()},'*');
+    });
+  }
+  window.notifyPickleSelections=function(){
+    const themes=getSelectedThemes();
+    for(const [key,frame] of Object.entries(pickleFrames)) {
+      if(loaded[key] && frame.contentWindow)frame.contentWindow.postMessage({type:'engliforce-theme-selection',themes},'*');
+    }
+  };
+  window.showPage=function(key){
+    if(key!=='vocab' && !Object.prototype.hasOwnProperty.call(pickleFrames,key))return;
+    if (key!=='vocab') renderVideoChoices(); // stopt afspelen bij het openen van een Pickle
+    if(key!=='vocab' && !loaded[key]){
+      loaded[key]=true;
+      pickleFrames[key].srcdoc=pickleDocuments[key];
+    }
+    vocabPage.classList.toggle('hidden-page',key!=='vocab');
+    for(const [name,frame] of Object.entries(pickleFrames)){
+      frame.classList.toggle('active',name===key);
+      frame.setAttribute('aria-hidden',name===key?'false':'true');
+    }
+    window.scrollTo({top:0,behavior:'instant'});
+  };
+  window.addEventListener('message',event=>{
+    const source=Object.keys(pickleFrames).find(key=>pickleFrames[key].contentWindow===event.source);
+    if(!source||!event.data||typeof event.data!=='object')return;
+    if(event.data.type==='engliforce-nav' && event.data.view==='vocab') showPage('vocab');
+    if(event.data.type==='engliforce-height' && Number.isFinite(event.data.height)){
+      pickleFrames[source].style.height=Math.max(200,Math.min(20000,event.data.height+3))+'px';
+    }
+  });
+  showPage('vocab');
+})();
+</script>
+</body>
+</html>

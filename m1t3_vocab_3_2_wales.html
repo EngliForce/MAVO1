@@ -7,7 +7,7 @@
   <style>
     body {
       font-family: 'Segoe UI', sans-serif;
-      background-color: #fdf0f0;
+      background-color: #080808;
       margin: 0;
       padding: 0;
     }
@@ -22,14 +22,14 @@
       text-align: center;
     }
     section {
-      background-color: white;
+      background-color: #202020;
       border-radius: 12px;
       padding: 1.5rem;
       margin-bottom: 2rem;
       box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     }
     h2 {
-      color: #c62828;
+      color: #ff9292;
     }
     .table-row {
       display: flex;
@@ -49,7 +49,7 @@
     }
     th {
       font-weight: bold;
-      background-color: #fbe9e7;
+      background-color: #4a2525;
     }
     td {
       font-weight: normal;
@@ -92,7 +92,7 @@
       border: none;
     }
     footer {
-      background-color: #ffebee;
+      background-color: #2c1c1c;
       text-align: center;
       padding: 1rem;
       font-size: 0.9rem;
@@ -142,6 +142,59 @@
       margin-top: 2rem;
     }
   </style>
+<style>
+.ef-m3-nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;padding:13px 15px;margin:0 auto;max-width:100%;font:700 15px/1.3 Arial,sans-serif;box-sizing:border-box}
+.ef-m3-nav a{background:#b71c1c;color:#fff;text-decoration:none;padding:12px 17px;border-radius:10px;border-bottom:3px solid #871717;display:inline-block;text-align:center}
+.ef-m3-nav a:hover,.ef-m3-nav a:focus-visible{background:#c62828;outline:2px solid #ffb703;outline-offset:3px}
+</style>
+<style id="ef-mission3-dark-theme">
+/* EngliForce Academy · Mission 3 — red on charcoal, same visual language as the mission index */
+:root{color-scheme:dark;--ef-red:#c62828;--ef-red-dark:#b71c1c;--ef-red-light:#ff9292;--ef-gold:#ffb703;--ef-black:#080808;--ef-panel:#202020;--ef-border:#464646;--ef-white:#f5f5f5}
+*{box-sizing:border-box}
+html{background:var(--ef-black)}
+body{font-family:'Trebuchet MS',Arial,sans-serif;background:radial-gradient(ellipse at 50% 20%,#202020 0%,#080808 78%);color:var(--ef-white);min-height:100vh}
+header{background:var(--ef-red);color:#fff;padding:2.5rem 1rem 2.8rem;text-align:center;border-bottom:5px solid var(--ef-gold);box-shadow:0 10px 26px #0008}
+header h1{font-family:Impact,'Arial Narrow',Arial,sans-serif;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:1.6px;line-height:1.18;margin:0;text-shadow:3px 3px 0 #941b1b;color:white}
+header p{font-weight:bold;margin:8px 0 0;color:#fff}
+main{width:100%;max-width:1000px;margin:0 auto;padding:clamp(12px,3vw,30px)}
+section{background:var(--ef-panel);color:var(--ef-white);border:2px solid #474747;border-radius:20px;box-shadow:0 8px 24px #0005;margin-bottom:24px;padding:clamp(16px,3vw,28px);max-width:100%;overflow-x:auto}
+h2,h3{color:var(--ef-red-light);font-family:'Trebuchet MS',Arial,sans-serif}
+h2{font-size:clamp(1.45rem,3vw,1.9rem);margin-top:0}
+h3{font-size:1.25rem}
+a{color:var(--ef-red-light)}
+.tip,.rule,.example{background:#2c1c1c;color:#f5f5f5;border:1px solid #734141;border-left:5px solid var(--ef-red);border-radius:11px;box-shadow:none}
+.tip h3,.rule strong,.example strong,.example h3,.word,.present-continuous,.tag{color:var(--ef-red-light)}
+.tag{background:#392020}
+table{width:auto;max-width:100%;min-width:0;background:#191919;color:#f5f5f5;border-collapse:collapse;border-color:#494949}
+table th,table td{border:1px solid #494949}
+table th{background:var(--ef-red-dark);color:#fff}
+table td{background:#1b1b1b;color:#f5f5f5}
+table tr:nth-child(even) td{background:#252525}
+.table-wrap,.table-column{max-width:100%;min-width:0;overflow-x:auto}
+.table-row{max-width:100%}
+.video-card,.video-caption{color:#e5e5e5}
+.pickle-card,.pickle{background:#2c1c1c;color:var(--ef-red-light);border:2px solid var(--ef-red);border-radius:15px;box-shadow:0 5px 15px #0005;text-decoration:none}
+.pickle-card span,.pickle small{color:#f0d7d7}
+.pickle-card:hover,.pickle:hover{background:#572525;color:#fff;border-color:var(--ef-red-light);box-shadow:0 8px 20px #0007}
+.pickle-card:focus-visible,.pickle:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--ef-gold);outline-offset:3px}
+.nav a,.ef-m3-nav a,.links a,.links button,.oefen-link,.toggle-button,#check,#next,#again,.action-link{background:var(--ef-red-dark);color:#fff;border-bottom-color:#871717}
+.nav a:hover,.ef-m3-nav a:hover,.links a:hover,.links button:hover,.oefen-link:hover,.toggle-button:hover,#check:hover,#next:hover,#again:hover,.action-link:hover{background:var(--ef-red)}
+.exercise{background:#161616;color:var(--ef-white);border:2px solid var(--ef-red);box-shadow:0 5px 16px #0005}
+.answer,input[type="text"],select,textarea{background:#111;color:#fff;border:2px solid #686868}
+.answer::placeholder,input::placeholder{color:#bdbdbd}
+.choices button{background:#392020;color:#ffe1e1;border:2px solid #b75b5b}
+.choices button:hover,.choices button.selected{background:#c62828;color:white;border-color:#ff9292}
+.choices button:disabled{opacity:.7}
+.progress{background:#444}
+.progress span{background:var(--ef-red)}
+.correct{color:#79e3a0}
+.incorrect{color:#ff9b9b}
+.secondary{background:#3e3e3e;color:white;border-bottom-color:#242424}
+.secondary:hover{background:#545454}
+footer{background:#111;color:#c9c9c9;border-top:1px solid #393939;text-align:center}
+::selection{background:#b71c1c;color:#fff}
+@media(max-width:650px){header{padding:1.9rem 12px 2rem}section{padding:16px;margin-bottom:16px}main{padding:12px}table th,table td{padding:8px}.table-column{width:100%;overflow-x:auto}}
+</style>
 </head>
 <body>
 
@@ -149,6 +202,7 @@
   <img src="Logo.png" alt="EngliForce Logo" style="display: block; margin: 0 auto 1rem auto; width: 120px; height: auto;">
   <h1>Vocabulary 3.2: Wales</h1>
 </header>
+<nav class="ef-m3-nav" aria-label="Mission 3 navigatie"><a href="m1t3_vocab_theme_3.html">← TERUG NAAR VOCABULARY</a><a href="m1t3_theme_3.html">MISSION 3</a></nav>
 
 <main>
 
@@ -262,6 +316,7 @@
   }
 </script>
 
+<nav class="ef-m3-nav" aria-label="Mission 3 navigatie"><a href="m1t3_vocab_theme_3.html">← TERUG NAAR VOCABULARY</a><a href="m1t3_theme_3.html">MISSION 3</a></nav>
 </body>
 </html>
 

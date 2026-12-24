@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<title>EngliForce Academy – Mission 3 Test Generator</title>
+<style>
+
+
+        :root {
+            /* Rode accenten voor Mission 3 */
+            --hero-red-main: #c62828;
+            --hero-red-dark: #b71c1c;
+            --hero-red-glow: rgba(198, 40, 40, 0.4);
+            --hero-yellow: #ffb703;
+            
+            /* Donkere achtergrondkleuren uit Theme 4 */
+            --dark-bg: #101010;
+            --card-bg: #202020;
+            --card-border: #3b3b3b;
+            --card-bg-done: #080808;
+        }
+
+        body {
+            font-family: 'Trebuchet MS', Arial, sans-serif;
+            background: radial-gradient(circle at center, #202020 0%, #080808 100%);
+            color: white;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--hero-red-main);
+            padding: 2.5rem 1rem;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            border-bottom: 5px solid var(--hero-yellow);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            color: white;
+        }
+
+        h1 {
+            font-family: Impact, 'Arial Narrow', sans-serif;
+            font-size: 3.5rem;
+            letter-spacing: 3px;
+            margin: 0;
+            text-shadow: 4px 4px 0px var(--hero-red-dark);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .learning-goals {
+            background: var(--card-bg);
+            border: 3px solid var(--hero-red-main);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px var(--hero-red-glow);
+        }
+
+        .learning-goals h2 {
+            font-family: Impact, 'Arial Narrow', sans-serif;
+            font-size: 2.2rem;
+            color: #ff8585;
+            margin-top: 0;
+            letter-spacing: 1px;
+        }
+
+        .learning-goals p {
+            color: #e2e8f0;
+            font-size: 1.1rem;
+        }
+
+        .divider {
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--hero-red-main), transparent);
+            margin: 60px 0 20px 0;
+            border-radius: 2px;
+            box-shadow: 0 0 15px var(--hero-red-main);
+        }
+
+        .section-title {
+            font-family: Impact, 'Arial Narrow', sans-serif;
+            font-size: 2.8rem;
+            color: #ff8585;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 3px solid var(--card-border);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            border-color: #ff8585;
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .power-icon {
+            font-size: 2.5rem;
+            background: rgba(255,255,255,0.05);
+            width: 65px; height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .name {
+            font-weight: bold;
+            font-size: 1.45rem;
+            margin-bottom: 8px;
+            color: #f8fafc;
+            text-align: center;
+        }
+
+        .desc {
+            font-size: 1.05rem;
+            color: #dedede;
+            flex-grow: 1;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            background: var(--card-border);
+            border: none;
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: Impact, 'Arial Narrow', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            z-index: 5;
+        }
+
+        .card.done {
+            border-color: #ff8585;
+            background: var(--card-bg-done);
+            box-shadow: 0 0 20px var(--hero-red-glow);
+        }
+
+        .card.done .btn {
+            background: var(--hero-red-main);
+            color: white;
+        }
+
+        .star {
+            position: fixed;
+            pointer-events: none;
+            font-size: 3rem;
+            z-index: 1000;
+            animation: starFly 0.8s forwards;
+        }
+
+        @keyframes starFly {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(2) translateY(-150px); opacity: 0; }
+        }
+    
+
+/* Mission 3 page additions. Does not load external fonts, scripts or trackers. */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-y: auto; }
+body { overflow-x: hidden; }
+header { min-height: 180px; }
+header h1 { line-height: 1.12; }
+header p { margin-bottom: 14px; }
+.main-menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; margin-top: 32px; }
+.menu-card { min-height: 345px; align-items: center; gap: 8px; text-align: center; padding: 26px 19px; }
+.menu-card .power-icon { width: 78px; height: 78px; font-size: 2.9rem; }
+.menu-card .card-header { margin: 0 0 9px; }
+.menu-card .name { font-size: 1.55rem; }
+.menu-card .desc { line-height: 1.5; font-size: 1.07rem; color: #e5e5e5; }
+.menu-card .meta { color: #c3c3c3; font-size: 0.98rem; margin-bottom: 14px; }
+.action-btn { display: block; width: 100%; background: #b71c1c; color: white; border: 0; border-bottom: 4px solid #871717; border-radius: 12px; text-align: center; padding: 14px 9px; text-decoration: none; cursor: pointer; font: 1.3rem Impact, 'Arial Narrow', sans-serif; letter-spacing: 0.5px; transition: background .18s, transform .18s; margin-top: auto; }
+.action-btn:hover, .action-btn:focus-visible { background: #c62828; transform: translateY(-2px); }
+.action-btn:focus-visible, .card:focus-visible, .btn:focus-visible { outline: 3px solid #ffb703; outline-offset: 3px; }
+.content-panel { margin-top: 34px; }
+.content-panel[hidden] { display: none !important; }
+.panel-title { color: #ff8585; font-family: Impact, 'Arial Narrow', sans-serif; letter-spacing: 1px; font-size: 2.1rem; margin: 0 0 8px; text-align:center; }
+.panel-intro { text-align: center; color:#e2e8f0; font-size: 1.13rem; line-height: 1.6; max-width:720px; margin: 0 auto 10px; }
+.grammar-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(225px,1fr)); gap: 23px; margin-top: 25px; }
+.grammar-card { cursor: default; padding: 18px; min-height: 253px; }
+.grammar-card .name { font-size:1.36rem; }
+.grammar-card .desc { font-size: 1rem; }
+.grammar-card .card-header { margin-bottom: 8px; }
+.grammar-card .power-icon { width: 63px; height: 63px; font-size: 2.5rem; }
+.grammar-card .topic-link { display:flex; flex-direction:column; flex:1; gap:3px; color: inherit; text-decoration:none; }
+.grammar-card .topic-link:focus-visible { outline: 2px solid var(--hero-yellow); outline-offset: 4px; border-radius: 9px; }
+.grammar-card .btn { margin-top: 12px; font-size: 1.19rem; width: 100%; }
+.grammar-card .btn:hover { background: #b71c1c; }
+.grammar-card.done .btn { background: var(--hero-red-main); }
+.grammar-card.done .btn::before { content:'✓ '; }
+.notice-panel { padding: 28px; border: 2px solid var(--hero-red-main); border-radius: 20px; background: var(--card-bg); max-width: 720px; margin: 28px auto 0; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.notice-panel p { color:#e6e6e6; font-size:1.1rem; line-height:1.65; }
+.notice-panel .power-icon { margin: 0 auto 15px; }
+.secondary-btn { display:block; margin:25px auto 0; min-width:185px; width:max-content; max-width:100%; padding:11px 19px; background:var(--card-border); }
+.status-note { text-align:center; color:#b8b8b8; font-size:.91rem; padding:0 15px; margin-top:29px; }
+footer { padding: 20px 0 10px; }
+@media(max-width: 850px) {
+  .main-menu { grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); }
+  .menu-card { min-height: 305px; }
+}
+@media(max-width: 610px) {
+  header { padding:2.2rem 1rem; min-height:unset; }
+  header h1 { font-size: clamp(2rem, 9vw, 3.1rem); letter-spacing:1.5px; }
+  header p { font-size: 1rem; }
+  main { padding: 17px 14px; margin: 4px auto; }
+  .main-menu { grid-template-columns:1fr; margin-top:22px; gap:16px; }
+  .menu-card { min-height: 0; padding: 23px; }
+  .menu-card .power-icon { width: 65px; height: 65px; font-size: 2.6rem; }
+  .grammar-grid { grid-template-columns:1fr; }
+  .section-title { font-size:2.25rem; }
+  .panel-title { font-size:1.95rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto } .card,.btn,.action-btn { transition:none !important; } }
+
+
+/* Menu tegels zijn rechtstreeks aanklikbaar; ACHIEVED is de enige aparte bediening. */
+.main-menu .menu-card:has(.menu-card-link){position:relative;cursor:pointer}
+.menu-card-link{display:flex;flex-direction:column;align-items:center;flex:1;width:100%;text-decoration:none;color:inherit;gap:8px}
+.menu-card-link::after{content:"";position:absolute;inset:0;z-index:1;border-radius:18px}
+.menu-card-link:focus-visible{outline:0}
+.menu-card:has(.menu-card-link:focus-visible){outline:3px solid var(--hero-yellow);outline-offset:4px}
+.menu-card .menu-achieved{position:relative;z-index:2;width:100%;margin-top:auto;background:var(--card-border);border:2px solid #666666;min-height:50px}
+.menu-card.done .menu-achieved,.menu-card .menu-achieved[aria-pressed="true"]{background:var(--hero-red-main);border-color:#ffcdd2}
+.menu-card.done .menu-achieved::before{content:"✓ ";}
+
+/* Generator in oorspronkelijke Mission 3-stijl. */
+#test-toggle.menu-card-link {font-family:inherit;color:inherit;border:0;padding:0;
+ background:transparent;text-align:center;cursor:pointer;justify-content:flex-start;}
+#test-toggle.menu-card-link:focus-visible{outline:none;}
+.menu-card:has(#test-toggle:focus-visible){outline:3px solid var(--hero-yellow);outline-offset:4px;}
+#test-panel{--green:var(--hero-red-main);--deepgreen:var(--hero-red-dark);
+ --yellow:var(--hero-yellow);--accent:#a7dfbb;--danger:#ffb7ad;
+ max-width:1000px;margin:30px auto 0;padding:clamp(18px,3vw,27px);
+ background:var(--card-bg);border:3px solid var(--hero-red-main);
+ border-radius:20px;box-shadow:0 10px 30px var(--hero-red-glow);color:#f8fafc;}
+#test-panel[hidden],#test-panel [hidden]{display:none!important;}
+#test-panel *{box-sizing:border-box;}
+#test-panel p {line-height:1.55;}
+#test-panel .panel-title {text-align:left;font-size:2.15rem;color:#ff8585;}
+#test-panel .action-btn{width:auto;max-width:100%;min-width:165px;padding:12px 18px;
+ border-bottom:4px solid #871717;background:var(--hero-red-dark);font-size:1.08rem;
+ border-radius:12px;color:#fff;text-decoration:none;cursor:pointer;}
+#test-panel .action-btn:hover {background:var(--hero-red-main);}
+#test-panel .action-btn.secondary{background:var(--card-border);border-bottom-color:#242424;}
+#test-panel .action-btn.warn{background:#87463e;border-bottom-color:#642922;}
+#test-panel .action-btn:disabled{opacity:.5;cursor:not-allowed;}
+#test-panel button:focus-visible,#test-panel a:focus-visible,
+#test-panel input:focus-visible,#test-panel select:focus-visible {outline:3px solid var(--hero-yellow);outline-offset:3px;}
+#test-panel .section-sub {color:#a7dfbb;}
+#test-panel .switch-line {background:#171717;border-color:var(--card-border);}
+#test-panel .switch-line:has(input:checked){background:#11362d;border-color:#ff8585;}
+#test-panel .question-card,#test-panel .result-topic{background:#1c1c1c;}
+#test-panel .question-pool-count{color:#e4f8ef;}
+#test-panel .privacy{text-align:left;}
+#test-panel .panel-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:23px; }
+#test-panel .panel-actions > * { width:auto; min-width:180px; }
+#test-panel .tagline, #test-panel .privacy { color:#c9c9c9; text-align:center; font-size:.89rem; }
+#test-panel .tagline { margin:30px 10px 0; }
+#test-panel .quiz-setup-intro { max-width:770px; }
+#test-panel .section-sub { text-transform:uppercase; font-size:1rem; font-weight:850; color:var(--accent); letter-spacing:.5px; margin:23px 0 11px; }
+#test-panel .select-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:11px; }
+#test-panel .switch-line { position:relative; background:#181818; border:2px solid #4e4e4e; border-radius:14px; display:flex; align-items:center; gap:11px; padding:13px; cursor:pointer; min-width:0; }
+#test-panel .switch-line:has(input:checked) { border-color:var(--green); background:#102e2c; }
+#test-panel .switch-line input { position:absolute; opacity:0; width:1px; height:1px; }
+#test-panel .switch-line:has(input:focus-visible) { outline:3px solid var(--yellow); }
+#test-panel .switch-ui { width:42px; height:24px; flex:0 0 42px; background:#707070; border-radius:25px; padding:3px; transition:background .15s; }
+#test-panel .switch-ui::before { content:""; display:block; background:white; border-radius:50%; width:18px; height:18px; transition:transform .15s; }
+#test-panel .switch-line:has(input:checked) .switch-ui { background:var(--green); }
+#test-panel .switch-line:has(input:checked) .switch-ui::before { transform:translateX(18px); }
+#test-panel .switch-label { display:block; font-weight:750; font-size:.91rem; line-height:1.22; }
+#test-panel .switch-label small { display:block; font-weight:400; color:#d4d4d4; padding-top:4px; }
+#test-panel .quiz-controls { display:grid; grid-template-columns:1fr minmax(180px,290px); align-items:center; gap:18px; margin:19px 0 6px; }
+#test-panel .quiz-controls label { font-weight:750; }
+#test-panel .quiz-controls select { width:100%; margin-top:7px; padding:11px; border-radius:9px; color:white; background:#151515; border:1px solid #747474; }
+#test-panel .notice { background:#181818; border-left:4px solid var(--yellow); padding:12px 16px; border-radius:6px; margin:20px 0; color:#f3f7fd; }
+#test-panel .notice.error { border-left-color:var(--danger); }
+#test-panel .statsbar { display:flex; gap:12px; flex-wrap:wrap; margin:12px 0 20px; }
+#test-panel .pill { border:1px solid #656565; background:#171717; color:#e5e5e5; border-radius:999px; padding:5px 12px; font-size:.88rem; }
+#test-panel .question-card { background:#191919; border:1px solid #606060; border-radius:14px; padding:clamp(16px,2vw,24px); margin-top:17px; }
+#test-panel .question-label { color:var(--accent); font-weight:800; font-size:.9rem; }
+#test-panel .question-text { font-size:clamp(1.16rem,2.5vw,1.42rem); font-weight:700; margin:12px 0 20px; white-space:pre-line; }
+#test-panel .answer-list { display:grid; gap:10px; }
+#test-panel .answer-option { display:flex; gap:11px; cursor:pointer; padding:13px; border:2px solid #595959; border-radius:12px; background:#242424; align-items:flex-start; }
+#test-panel .answer-option:has(input:checked) { border-color:#7fd394; background:#123e36; }
+#test-panel .answer-option input { margin:4px 0 0; accent-color:var(--green); width:19px; height:19px; }
+#test-panel .answer-option span { flex:1; }
+#test-panel .answer-type { display:block; width:100%; font-size:1.07rem; background:#121212; color:white; border:2px solid #686868; padding:15px; border-radius:10px; }
+#test-panel .progress { height:13px; border-radius:12px; background:#414141; overflow:hidden; }
+#test-panel .progress > div { background:linear-gradient(90deg,var(--green),#9ce0ac); height:100%; }
+#test-panel .results-head { background:#1d1d1d; border:2px solid #438f57; border-radius:16px; padding:20px; text-align:center; }
+#test-panel .results-head strong { font:3rem Impact,"Arial Narrow",sans-serif; color:var(--yellow); }
+#test-panel .result-grid { display:grid; gap:10px; }
+#test-panel .result-topic { background:#191919; padding:14px; border-radius:13px; border:1px solid #4f4f4f; }
+#test-panel .result-topic-title { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:9px; }
+#test-panel .meter { height:10px; background:#414141; border-radius:20px; overflow:hidden; }
+#test-panel .meter div { height:100%; background:var(--green); }
+#test-panel .result-topic .action-btn { width:auto; display:inline-block; font-size:.94rem; min-height:38px; margin-top:11px; padding:10px 16px; }
+#test-panel .review-item { border-bottom:1px solid #3f5c6e; padding:13px 0; }
+#test-panel .review-item:last-child { border-bottom:0; }
+#test-panel .review-item b { color:#ffd9c9; }
+#test-panel .table-wrap { width:100%; overflow:auto; }
+#test-panel table { border-collapse:collapse; width:100%; font-size:.91rem; min-width:575px; }
+#test-panel th, #test-panel td { text-align:left; padding:12px 10px; border-bottom:1px solid #38566a; vertical-align:top; }
+#test-panel th { color:#b6dfc4; font-weight:800; background:#1e1e1e; }
+#test-panel td .action-btn { min-height:35px; width:auto; display:inline-block; font-size:.86rem; padding:8px 11px; white-space:nowrap; }
+#test-panel .empty { color:#d0d0d0; text-align:center; padding:16px; }
+#test-panel details { border:1px solid #3e576b; border-radius:12px; padding:13px 16px; margin:12px 0; }
+#test-panel summary { font-weight:800; cursor:pointer; }
+@media(max-width:850px){#test-panel .select-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:610px){#test-panel .select-grid{grid-template-columns:1fr;}
+ #test-panel .quiz-controls{grid-template-columns:1fr;gap:10px;}
+ #test-panel .panel-actions>*{width:100%;}
+ #test-panel .results-head strong{font-size:2.5rem;}}
+
+
+/* Nieuwe pagina: terugknop op vaste, herkenbare plek boven en onder de generator. */
+.ef-back-navigation{max-width:1000px;margin:23px auto 4px;display:flex;align-items:center;justify-content:flex-start;}
+.ef-back-navigation.bottom{margin:10px auto 25px;}
+.ef-back-navigation .ef-back {display:inline-block;text-decoration:none;background:var(--card-border);border:2px solid #666666;color:#fff;border-radius:12px;padding:11px 19px;font-family:Impact,'Arial Narrow',sans-serif;font-size:1.1rem;letter-spacing:.6px;}
+.ef-back-navigation .ef-back:hover,.ef-back-navigation .ef-back:focus-visible{background:var(--hero-red-dark);border-color:#ff8585;}
+.ef-back-navigation .ef-back:focus-visible{outline:3px solid var(--hero-yellow);outline-offset:3px;}
+#test-panel {margin:18px auto 25px;}
+@media(max-width:610px){.ef-back-navigation .ef-back{width:100%;text-align:center;}}
+
+</style>
+<style id="ef-mission3-dark-theme">
+/* EngliForce Academy · Mission 3 — red on charcoal */
+:root{color-scheme:dark;--dark-bg:#101010;--card-bg:#202020;--card-border:#3b3b3b;--card-bg-done:#080808}
+html{background:#080808}
+body{background:radial-gradient(ellipse at 50% 20%,#202020 0%,#080808 78%);color:#f5f5f5}
+::selection{background:#b71c1c;color:white}
+</style>
+</head>
+<body>
+<header>
+<h1>ENGLIFORCE ACADEMY</h1>
+<p>MISSION 3: THE UK</p>
+</header>
+<main>
+<nav class="ef-back-navigation" aria-label="Terug naar Mission 3"><a class="ef-back" href="m1t3_theme_3.html">← TERUG NAAR MISSION 3</a></nav>
+<section class="content-panel" id="test-panel" aria-label="Test Generator">
+  <div id="test-setup">
+    <h2 class="panel-title">BUILD YOUR PRACTICE TEST</h2>
+    <p class="quiz-setup-intro">Zet de onderwerpen aan die je wilt oefenen. Nieuwe vragen krijgen altijd voorrang op vragen die je eerder hebt gehad. Na de toets zie je je score per onderwerp en kun je naar de juiste oefenpagina gaan.</p>
+    <p class="section-sub">Vocabulary · choose your topics</p>
+    <div class="select-grid" id="vocab-switches"></div>
+    <p class="section-sub">Grammar · choose your topics</p>
+    <div class="select-grid" id="grammar-switches"></div>
+    <div class="quiz-controls"><label for="question-count">How many questions?<select id="question-count"><option value="10">10 questions</option><option value="20" selected>20 questions</option><option value="30">30 questions</option><option value="40">40 questions</option></select></label><div><span class="pill" id="question-pool-count">0 questions in question bank</span><p style="font-size:.85rem;color:#d5d5d5">Multiple choice en invulvragen · vraagherhaling wordt bijgehouden</p></div></div>
+    <p id="selection-msg" role="status" aria-live="polite"></p>
+    <div class="notice" id="question-repeat-info">De generator onthoudt welke vragen je hebt gemaakt en kiest zo lang mogelijk nieuwe opgaven.</div>
+    <div class="panel-actions"><button class="action-btn" type="button" id="start-test">START PRACTICE TEST</button><button class="action-btn secondary" type="button" id="view-history">MY RESULTS</button><a class="action-btn secondary" href="m1t3_theme_3.html">TERUG NAAR MISSION 3</a></div>
+  </div>
+  <div id="test-taking" hidden>
+    <h2 class="panel-title">PRACTICE TEST</h2>
+    <div class="statsbar"><span class="pill" id="question-progress-label"></span><span class="pill" id="question-subject-label"></span></div>
+    <div class="progress" aria-hidden="true"><div id="question-progress-bar"></div></div>
+    <div class="question-card" id="question-card"></div>
+    <div class="panel-actions"><button class="action-btn secondary" type="button" id="previous-question">PREVIOUS</button><button class="action-btn" type="button" id="next-question">NEXT QUESTION</button><button class="action-btn warn" type="button" id="stop-test">STOP TEST</button></div>
+  </div>
+  <div id="test-results" hidden>
+    <h2 class="panel-title">YOUR RESULTS</h2>
+    <div id="results-content"></div>
+    <div class="panel-actions"><button class="action-btn" type="button" id="new-test">NEW PRACTICE TEST</button><button class="action-btn secondary" type="button" id="results-history">MY RESULTS</button></div>
+  </div>
+  <div id="test-history" hidden>
+    <h2 class="panel-title">MY RESULTS</h2>
+    <p>Hier zie je de resultaten die in deze browser zijn opgeslagen. Bekijk je score en de oefentips per onderdeel.</p>
+    <div id="history-content"></div>
+    <div class="panel-actions"><button class="action-btn" type="button" id="history-back">BACK TO TEST GENERATOR</button><button class="action-btn secondary" type="button" id="export-history">EXPORT RESULTS</button><button class="action-btn secondary" type="button" id="import-history-button">IMPORT RESULTS</button><input type="file" id="import-history" accept=".json,application/json" hidden><button class="action-btn warn" type="button" id="clear-history">DELETE MY RESULTS</button></div>
+    <p class="privacy">Exporteer je resultaten én je vraaggeschiedenis als je van Chromebook wisselt. Importeren voegt scores en eerdere vragen samen.</p>
+  </div>
+</section>
+<nav class="ef-back-navigation bottom" aria-label="Terug naar Mission 3"><a class="ef-back" href="m1t3_theme_3.html">← TERUG NAAR MISSION 3</a></nav>
+</main>
+<footer><p style="text-align:center;opacity:.65;padding:35px 12px;">© 2026 EngliForce – Make English your superpower!</p></footer>
+<script>
+
+
+
+'use strict';
+/* Mission 3: offline/standalone question bank. No external scripts or network calls. */
+const GRAMMAR = [{"id":"t3g1","name":"Present Continuous","desc":"-ing forms.","icon":"⏳","url":"m1t3_present_continuous.html"},{"id":"t3g2","name":"Much & Many","desc":"Quantity rules.","icon":"⚖️","url":"m1t3_much_many.html"},{"id":"t3g_a_an","name":"A / An","desc":"Using a or an.","icon":"🔤","url":"m1t3_a_an.html"},{"id":"t3g4","name":"Possessive Pronouns","desc":"Mine, yours, ours.","icon":"🎒","url":"m1t3_possessive_pronouns.html"},{"id":"t3g_can_cant","name":"Can / Can't","desc":"Ability and permission.","icon":"💪","url":"m1t3_can_cant.html"},{"id":"t3g6","name":"Comparisons","desc":"-er / -est · more / most.","icon":"📈","url":"m1t3_comparisons_one.html"},{"id":"t3g7","name":"Demonstratives","desc":"This, that, these, those.","icon":"👉","url":"m1t3_demonstrative_pronouns.html"}];
+const VOCAB_TOPICS = [{"id":"england","name":"England","icon":"💂"},{"id":"wales","name":"Wales","icon":"🐉"},{"id":"scotland","name":"Scotland","icon":"🏰"},{"id":"northernireland","name":"Northern Ireland","icon":"☘️"}];
+const WORDS = [["england","complicated","ingewikkeld"],["england","country","land"],["england","difficult","moeilijk"],["england","exactly","precies"],["england","government","regering"],["england","island","eiland"],["england","local","lokaal / plaatselijk"],["england","nation","natie / land"],["england","state","staat"],["england","United Kingdom (UK)","Verenigd Koninkrijk"],["england","Great Britain (GB)","Groot Brittannië"],["england","remember (to)","onthouden"],["england","explain (to)","uitleggen"],["england","arrive (to)","aankomen"],["england","travel (to)","reizen"],["wales","landscape","landschap"],["wales","valley","vallei / dal"],["wales","coastline","kustlijn / kust"],["wales","farmer","boer"],["wales","Roman","Romein"],["wales","army","leger"],["wales","fort","fort / vesting"],["wales","tradition","traditie"],["wales","symbol","symbool"],["wales","dragon","draak"],["wales","castle","kasteel"],["wales","king","koning"],["wales","prince","prins"],["wales","battle","slag / gevecht"],["wales","survive","overleven"],["scotland","history","geschiedenis"],["scotland","country","land"],["scotland","brave","dapper"],["scotland","tribe","stam"],["scotland","castle","kasteel"],["scotland","king","koning"],["scotland","war","oorlog"],["scotland","freedom","vrijheid"],["scotland","hero","held"],["scotland","culture","cultuur"],["scotland","heritage","erfgoed"],["scotland","soldier","soldaat"],["scotland","village","dorp"],["scotland","capital city","hoofdstad"],["scotland","future","toekomst"],["northernireland","leader","leider"],["northernireland","race","wedstrijd"],["northernireland","shore","kust / oever"],["northernireland","sacrifice","offer"],["northernireland","pain","pijn"],["northernireland","legend","legende"],["northernireland","identity","identiteit"],["northernireland","flag","vlag"],["northernireland","choice","keuze"],["northernireland","protect","beschermen"],["northernireland","generation","generatie"],["northernireland","land","land"],["northernireland","sea","zee"],["northernireland","winner","winnaar"],["northernireland","rule","regel"]];
+const GRAMMAR_BANK = {"t3g1":[["I (to watch) TV now.","am watching"],["You (to watch) TV now.","are watching"],["He (to watch) TV now.","is watching"],["She (to watch) TV now.","is watching"],["It (to rain) at the moment.","is raining"],["We (to watch) TV now.","are watching"],["They (to watch) TV now.","are watching"],["I (to eat) an apple.","am eating"],["You (to eat) an apple.","are eating"],["He (to eat) an apple.","is eating"],["She (to eat) an apple.","is eating"],["We (to eat) an apple.","are eating"],["They (to eat) an apple.","are eating"],["I (to listen) to music.","am listening"],["He (to listen) to music.","is listening"],["The cat (to sleep) on the sofa.","is sleeping"],["The dogs (to bark) outside.","are barking"],["Look! The sun (to shine).","is shining"],["Listen! Someone (to sing).","is singing"],["My parents (to work) in the garden.","are working"],["The children (to play) football.","are playing"],["I (to write) an email.","am writing"],["You (to write) an email.","are writing"],["He (to write) an email.","is writing"],["She (to write) an email.","is writing"],["We (to write) an email.","are writing"],["They (to write) an email.","are writing"],["The bus (to come) now.","is coming"],["We (to wait) for the train.","are waiting"],["I (to learn) English.","am learning"],["He (to learn) English.","is learning"],["They (to learn) English.","are learning"],["The water (to boil) now.","is boiling"],["The wind (to blow) very hard.","is blowing"],["I (to do) my homework.","am doing"],["She (to do) her homework.","is doing"],["They (to do) their homework.","are doing"],["He (to sit) on the chair.","is sitting"],["We (to sit) on the chair.","are sitting"],["The baby (to cry).","is crying"],["I (to make) a cake.","am making"],["She (to make) a cake.","is making"],["You (to make) a cake.","are making"],["The boys (to swim) in the lake.","are swimming"],["I (to run) to school.","am running"],["They (to run) to school.","are running"],["Look! It (to snow).","is snowing"],["We (to travel) by bus.","are traveling"],["He (to drive) his car.","is driving"],["She (to cook) dinner.","is cooking"],["I (not to watch) TV.","am not watching"],["You (not to watch) TV.","are not watching"],["He (not to watch) TV.","is not watching"],["She (not to watch) TV.","is not watching"],["It (not to rain) today.","is not raining"],["We (not to watch) TV.","are not watching"],["They (not to watch) TV.","are not watching"],["I (not to eat) meat.","am not eating"],["You (not to eat) meat.","are not eating"],["He (not to eat) meat.","is not eating"],["The cat (not to sleep).","is not sleeping"],["The dogs (not to bark).","are not barking"],["I (not to write) a letter.","am not writing"],["We (not to wait) anymore.","are not waiting"],["He (not to work) today.","is not working"],["She (not to listen).","is not listening"],["They (not to come) to the party.","are not coming"],["I (not to feel) well.","am not feeling"],["You (not to try) hard enough.","are not trying"],["It (not to snow).","is not snowing"],["(to be) I (to dream)?","am I dreaming"],["(to be) you (to listen) to me?","are you listening"],["(to be) he (to work) now?","is he working"],["(to be) she (to cook)?","is she cooking"],["(to be) it (to rain)?","is it raining"],["(to be) we (to leave) now?","are we leaving"],["(to be) they (to play) outside?","are they playing"],["What (to be) you (to do)?","are you doing"],["Where (to be) he (to go)?","is he going"],["Why (to be) she (to cry)?","is she crying"],["What (to be) they (to eat)?","are they eating"],["Who (to be) you (to call)?","are you calling"],["Where (to be) we (to stay)?","are we staying"],["What (to be) I (to wear)?","am I wearing"],["(to be) the sun (to shine)?","is the sun shining"],["I (to stop) the car.","am stopping"],["He (to begin) the lesson.","is beginning"],["They (to plan) a trip.","are planning"],["She (to put) on her shoes.","is putting"],["We (to get) ready.","are getting"],["The man (to shop) for food.","is shopping"],["I (to hop) on one leg.","am hopping"],["You (to dig) a hole.","are digging"],["It (to happen) right now.","is happening"],["He (to visit) his friend.","is visiting"],["I (to lie) on the bed.","am lying"],["She (to die) of laughter.","is dying"],["They (to tie) their laces.","are tying"],["I (to bake) a pizza.","am baking"],["He (to smile) at you.","is smiling"]],"t3g2":[["How ___ water is in the bottle? (much/many)","much"],["How ___ money do you have? (much/many)","much"],["How ___ time do we have left? (much/many)","much"],["How ___ sugar do you want in your tea? (much/many)","much"],["There isn't ___ milk in the fridge. (much/many)","much"],["How ___ salt did you add? (much/many)","much"],["I don't have ___ information about it. (much/many)","much"],["How ___ homework do you have? (much/many)","much"],["There is too ___ noise in this room. (much/many)","much"],["How ___ juice is left? (much/many)","much"],["I haven't got ___ luck today. (much/many)","much"],["How ___ butter do we need? (much/many)","much"],["There isn't ___ space in the car. (much/many)","much"],["How ___ tea do you drink? (much/many)","much"],["How ___ energy does this use? (much/many)","much"],["He doesn't show ___ interest. (much/many)","much"],["How ___ sand is on the beach? (much/many)","much"],["How ___ snow fell last night? (much/many)","much"],["There is too ___ traffic today. (much/many)","much"],["How ___ fun did you have? (much/many)","much"],["I don't have ___ patience left. (much/many)","much"],["How ___ cheese is on the pizza? (much/many)","much"],["There isn't ___ food in the house. (much/many)","much"],["How ___ coffee do you want? (much/many)","much"],["How ___ rain did you expect? (much/many)","much"],["There is so ___ pollution here. (much/many)","much"],["How ___ soup did you eat? (much/many)","much"],["I don't have ___ experience with kids. (much/many)","much"],["How ___ bread should I buy? (much/many)","much"],["There is too ___ oil in the pan. (much/many)","much"],["How ___ honey do bees make? (much/many)","much"],["I didn't get ___ sleep. (much/many)","much"],["How ___ luggage do you have? (much/many)","much"],["How ___ advice can you give? (much/many)","much"],["There isn't ___ help available. (much/many)","much"],["How ___ meat do you eat? (much/many)","much"],["How ___ gas is in the tank? (much/many)","much"],["How ___ flour do we need? (much/many)","much"],["I don't have ___ respect for him. (much/many)","much"],["How ___ courage does it take? (much/many)","much"],["How ___ friends do you have? (much/many)","many"],["How ___ apples are in the basket? (much/many)","many"],["How ___ people are there? (much/many)","many"],["I don't have ___ books. (much/many)","many"],["How ___ cars are on the street? (much/many)","many"],["How ___ days are in a week? (much/many)","many"],["How ___ sisters do you have? (much/many)","many"],["There aren't ___ eggs left. (much/many)","many"],["How ___ questions do you have? (much/many)","many"],["How ___ students are in the class? (much/many)","many"],["How ___ times have you been there? (much/many)","many"],["How ___ languages can you speak? (much/many)","many"],["There are so ___ stars tonight. (much/many)","many"],["How ___ chairs do we need? (much/many)","many"],["How ___ pictures did you take? (much/many)","many"],["I don't have ___ pens in my bag. (much/many)","many"],["How ___ countries did you visit? (much/many)","many"],["How ___ shoes do you own? (much/many)","many"],["How ___ cats do they have? (much/many)","many"],["How ___ miles did you walk? (much/many)","many"],["There are too ___ problems. (much/many)","many"],["How ___ houses are in this street? (much/many)","many"],["How ___ trees are in the forest? (much/many)","many"],["I don't see ___ birds today. (much/many)","many"],["How ___ children do they have? (much/many)","many"],["How ___ mistakes did I make? (much/many)","many"],["How ___ songs are on your phone? (much/many)","many"],["How ___ minutes until we arrive? (much/many)","many"],["There aren't ___ shops open. (much/many)","many"],["How ___ bottles do we need? (much/many)","many"],["How ___ keys are on your ring? (much/many)","many"],["How ___ computers are there? (much/many)","many"],["I haven't got ___ ideas. (much/many)","many"],["How ___ windows are in the room? (much/many)","many"],["How ___ players are in a team? (much/many)","many"],["How ___ coins are in your pocket? (much/many)","many"],["There are too ___ people here. (much/many)","many"],["How ___ onions do I need? (much/many)","many"],["How ___ months are in a year? (much/many)","many"],["How ___ glasses of water? (much/many)","many"],["How ___ work do you have? (much/many)","much"],["How ___ jobs have you had? (much/many)","many"],["How ___ rice is on your plate? (much/many)","much"],["How ___ bowls of rice? (much/many)","many"],["How ___ paper is left? (much/many)","much"],["How ___ pages did you read? (much/many)","many"],["There isn't ___ furniture here. (much/many)","much"],["How ___ chairs are there? (much/many)","many"],["How ___ luggage did you bring? (much/many)","much"],["How ___ bags did you bring? (much/many)","many"],["How ___ advice did she give? (much/many)","much"],["How ___ tips did she give? (much/many)","many"],["How ___ music do you listen to? (much/many)","much"],["How ___ songs do you like? (much/many)","many"],["How ___ rain fell today? (much/many)","much"],["How ___ raindrops can you see? (much/many)","many"],["How ___ gold is in the vault? (much/many)","much"],["How ___ rings do you wear? (much/many)","many"],["How ___ toothpaste do you use? (much/many)","much"],["How ___ teeth do you have? (much/many)","many"]],"t3g4":[["I have a book. It is ___ book.","my"],["You have a car. It is ___ car.","your"],["He has a dog. It is ___ dog.","his"],["She has a cat. It is ___ cat.","her"],["The tree lost ___ leaves.","its"],["We have a house. It is ___ house.","our"],["They have a boat. It is ___ boat.","their"],["I forgot ___ keys at home.","my"],["Can I borrow ___ pen?","your"],["He washed ___ hands.","his"],["She brushed ___ hair.","her"],["The bird built ___ nest.","its"],["We love ___ school.","our"],["They sold ___ old furniture.","their"],["I need ___ glasses to read.","my"],["Is this ___ jacket?","your"],["He finished ___ homework.","his"],["She lost ___ phone again.","her"],["The cat licked ___ paw.","its"],["We are visiting ___ grandparents.","our"],["They are painting ___ room.","their"],["I like ___ new haircut.","your"],["He is talking to ___ sister.","his"],["She is wearing ___ favorite dress.","her"],["The car has a scratch on ___ door.","its"],["We need to clean ___ garden.","our"],["They forgot ___ umbrellas.","their"],["This is ___ seat, I think.","my"],["What is ___ name?","your"],["He invited ___ friends to the party.","his"],["She opened ___ present.","her"],["The dog wagged ___ tail.","its"],["We enjoy ___ English classes.","our"],["They fixed ___ broken window.","their"],["I am doing ___ best.","my"],["This book belongs to me. It is ___.","mine"],["This car belongs to you. It is ___.","yours"],["This dog belongs to him. It is ___.","his"],["This cat belongs to her. It is ___.","hers"],["This house belongs to us. It is ___.","ours"],["This boat belongs to them. It is ___.","theirs"],["Is this pen yours or ___? (van mij)","mine"],["I found a bag. Is it ___? (van jou)","yours"],["He has a bike. The red one is ___.","his"],["She has a scarf. The blue one is ___.","hers"],["The victory is ___! (van ons)","ours"],["The decision was ___ to make. (van hen)","theirs"],["That laptop isn't mine, it's ___.","his"],["I have my ticket. Do you have ___?","yours"],["Her eyes are blue, but ___ are green. (van mij)","mine"],["Our car is fast, but ___ is faster. (van hen)","theirs"],["This room is mine, and that one is ___.","hers"],["They have their problems, and we have ___.","ours"],["Is that coat ___? (van hem)","his"],["These seats are ___! (van ons)","ours"],["My phone is dead. Can I use ___?","yours"],["The house on the corner is ___. (van hen)","theirs"],["That idea was ___! (van haar)","hers"],["This sandwich is ___. (van mij)","mine"],["Are these keys ___? (van jou)","yours"],["I love ___ parents.","my"],["Did you find ___ lost wallet?","your"],["Tom has ___ own room.","his"],["Lisa is doing ___ chores.","her"],["The computer has ___ own fan.","its"],["We shared ___ snacks.","our"],["The children played with ___ toys.","their"],["Is this apple ___? (van mij)","mine"],["Your shoes are clean, but ___ are dirty.","mine"],["Is this seat ___? (van jou)","yours"],["He lost his watch, so I lent him ___.","mine"],["This isn't my drink. It must be ___.","hers"],["The responsibility is ___ now. (van ons)","ours"],["They won the game. The trophy is ___.","theirs"],["I don't have an eraser. Can I use ___?","yours"],["She has my number. Do I have ___.","hers"],["This is my brother. ___ name is Sam.","his"],["This is my sister. ___ name is Anna.","her"],["The robot moved ___ head.","its"],["We live here. This is ___ neighborhood.","our"],["They are happy with ___ grades.","their"],["Is this umbrella ___? (van hem)","his"],["Our team is better than ___.","theirs"],["My drawing is good, but ___ is amazing!","yours"],["I broke my pencil. Can you give me ___?","yours"],["The bird is in ___ cage.","its"],["That bike is ___! (van mij)","mine"],["Is that house ___? (van hen)","theirs"],["We take ___ dog for a walk every day.","our"],["The baby wants ___ bottle.","its"],["Is this bag ___? (van haar)","hers"],["These cupcakes are ___. (van ons)","ours"],["Where is ___ office? (van jou)","your"],["He forgot ___ lunchbox.","his"],["She loves ___ new shoes.","her"],["Their house is big, but ___ is small. (van ons)","ours"],["I found my pen. Have you found ___?","yours"],["That is my car. ___ is over there. (die van hem)","his"],["This is our cat, and that is ___.","theirs"],["I finished my work. She finished ___.","hers"]],"t3g6":[["small → ___ → smallest","smaller"],["small → smaller → ___","smallest"],["tall → ___ → tallest","taller"],["tall → taller → ___","tallest"],["fast → ___ → fastest","faster"],["fast → faster → ___","fastest"],["old → ___ → oldest","older"],["old → older → ___","oldest"],["short → ___ → shortest","shorter"],["short → shorter → ___","shortest"],["long → ___ → longest","longer"],["long → longer → ___","longest"],["slow → ___ → slowest","slower"],["slow → slower → ___","slowest"],["cold → ___ → coldest","colder"],["cold → colder → ___","coldest"],["warm → ___ → warmest","warmer"],["warm → warmer → ___","warmest"],["strong → ___ → strongest","stronger"],["strong → stronger → ___","strongest"],["cheap → ___ → cheapest","cheaper"],["cheap → cheaper → ___","cheapest"],["clean → ___ → cleanest","cleaner"],["clean → cleaner → ___","cleanest"],["dark → ___ → darkest","darker"],["dark → darker → ___","darkest"],["nice → ___ → nicest","nicer"],["nice → nicer → ___","nicest"],["large → ___ → largest","larger"],["large → larger → ___","largest"],["safe → ___ → safest","safer"],["safe → safer → ___","safest"],["big → ___ → biggest","bigger"],["big → bigger → ___","biggest"],["hot → ___ → hottest","hotter"],["hot → hotter → ___","hottest"],["thin → ___ → thinnest","thinner"],["thin → thinner → ___","thinnest"],["sad → ___ → saddest","sadder"],["sad → sadder → ___","saddest"],["wet → ___ → wettest","wetter"],["wet → wetter → ___","wettest"],["dry → ___ → driest","drier",["dryer"]],["dry → drier → ___","driest",["dryest"]],["beautiful → ___ → most beautiful","more beautiful"],["beautiful → more beautiful → ___","most beautiful"],["expensive → ___ → most expensive","more expensive"],["expensive → more expensive → ___","most expensive"],["interesting → ___ → most interesting","more interesting"],["interesting → more interesting → ___","most interesting"],["difficult → ___ → most difficult","more difficult"],["difficult → more difficult → ___","most difficult"],["dangerous → ___ → most dangerous","more dangerous"],["dangerous → more dangerous → ___","most dangerous"],["comfortable → ___ → most comfortable","more comfortable"],["comfortable → more comfortable → ___","most comfortable"],["intelligent → ___ → most intelligent","more intelligent"],["intelligent → more intelligent → ___","most intelligent"],["popular → ___ → most popular","more popular"],["popular → more popular → ___","most popular"],["important → ___ → most important","more important"],["important → more important → ___","most important"],["exciting → ___ → most exciting","more exciting"],["exciting → more exciting → ___","most exciting"],["good → ___ → best","better"],["good → better → ___","best"],["bad → ___ → worst","worse"],["bad → worse → ___","worst"],["far → ___ → furthest","further",["farther"]],["far → further → ___","furthest",["farthest"]],["much → ___ → most","more"],["much → more → ___","most"],["This train is ___ (fast) than that bus.","faster"],["My room is ___ (small) than yours.","smaller"],["The castle is ___ (big) than the house.","bigger"],["This hotel is ___ (nice) than our old hotel.","nicer"],["It is ___ (hot) today than yesterday.","hotter"],["This book is ___ (good) than the last one.","better"],["My score today is ___ (bad) than yesterday.","worse"],["The station is ___ (far) from my home than the park.","further",["farther"]],["The blue jacket is ___ (expensive) than the red jacket.","more expensive"],["This museum is ___ (interesting) than the other one.","more interesting"],["This question is ___ (difficult) than question one.","more difficult"],["This chair is ___ (comfortable) than that chair.","more comfortable"],["This garden is ___ (beautiful) than the garden next door.","more beautiful"],["I have ___ (much) time today than yesterday.","more"],["Ben is the ___ (tall) pupil in the class.","tallest"],["This is the ___ (cold) day of the week.","coldest"],["That was the ___ (wet) day of our holiday.","wettest"],["This is the ___ (large) room in the hotel.","largest"],["She is the ___ (strong) player on the team.","strongest"],["He is the ___ (good) player in the club.","best"],["That was the ___ (bad) match of the year.","worst"],["Which town is the ___ (far) from here?","furthest",["farthest"]],["This is the ___ (popular) game in our class.","most popular"],["That was the ___ (exciting) part of the trip.","most exciting"],["This is the ___ (dangerous) road in the area.","most dangerous"],["This is the ___ (important) rule in the game.","most important"],["The dog is the ___ (intelligent) animal in this story.","most intelligent"],["Of all the pupils, Jack has the ___ (much) time.","most"]],"t3g7":[["Dichtbij (enk.): ___ book","this"],["Dichtbij (mv.): ___ books","these"],["Dichtbij (enk.): ___ pen","this"],["Dichtbij (mv.): ___ pens","these"],["Dichtbij (enk.): ___ apple","this"],["Dichtbij (mv.): ___ apples","these"],["Dichtbij (enk.): ___ chair","this"],["Dichtbij (mv.): ___ chairs","these"],["Dichtbij (enk.): ___ boy","this"],["Dichtbij (mv.): ___ boys","these"],["Dichtbij (enk.): ___ house","this"],["Dichtbij (mv.): ___ houses","these"],["Dichtbij (enk.): ___ computer","this"],["Dichtbij (mv.): ___ computers","these"],["Dichtbij (enk.): ___ cup","this"],["Dichtbij (mv.): ___ cups","these"],["Dichtbij (enk.): ___ bag","this"],["Dichtbij (mv.): ___ bags","these"],["Dichtbij (enk.): ___ dog","this"],["Dichtbij (mv.): ___ dogs","these"],["Veraf (enk.): ___ star","that"],["Veraf (mv.): ___ stars","those"],["Veraf (enk.): ___ plane","that"],["Veraf (mv.): ___ planes","those"],["Veraf (enk.): ___ cloud","that"],["Veraf (mv.): ___ clouds","those"],["Veraf (enk.): ___ building","that"],["Veraf (mv.): ___ buildings","those"],["Veraf (enk.): ___ mountain","that"],["Veraf (mv.): ___ mountains","those"],["Veraf (enk.): ___ bird","that"],["Veraf (mv.): ___ birds","those"],["Veraf (enk.): ___ car","that"],["Veraf (mv.): ___ cars","those"],["Veraf (enk.): ___ tree","that"],["Veraf (mv.): ___ trees","those"],["Veraf (enk.): ___ ship","that"],["Veraf (mv.): ___ ships","those"],["Veraf (enk.): ___ light","that"],["Veraf (mv.): ___ lights","those"],["Look here! ___ is my new watch.","this"],["Look there! ___ is a huge tower.","that"],["Here are the keys. ___ are the ones I lost.","these"],["Look at the horizon. ___ are mountains.","those"],["___ (dichtbij) is my brother, Sam.","this"],["___ (veraf) are my parents over there.","those"],["I like ___ (veraf) dress in the window.","that"],["I want to buy ___ (dichtbij) shoes I'm wearing.","these"],["___ (dichtbij) sandwich tastes great!","this"],["___ (veraf) sandwiches on that plate look old.","those"],["Who is ___ girl over there?","that"],["Who are ___ people in the garden?","those"],["Is ___ your phone in your hand?","this"],["Are ___ your glasses on my desk?","these"],["___ cookies I'm eating are delicious.","these"],["___ cookies on the top shelf are for later.","those"],["___ movie we are watching is boring.","this"],["Do you remember ___ movie we saw last year?","that"],["___ cat on my lap is sleeping.","this"],["___ cat on the roof is meowing.","that"],["What is ___? (iets in je hand)","this"],["What is ___? (iets ver weg)","that"],["What are ___? (dingen hier)","these"],["What are ___? (dingen daar)","those"],["___ is a present for you! (ik geef het nu)","this"],["___ was a great party last week.","that"],["Are ___ people over there your friends?","those"],["Are ___ students here in your class?","these"],["I don't like ___ weather lately.","this"],["Look at ___ clouds in the sky!","those"],["___ (veraf) car is very fast.","that"],["___ (dichtbij) car is electric.","this"],["___ (veraf) bikes are expensive.","those"],["___ (dichtbij) bikes are for rent.","these"],["Is ___ (veraf) your house?","that"],["Is ___ (dichtbij) your bag?","this"],["Are ___ (veraf) your keys?","those"],["Are ___ (dichtbij) your pens?","these"],["I want ___ (veraf) blue balloon.","that"],["I want ___ (dichtbij) red balloon.","this"],["Do you see ___ (veraf) birds?","those"],["Do you see ___ (dichtbij) ants?","these"],["___ (dichtbij) lesson is almost over.","this"],["___ (veraf) lesson was very difficult.","that"],["___ (dichtbij) eggs are fresh.","these"],["___ (veraf) eggs were rotten.","those"],["Look at ___ (veraf) painting.","that"],["Look at ___ (dichtbij) photo.","this"],["___ (dichtbij) flowers smell nice.","these"],["___ (veraf) flowers are dying.","those"],["I prefer ___ (dichtbij) chair.","this"],["He prefers ___ (veraf) chair.","that"],["___ (dichtbij) students are loud.","these"],["___ (veraf) students are quiet.","those"],["I love ___ (dichtbij) music.","this"],["I hated ___ (veraf) song.","that"],["Are ___ (dichtbij) your parents?","these"],["Are ___ (veraf) your cousins?","those"],["___ (dichtbij) is my seat.","this"],["___ (veraf) is your seat.","that"]],"t3g_a_an":[["Fill in a or an: ___ apple.","an"],["Fill in a or an: ___ orange.","an"],["Fill in a or an: ___ egg.","an"],["Fill in a or an: ___ elephant.","an"],["Fill in a or an: ___ umbrella.","an"],["Fill in a or an: ___ actor.","an"],["Fill in a or an: ___ artist.","an"],["Fill in a or an: ___ animal.","an"],["Fill in a or an: ___ aunt.","an"],["Fill in a or an: ___ uncle.","an"],["Fill in a or an: ___ island.","an"],["Fill in a or an: ___ insect.","an"],["Fill in a or an: ___ idea.","an"],["Fill in a or an: ___ engine.","an"],["Fill in a or an: ___ eagle.","an"],["Fill in a or an: ___ office.","an"],["Fill in a or an: ___ oven.","an"],["Fill in a or an: ___ onion.","an"],["Fill in a or an: ___ octopus.","an"],["Fill in a or an: ___ ostrich.","an"],["Fill in a or an: ___ oval shape.","an"],["Fill in a or an: ___ empty bottle.","an"],["Fill in a or an: ___ old man.","an"],["Fill in a or an: ___ orange jacket.","an"],["Fill in a or an: ___ English lesson.","an"],["Fill in a or an: ___ interesting book.","an"],["Fill in a or an: ___ easy question.","an"],["Fill in a or an: ___ early train.","an"],["Fill in a or an: ___ exciting game.","an"],["Fill in a or an: ___ important message.","an"],["Fill in a or an: ___ excellent idea.","an"],["Fill in a or an: ___ unusual hobby.","an"],["Fill in a or an: ___ American student.","an"],["Fill in a or an: ___ Irish village.","an"],["Fill in a or an: ___ Italian restaurant.","an"],["Fill in a or an: ___ Australian animal.","an"],["Fill in a or an: ___ enormous castle.","an"],["Fill in a or an: ___ ancient building.","an"],["Fill in a or an: ___ hour.","an"],["Fill in a or an: ___ honest person.","an"],["Fill in a or an: ___ honour.","an"],["Fill in a or an: ___ heir.","an"],["Fill in a or an: ___ hour-long journey.","an"],["Fill in a or an: ___ ugly picture.","an"],["Fill in a or an: ___ open window.","an"],["Fill in a or an: ___ ice cube.","an"],["Fill in a or an: ___ aeroplane.","an"],["Fill in a or an: ___ ambulance.","an"],["Fill in a or an: ___ airport.","an"],["Fill in a or an: ___ escalator.","an"],["Fill in a or an: ___ book.","a"],["Fill in a or an: ___ dog.","a"],["Fill in a or an: ___ cat.","a"],["Fill in a or an: ___ teacher.","a"],["Fill in a or an: ___ student.","a"],["Fill in a or an: ___ friend.","a"],["Fill in a or an: ___ bike.","a"],["Fill in a or an: ___ table.","a"],["Fill in a or an: ___ chair.","a"],["Fill in a or an: ___ pen.","a"],["Fill in a or an: ___ pencil.","a"],["Fill in a or an: ___ school.","a"],["Fill in a or an: ___ classroom.","a"],["Fill in a or an: ___ computer.","a"],["Fill in a or an: ___ phone.","a"],["Fill in a or an: ___ house.","a"],["Fill in a or an: ___ garden.","a"],["Fill in a or an: ___ city.","a"],["Fill in a or an: ___ town.","a"],["Fill in a or an: ___ village.","a"],["Fill in a or an: ___ castle.","a"],["Fill in a or an: ___ dragon.","a"],["Fill in a or an: ___ flag.","a"],["Fill in a or an: ___ ship.","a"],["Fill in a or an: ___ boat.","a"],["Fill in a or an: ___ bus.","a"],["Fill in a or an: ___ train.","a"],["Fill in a or an: ___ car.","a"],["Fill in a or an: ___ football.","a"],["Fill in a or an: ___ guitar.","a"],["Fill in a or an: ___ film.","a"],["Fill in a or an: ___ game.","a"],["Fill in a or an: ___ story.","a"],["Fill in a or an: ___ picture.","a"],["Fill in a or an: ___ map.","a"],["Fill in a or an: ___ coat.","a"],["Fill in a or an: ___ jacket.","a"],["Fill in a or an: ___ sandwich.","a"],["Fill in a or an: ___ burger.","a"],["Fill in a or an: ___ horse.","a"],["Fill in a or an: ___ hotel.","a"],["Fill in a or an: ___ museum.","a"],["Fill in a or an: ___ restaurant.","a"],["Fill in a or an: ___ British newspaper.","a"],["Fill in a or an: ___ young boy.","a"],["Fill in a or an: ___ European country.","a"],["Fill in a or an: ___ university.","a"],["Fill in a or an: ___ uniform.","a"],["Fill in a or an: ___ useful tool.","a"],["Fill in a or an: ___ one-way street.","a"]],"t3g_can_cant":[["Fill in can or can’t: I ___ swim. (kan)","can"],["Fill in can or can’t: She ___ speak English. (kan)","can"],["Fill in can or can’t: He ___ ride a bike. (kan)","can"],["Fill in can or can’t: We ___ play football. (kunnen)","can"],["Fill in can or can’t: They ___ play the guitar. (kunnen)","can"],["Fill in can or can’t: You ___ open the window. (mag)","can"],["Fill in can or can’t: My sister ___ dance. (kan)","can"],["Fill in can or can’t: My brother ___ run fast. (kan)","can"],["Fill in can or can’t: The bird ___ fly. (kan)","can"],["Fill in can or can’t: The children ___ draw pictures. (kunnen)","can"],["Fill in can or can’t: You ___ sit here. (mag)","can"],["Fill in can or can’t: We ___ visit the museum. (mogen)","can"],["Fill in can or can’t: I ___ read this book. (kan)","can"],["Fill in can or can’t: Liam ___ sing. (kan)","can"],["Fill in can or can’t: Emma ___ cook. (kan)","can"],["Fill in can or can’t: The dog ___ jump. (kan)","can"],["Fill in can or can’t: They ___ speak Welsh. (kunnen)","can"],["Fill in can or can’t: Mia ___ play tennis. (kan)","can"],["Fill in can or can’t: You ___ use my pen. (mag)","can"],["Fill in can or can’t: We ___ take photos here. (mogen)","can"],["Fill in can or can’t: She ___ write a story. (kan)","can"],["Fill in can or can’t: The team ___ win the match. (kan)","can"],["Fill in can or can’t: He ___ help us. (kan)","can"],["Fill in can or can’t: I ___ make a sandwich. (kan)","can"],["Fill in can or can’t: They ___ travel by bus. (kunnen)","can"],["Fill in can or can’t: I ___ swim. (kan niet)","can't"],["Fill in can or can’t: She ___ play the piano. (kan niet)","can't"],["Fill in can or can’t: He ___ ride a horse. (kan niet)","can't"],["Fill in can or can’t: They ___ speak French. (kunnen niet)","can't"],["Fill in can or can’t: We ___ lift the box. (kunnen niet)","can't"],["Fill in can or can’t: You ___ park here. (mag niet)","can't"],["Fill in can or can’t: The baby ___ walk. (kan niet)","can't"],["Fill in can or can’t: My brother ___ drive a car. (kan niet)","can't"],["Fill in can or can’t: Penguins ___ fly. (kunnen niet)","can't"],["Fill in can or can’t: Fish ___ climb trees. (kunnen niet)","can't"],["Fill in can or can’t: You ___ eat in the library. (mag niet)","can't"],["Fill in can or can’t: We ___ enter this room. (mogen niet)","can't"],["Fill in can or can’t: I ___ find my keys. (kan niet)","can't"],["Fill in can or can’t: Liam ___ see the screen. (kan niet)","can't"],["Fill in can or can’t: Emma ___ hear the music. (kan niet)","can't"],["Fill in can or can’t: The dog ___ talk. (kan niet)","can't"],["Fill in can or can’t: They ___ come today. (kunnen niet)","can't"],["Fill in can or can’t: Mia ___ play chess. (kan niet)","can't"],["Fill in can or can’t: You ___ use your phone during the test. (mag niet)","can't"],["Fill in can or can’t: We ___ touch the painting. (mogen niet)","can't"],["Fill in can or can’t: She ___ carry the heavy bag. (kan niet)","can't"],["Fill in can or can’t: The team ___ practise today. (kan niet)","can't"],["Fill in can or can’t: He ___ open the door. (kan niet)","can't"],["Fill in can or can’t: I ___ answer this question. (kan niet)","can't"],["Fill in can or can’t: They ___ stay after school. (mogen niet)","can't"],["Make a question: You can swim.","Can you swim?"],["Make a question: She can ride a bike.","Can she ride a bike?"],["Make a question: He can play football.","Can he play football?"],["Make a question: They can speak English.","Can they speak English?"],["Make a question: We can start now.","Can we start now?"],["Make a question: I can sit here.","Can I sit here?"],["Make a question: Your sister can dance.","Can your sister dance?"],["Make a question: The dog can jump.","Can the dog jump?"],["Make a question: You can help me.","Can you help me?"],["Make a question: Sam can sing.","Can Sam sing?"],["Make a question: The children can play outside.","Can the children play outside?"],["Make a question: She can cook.","Can she cook?"],["Make a question: We can take a photo.","Can we take a photo?"],["Make a question: They can visit the castle.","Can they visit the castle?"],["Make a question: He can play chess.","Can he play chess?"],["Make a question: You can open the door.","Can you open the door?"],["Make a question: Mia can read this book.","Can Mia read this book?"],["Make a question: I can use your pen.","Can I use your pen?"],["Make a question: The bird can fly.","Can the bird fly?"],["Make a question: You can come tomorrow.","Can you come tomorrow?"],["Make the sentence negative: I can read this map.","I can't read this map."],["Make the sentence negative: He can ride a bike.","He can't ride a bike."],["Make the sentence negative: She can play tennis.","She can't play tennis."],["Make the sentence negative: We can leave now.","We can't leave now."],["Make the sentence negative: They can speak Spanish.","They can't speak Spanish."],["Make the sentence negative: You can park here.","You can't park here."],["Make the sentence negative: The baby can walk.","The baby can't walk."],["Make the sentence negative: My sister can sing.","My sister can't sing."],["Make the sentence negative: Sam can swim.","Sam can't swim."],["Make the sentence negative: Mia can drive a car.","Mia can't drive a car."],["Make the sentence negative: The dog can jump.","The dog can't jump."],["Make the sentence negative: The children can play outside.","The children can't play outside."],["Make the sentence negative: She can open the box.","She can't open the box."],["Make the sentence negative: He can write a story.","He can't write a story."],["Make the sentence negative: They can see the castle.","They can't see the castle."],["Make the sentence negative: You can use your phone.","You can't use your phone."],["Make the sentence negative: We can visit the museum.","We can't visit the museum."],["Make the sentence negative: My father can play the guitar.","My father can't play the guitar."],["Make the sentence negative: I can hear the music.","I can't hear the music."],["Make the sentence negative: They can come tomorrow.","They can't come tomorrow."],["Give a short answer (Yes, use I): Can you swim?","Yes, I can."],["Give a short answer (No, use I): Can you fly?","No, I can't."],["Give a short answer (Yes): Can she dance?","Yes, she can."],["Give a short answer (No): Can he cook?","No, he can't."],["Give a short answer (Yes): Can they play football?","Yes, they can."],["Give a short answer (No, use we): Can we leave now?","No, we can't."],["Give a short answer (Yes, use it): Can the dog jump?","Yes, it can."],["Give a short answer (No, use it): Can a penguin fly?","No, it can't."],["Give a short answer (Yes): Can he speak English?","Yes, he can."],["Give a short answer (No): Can she ride a horse?","No, she can't."]]};
+const SEEN_KEY='engliforce_m3_seen_v1';
+const PROGRESS_KEY='hero_progress_t3'; // Keep backwards compatibility with the old Mission 3 page.
+const RESULTS_KEY='engliforce_m3_test_results_v1';
+const $=id=>document.getElementById(id);
+const allTopics=[...VOCAB_TOPICS.map(v=>({...v,key:'v_'+v.id,category:'Vocabulary',url:'m1t3_vocab_theme_3.html'})),...GRAMMAR.map(g=>({...g,key:'g_'+g.id,category:'Grammar'}))];
+const topicsByKey=Object.fromEntries(allTopics.map(t=>[t.key,t]));
+const oldTopics={g_t3g3:{name:'Plurals - Part 2 (vorige versie)',retired:true},g_t3g5:{name:'Have / Have got (vorige versie)',retired:true}};
+function topicInfo(key){return topicsByKey[key]||oldTopics[key]||{name:key,retired:true};}
+function safeGet(key,backup) { try {let parsed=JSON.parse(localStorage.getItem(key));return parsed===null?backup:parsed;}catch {return backup;} }
+function safeSet(key,v) { try { localStorage.setItem(key,JSON.stringify(v));return true; } catch { return false; } }
+function readResults() {const s=safeGet(RESULTS_KEY,[]);return Array.isArray(s)?s.filter(r=>r&&typeof r==='object'&&Array.isArray(r.topics)):[];}
+function buildSwitches() {allTopics.forEach(topic=>{const label=document.createElement('label');label.className='switch-line';let input=document.createElement('input');input.type='checkbox';input.value=topic.key;input.checked=true;input.setAttribute('aria-label',topic.name+' kiezen');input.addEventListener('change',updatePool);let sw=document.createElement('span');sw.className='switch-ui';sw.setAttribute('aria-hidden','true');let labelText=document.createElement('span');labelText.className='switch-label';labelText.textContent=(topic.icon?topic.icon+' ':'')+topic.name;let sub=document.createElement('small');sub.textContent=(BANK[topic.key]?.length||0)+' questions';labelText.append(sub);label.append(input,sw,labelText);$(topic.category==='Vocabulary'?'vocab-switches':'grammar-switches').appendChild(label);});}
+function selectedKeys() {return [...document.querySelectorAll('.switch-line input:checked')].map(x=>x.value);}
+function shuffle(array) {const a=[...array];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function vocabVariants(en){
+ const a=[en];if(en.endsWith(' (to)')){const base=en.slice(0,-5);a.push(base,'to '+base);}
+ const match=en.match(/^(.*?) \((UK|GB)\)$/);if(match)a.push(match[1],match[2]);return a;
+}
+function buildBank(){
+ const bank={};
+ VOCAB_TOPICS.forEach(t=>{
+  const group=WORDS.filter(w=>w[0]===t.id),items=[];
+  group.forEach((w,i)=>{
+   const concept='word_'+t.id+'_'+i;
+   const options=[w[2],...new Set(group.filter(x=>x[2]!==w[2]&&!x[2].split(/\s*\/\s*/).some(v=>w[2].split(/\s*\/\s*/).includes(v))).map(x=>x[2]))].slice(0,4);
+   items.push({id:'v_'+t.id+'_en_'+i,topic:'v_'+t.id,type:'mc',concept,question:'What does “'+w[1]+'” mean in Dutch?',correct:w[2],options});
+   // If two words in one list have overlapping Dutch translations, accept both English answers.
+   const accepted=[...new Set(group.filter(x=>x[2].split(/\s*\/\s*/).some(v=>w[2].split(/\s*\/\s*/).includes(v))).flatMap(x=>vocabVariants(x[1])))];
+   items.push({id:'v_'+t.id+'_nl_'+i,topic:'v_'+t.id,type:'type',concept,question:'Vertaal naar het Engels: “'+w[2]+'”',correct:w[1],accepted});
+  });bank['v_'+t.id]=items;
+ });
+ GRAMMAR.forEach(g=>bank['g_'+g.id]=(GRAMMAR_BANK[g.id]||[]).map((row,i)=>({id:'g_'+g.id+(g.id==='t3g6'?'_v2_':'_')+i,topic:'g_'+g.id,type:'type',concept:'grammar_'+g.id+'_'+i,question:row[0],correct:row[1],accepted:row[2]||[]})));
+ return bank;
+}
+const BANK=buildBank();
+function priorSeen() {
+  const stored=safeGet(SEEN_KEY,{});
+  const history=readResults();let seen={};
+  if(stored&&typeof stored==='object'&&!Array.isArray(stored)){
+    for(const [id,o] of Object.entries(stored))if(o&&typeof o.n==='number'&&o.n>=1)seen[id]={n:o.n,last:Number(o.last)||0};
+  }
+  // Fallback for old stored results without seen records, avoiding false repeats after upgrades.
+  for(const r of history){let t=Date.parse(r.date)||0;for(const item of r.items||[]){
+    if(item&&typeof item.id==='string'&&!seen[item.id])seen[item.id]={n:1,last:t};
+  }}
+  return seen;
+}
+function seenCounts(keys){const old=priorSeen();return keys.map(k=>({key:k,total:BANK[k]?.length||0,unseen:(BANK[k]||[]).filter(q=>!old[q.id]).length}));}
+function updatePool() {
+ const keys=selectedKeys();let stats=seenCounts(keys),total=stats.reduce((n,x)=>n+x.total,0),unseen=stats.reduce((n,x)=>n+x.unseen,0),requested=Number($('question-count').value);
+ $('question-pool-count').textContent=`${total.toLocaleString('nl-NL')} questions · ${unseen.toLocaleString('nl-NL')} new`;
+ $('selection-msg').textContent=keys.length?`Selected: ${keys.length} ${keys.length===1?'topic':'topics'}. ${Math.min(requested,total)} questions in your test.`:'Choose at least one topic.';
+ $('question-repeat-info').textContent=!keys.length?'Kies een of meer onderwerpen.':unseen>=requested?`Nog ${unseen} vragen die je nooit eerder hebt gezien. Je volgende toets gebruikt uitsluitend ongeziene vragen.`:unseen>0?`Nog ${unseen} nieuwe vragen beschikbaar. De overige ${Math.max(0,Math.min(requested,total)-unseen)} vragen moeten worden herhaald. Oudere vragen krijgen voorrang.`:`Je hebt alle ${total} vraagvarianten uit deze selectie al eens gehad. De generator begint met de vragen die je het langst niet hebt gezien.`;
+ $('start-test').disabled=total===0;
+}
+function makeQuestions(keys,n) {
+ const seen=priorSeen();
+ const conceptVisits={};
+ for(const k of keys)for(const q of BANK[k]||[])if(seen[q.id]){
+    let old=conceptVisits[q.concept]||{n:0,last:0};old.n+=seen[q.id].n;old.last=Math.max(old.last,seen[q.id].last);conceptVisits[q.concept]=old;
+ }
+ const available=Object.fromEntries(keys.map(k=>[k,[...BANK[k]]]));
+ let list=[],localConcepts={},keyOrder=shuffle(keys);
+ while(list.length<n){
+   let progressed=false;
+   for(const key of keyOrder){
+     let pool=available[key];if(!pool||!pool.length)continue;
+     let best=-Infinity,candidates=[];
+     for(const q of pool){
+       let seenQ=seen[q.id];let prior=conceptVisits[q.concept]||{n:0,last:0};
+       // Primary rule: unseen exact questions before any repeats; secondary: unused concepts.
+       // The local term ensures the same word/grammar concept isn't repeated within one test where possible.
+       let rank=(seenQ?0:1000000)-((prior.n||0)+(localConcepts[q.concept]||0)*8)*1000-(seenQ?Math.min(seenQ.n,99)*100:0);
+       if(rank>best){best=rank;candidates=[q];}else if(rank===best)candidates.push(q);
+     }
+     if(!candidates.length)continue;
+     let q=candidates[Math.floor(Math.random()*candidates.length)];
+     pool.splice(pool.indexOf(q),1);list.push(q);localConcepts[q.concept]=(localConcepts[q.concept]||0)+1;
+     progressed=true;
+     if(list.length>=n)break;
+   }
+   if(!progressed)break;
+   keyOrder=shuffle(keys);
+ }
+ return list.map(q=>({...q,options:q.type==='mc'?shuffle(q.options):undefined}));
+}
+let current=[],answers=[],index=0,startedAt=0,latestResult=null;
+function showTestView(section) {['test-setup','test-taking','test-results','test-history'].forEach(id=>$(id).hidden=(id!==section));$('test-panel').scrollIntoView({behavior:'smooth',block:'start'});}
+function startTest() {const keys=selectedKeys(),total=keys.reduce((n,k)=>n+(BANK[k]?.length||0),0);if(!total)return;const qty=Math.min(Number($('question-count').value),total);current=makeQuestions(keys,qty);answers=Array(current.length).fill(null);index=0;startedAt=Date.now();showTestView('test-taking');showQuestion();}
+function showQuestion() {let q=current[index];$('question-progress-label').textContent=`Question ${index+1} of ${current.length}`;$('question-subject-label').textContent=topicsByKey[q.topic].name;$('question-progress-bar').style.width=((index+1)/current.length*100)+'%';const card=$('question-card');card.replaceChildren();let cat=document.createElement('div');cat.className='question-label';cat.textContent=topicsByKey[q.topic].category.toUpperCase();let text=document.createElement('div');text.className='question-text';text.textContent=q.question;card.append(cat,text);if(q.type==='mc'){let list=document.createElement('div');list.className='answer-list';q.options.forEach(option=>{let line=document.createElement('label');line.className='answer-option';let inp=document.createElement('input');inp.type='radio';inp.name='question-answer';inp.value=option;inp.checked=answers[index]===option;inp.addEventListener('change',()=>answers[index]=option);let sp=document.createElement('span');sp.textContent=option;line.append(inp,sp);list.append(line);});card.append(list);}else {let input=document.createElement('input');input.className='answer-type';input.type='text';input.lang='en';input.autocomplete='off';input.spellcheck=false;input.placeholder='Type your answer here';input.value=answers[index]||'';input.addEventListener('input',()=>answers[index]=input.value);card.append(input);} $('previous-question').disabled=index===0;$('next-question').textContent=index===current.length-1?'FINISH TEST':'NEXT QUESTION';}
+function normalise(s) {return String(s??'').normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.?!]+$/g,'').replace(/\s+/g,' ');}
+function expandNegative(s){return normalise(s).replace(/\b(haven't|hasn't|don't|doesn't|isn't|aren't)\b/g,m=>({"haven't":"have not","hasn't":"has not","don't":"do not","doesn't":"does not","isn't":"is not","aren't":"are not"}[m]));}
+function mark(q,a){
+ const isCan=q.topic==='g_t3g_can_cant';
+ const norm=x=>{let t=expandNegative(x);if(isCan)t=t.replace(/\bcan't\b/g,'cannot').replace(/\bcan not\b/g,'cannot').replace(/,/g,'').trim();return t;};
+ return [q.correct,...(q.accepted||[])].some(x=>norm(x)===norm(a));
+}
+function nextQuestion(){if(index===current.length-1){finishTest();return;}index++;showQuestion();}
+function finishTest(){let unanswered=answers.filter(a=>a===null||String(a).trim()==='').length;if(unanswered&&!confirm(`Je hebt ${unanswered} ${unanswered===1?'vraag':'vragen'} niet ingevuld. Toch nakijken?`))return;let perTopic={};let items=current.map((q,i)=>{let ok=mark(q,answers[i]);perTopic[q.topic]??={score:0,total:0};perTopic[q.topic].total++;if(ok)perTopic[q.topic].score++;return {id:q.id,topic:q.topic,question:q.question,answer:answers[i]??'',correct:q.correct,ok};});let score=items.filter(x=>x.ok).length;const result={id:'test_'+Date.now()+'_'+Math.random().toString(36).slice(2,9),date:new Date().toISOString(),score,total:items.length,topics:Object.keys(perTopic).map(key=>({key,...perTopic[key]})),items,chosen:selectedKeys(),durationSeconds:Math.max(0,Math.floor((Date.now()-startedAt)/1000))};latestResult=result;const usage=priorSeen();const stamp=Date.now();for(const q of current){const u=usage[q.id]||{n:0,last:0};usage[q.id]={n:u.n+1,last:stamp};}if(!safeSet(SEEN_KEY,usage))alert('De vraaggeschiedenis kon niet worden opgeslagen.');let saved=readResults();saved.unshift(result);saved=saved.slice(0,200);if(!safeSet(RESULTS_KEY,saved))alert('Let op: het resultaat kon niet worden opgeslagen op dit apparaat. Maak eventueel een screenshot.');renderResult(result);showTestView('test-results');}
+function renderResult(result) {const out=$('results-content');out.replaceChildren();let head=document.createElement('div');head.className='results-head';let score=document.createElement('strong');score.textContent=`${Math.round(result.score/result.total*100)}%`;let p=document.createElement('p');p.textContent=`${result.score} of ${result.total} correct answers`;head.append(score,p);out.append(head);let sub=document.createElement('h3');sub.className='section-sub';sub.textContent='Your score by topic';out.append(sub);let grid=document.createElement('div');grid.className='result-grid';for(let t of result.topics){let topic=topicInfo(t.key);let percent=Math.round(t.score/t.total*100);let row=document.createElement('div');row.className='result-topic';let title=document.createElement('div');title.className='result-topic-title';let name=document.createElement('strong');name.textContent=topic.name;let points=document.createElement('span');points.textContent=`${t.score}/${t.total} · ${percent}%`;title.append(name,points);let bar=document.createElement('div');bar.className='meter';let fill=document.createElement('div');fill.style.width=percent+'%';bar.append(fill);row.append(title,bar);let tip=document.createElement('p');tip.style.fontSize='.9rem';tip.textContent=percent>=80?'Great work!':percent>=60?'Nearly there. Keep practising.':'Extra practice will help you.';row.append(tip);if(!topic.retired){let a=document.createElement('a');a.className='action-btn';a.href=topic.url;a.target='_blank';a.rel='noopener';a.textContent='PRACTISE';row.append(a);}grid.append(row);}out.append(grid);const details=document.createElement('details');let summary=document.createElement('summary');summary.textContent='Review your answers';let holder=document.createElement('div');result.items.forEach((q,i)=>{let div=document.createElement('div');div.className='review-item';let title=document.createElement('div');title.textContent=`${i+1}. ${q.question}`;let answer=document.createElement('div');answer.textContent='Your answer: '+(q.answer||'Not answered');let right=document.createElement('div');right.textContent=(q.ok?'✅ Correct':'❌ Correct answer: '+q.correct);if(!q.ok)right.style.color='#ffd0bd';div.append(title,answer,right);holder.append(div);});details.append(summary,holder);out.append(details);}
+function renderHistory(){const out=$('history-content');out.replaceChildren();let results=readResults();if(!results.length){let p=document.createElement('p');p.className='empty';p.textContent='You have not completed a practice test yet.';out.append(p);return;}let wrap=document.createElement('div');wrap.className='table-wrap';let table=document.createElement('table');let thead=document.createElement('thead');let head=document.createElement('tr');['Date','Score','Questions','Topics','Details'].forEach(x=>{let th=document.createElement('th');th.textContent=x;head.append(th);});thead.append(head);table.append(thead);let tbody=document.createElement('tbody');results.forEach(result=>{let tr=document.createElement('tr');const values=[new Date(result.date).toLocaleString('nl-NL'),Math.round(result.score/result.total*100)+'%',`${result.score} / ${result.total}`,result.topics.map(t=>topicInfo(t.key).name).join(', ')];values.forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.append(td);});let td=document.createElement('td');let btn=document.createElement('button');btn.type='button';btn.className='action-btn';btn.textContent='VIEW';btn.addEventListener('click',()=>{latestResult=result;renderResult(result);showTestView('test-results');});td.append(btn);tr.append(td);tbody.append(tr);});table.append(tbody);wrap.append(table);out.append(wrap);let p=document.createElement('p');p.className='privacy';p.textContent=`${results.length} saved ${results.length===1?'result':'results'} on this device (maximum 200).`;out.append(p);}
+function exportHistory(){const content=JSON.stringify({app:'engliforce-mission-3',version:1,exportedAt:new Date().toISOString(),results:readResults(),seen:priorSeen()},null,2);const blob=new Blob([content],{type:'application/json'});let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='engliforce-mission-3-results.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),500);}
+async function importHistory(e){const file=e.target.files?.[0];if(!file)return;try{if(file.size>5_000_000)throw Error('This file is too large.');let imported=JSON.parse(await file.text());if(imported.app!=='engliforce-mission-3'||!Array.isArray(imported.results))throw Error('This is not a Mission 3 results export.');let incoming=imported.results.filter(r=>r&&typeof r.id==='string'&&typeof r.date==='string'&&typeof r.score==='number'&&typeof r.total==='number'&&r.total>0&&r.score>=0&&r.score<=r.total&&Array.isArray(r.topics)&&Array.isArray(r.items));let combined=[...readResults(),...incoming];let unique=new Map(combined.map(r=>[r.id,r]));let output=[...unique.values()].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,200);if(!safeSet(RESULTS_KEY,output))throw Error('Browser storage is unavailable.');if(imported.seen&&typeof imported.seen==='object'&&!Array.isArray(imported.seen)){const known=priorSeen();for(const [id,u] of Object.entries(imported.seen))if(u&&typeof u.n==='number'&&u.n>=1){const old=known[id];known[id]={n:Math.max(old?.n||0,u.n),last:Math.max(old?.last||0,Number(u.last)||0)};}safeSet(SEEN_KEY,known);}renderHistory();alert(`${incoming.length} results read. Your history now contains ${output.length} results.`);}catch(err){alert('Import failed: '+err.message);}finally{e.target.value='';}}
+function goSetup(){showTestView('test-setup');updatePool();}
+
+function initTestGenerator(){
+ buildSwitches();
+ updatePool();
+ $('question-count').addEventListener('change',updatePool);
+ $('start-test').addEventListener('click',startTest);
+ $('view-history').addEventListener('click',()=>{renderHistory();showTestView('test-history');});
+ $('previous-question').addEventListener('click',()=>{index=Math.max(0,index-1);showQuestion();});
+ $('next-question').addEventListener('click',nextQuestion);
+ $('stop-test').addEventListener('click',()=>{if(confirm('Stop this test without saving a score?'))goSetup();});
+ $('new-test').addEventListener('click',goSetup);
+ $('results-history').addEventListener('click',()=>{renderHistory();showTestView('test-history');});
+ $('history-back').addEventListener('click',goSetup);
+ $('export-history').addEventListener('click',exportHistory);
+ $('import-history-button').addEventListener('click',()=>$('import-history').click());
+ $('import-history').addEventListener('change',importHistory);
+ $('clear-history').addEventListener('click',()=>{
+   if(confirm('Delete all saved Mission 3 results AND question history on this device?')){
+     try{localStorage.removeItem(RESULTS_KEY);localStorage.removeItem(SEEN_KEY);}catch{}
+     renderHistory();updatePool();
+   }
+ });
+}
+initTestGenerator();
+
+</script>
+</body>
+</html>
