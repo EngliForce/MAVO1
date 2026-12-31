@@ -1,0 +1,154 @@
+/* EngliForce Academy – Mission 3 grammar. One shared visual system for the overview,
+   all seven lesson pages, and Unit Review. The existing lesson logic is untouched. */
+:root {
+  color-scheme: dark;
+  --ef-m3-red: #c62828;
+  --ef-m3-red-dark: #b71c1c;
+  --ef-m3-accent: #ff8585;
+  --ef-m3-gold: #ffb703;
+  --ef-m3-background: #080808;
+  --ef-m3-panel: #202020;
+  --ef-m3-border: #3b3b3b;
+  --ef-m3-text: #f5f5f5;
+  --ef-m3-muted: #dedede;
+  --ef-m3-heading: Impact, 'Arial Narrow', sans-serif;
+  --ef-m3-body: 'Trebuchet MS', Arial, sans-serif;
+  --ef-m3-width: 1000px;
+}
+html { min-height:100%; background:var(--ef-m3-background); }
+body.ef-grammar-page, body.ef-grammar-page *, body.ef-grammar-page *::before, body.ef-grammar-page *::after {box-sizing:border-box}
+body.ef-grammar-page {
+  display:block; height:auto; min-height:100vh; margin:0; padding:0; overflow-x:hidden; overflow-y:auto;
+  font:1rem/1.6 var(--ef-m3-body); color:var(--ef-m3-text);
+  background:radial-gradient(ellipse at 50% 20%,#202020 0%,#080808 78%);
+}
+.ef-grammar-page [hidden] {display:none!important}
+.ef-grammar-page .ef-grammar-header {
+  width:100%; min-height:180px; margin:0; padding:2.5rem 1rem;
+  background:var(--ef-m3-red); color:#fff; text-align:center;
+  clip-path:polygon(0 0,100% 0,100% 85%,0 100%);
+  border:0; border-bottom:5px solid var(--ef-m3-gold);
+  box-shadow:0 10px 30px #0008;
+}
+.ef-grammar-page .ef-grammar-header h1 {
+  margin:0; padding:0; font:3.5rem/1.12 var(--ef-m3-heading);
+  letter-spacing:3px; color:#fff; text-transform:uppercase;
+  text-shadow:4px 4px 0 var(--ef-m3-red-dark);
+}
+.ef-grammar-page .ef-grammar-header p {
+  margin:5px 0 14px; padding:0; font:700 1.2rem/1.25 var(--ef-m3-body);
+  color:#fff; text-transform:uppercase; letter-spacing:1px;
+}
+.ef-grammar-page .ef-grammar-main {
+  width:100%; max-width:var(--ef-m3-width); margin:20px auto; padding:20px;
+  text-align:left; min-width:0;
+}
+.ef-grammar-page .ef-grammar-nav {
+  width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  gap:12px; margin:30px auto 0; padding:0;
+}
+.ef-grammar-page .ef-grammar-nav a {
+  display:inline-flex; align-items:center; justify-content:center; width:auto; min-height:52px;
+  max-width:100%; margin:0; padding:11px 19px; border:0; border-bottom:4px solid #871717;
+  border-radius:12px; background:var(--ef-m3-border); color:#fff;
+  text-align:center; text-decoration:none; font:1.3rem/1.3 var(--ef-m3-heading); letter-spacing:.5px;
+  transition:background .18s, transform .18s;
+}
+.ef-grammar-page .ef-grammar-nav a:hover {background:var(--ef-m3-red-dark); transform:translateY(-2px)}
+.ef-grammar-page .ef-grammar-nav.ef-bottom-nav {margin:30px auto 0}
+.ef-grammar-page .ef-grammar-divider {
+  height:4px; background:linear-gradient(90deg,transparent,var(--ef-m3-red),transparent);
+  margin:60px 0 20px; border-radius:2px; box-shadow:0 0 15px var(--ef-m3-red);
+}
+.ef-grammar-page .ef-grammar-title {
+  color:var(--ef-m3-accent); font:2.1rem/1.22 var(--ef-m3-heading); letter-spacing:1px;
+  text-align:center; text-transform:uppercase; margin:0 0 8px; padding:0; border:none;
+}
+.ef-grammar-page .ef-grammar-intro {
+  max-width:720px; margin:0 auto 10px; padding:0; text-align:center; color:var(--ef-m3-muted);
+  font:1.13rem/1.6 var(--ef-m3-body);
+}
+.ef-grammar-page .ef-lesson-content {margin:30px 0 0; min-width:0;}
+.ef-grammar-page .ef-lesson-content > section {
+  max-width:100%; min-width:0; padding:24px; margin:0 0 25px; border:3px solid var(--ef-m3-border);
+  border-radius:20px; background:var(--ef-m3-panel); color:var(--ef-m3-text);
+  overflow-x:auto; box-shadow:none; text-align:left;
+}
+.ef-grammar-page .ef-lesson-content > section > h2 {
+  color:var(--ef-m3-accent); font:700 1.85rem/1.3 var(--ef-m3-body); margin:0 0 20px;
+  text-align:center; overflow-wrap:anywhere; letter-spacing:normal; text-transform:none;
+}
+.ef-grammar-page .ef-lesson-content section h3 {color:var(--ef-m3-accent);font:700 1.25rem/1.4 var(--ef-m3-body)}
+.ef-grammar-page .ef-lesson-content .tip,
+.ef-grammar-page .ef-lesson-content .rule,
+.ef-grammar-page .ef-lesson-content .example {
+  color:var(--ef-m3-text); background:#2c1c1c; border:1px solid #734141;
+  border-left:5px solid var(--ef-m3-red); border-radius:11px; box-shadow:none;
+  padding:16px; max-width:100%; line-height:1.6; text-align:left;
+}
+.ef-grammar-page .ef-lesson-content .tip {width:100%; margin:15px auto;}
+.ef-grammar-page .ef-lesson-content .tip > :first-child,
+.ef-grammar-page .ef-lesson-content .example > :first-child {margin-top:0}
+.ef-grammar-page .ef-lesson-content .tip > :last-child,
+.ef-grammar-page .ef-lesson-content .example > :last-child {margin-bottom:0}
+.ef-grammar-page .ef-lesson-content table {max-width:100%; min-width:0; margin:20px auto; color:var(--ef-m3-text); border-collapse:collapse; background:#191919}
+.ef-grammar-page .ef-lesson-content th {background:var(--ef-m3-red-dark);color:#fff;font-weight:700}
+.ef-grammar-page .ef-lesson-content td {background:#191919;color:var(--ef-m3-text)}
+.ef-grammar-page .ef-lesson-content tr:nth-child(even) td {background:#252525}
+.ef-grammar-page .ef-lesson-content th,.ef-grammar-page .ef-lesson-content td {padding:10px 12px;border:1px solid #494949;text-align:center;overflow-wrap:anywhere}
+.ef-grammar-page .ef-lesson-content .table-wrap,.ef-grammar-page .ef-lesson-content .table-column {min-width:0;max-width:100%;overflow-x:auto}
+.ef-grammar-page .ef-lesson-content img {max-width:100%;height:auto}
+.ef-grammar-page .ef-lesson-content iframe {display:block;max-width:100%;width:min(100%,560px);height:auto;aspect-ratio:16/9;border:0;margin:auto}
+.ef-grammar-page .ef-lesson-content .video-card {max-width:100%;min-width:0;flex:1 1 350px}
+.ef-grammar-page .ef-lesson-content .video-row {max-width:100%;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:20px}
+.ef-grammar-page .ef-lesson-content .toggle-button {display:inline-flex;justify-content:center;align-items:center;margin:5px 7px 5px 0;border-radius:10px;padding:11px 17px;border:none;border-bottom:3px solid #871717;background:var(--ef-m3-red-dark);font:700 1rem/1.4 var(--ef-m3-body);color:#fff}
+.ef-grammar-page .ef-lesson-content .ef-pickle-grid,
+.ef-grammar-page .ef-lesson-content .pickles {
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));
+  gap:20px!important;margin:24px 0!important;align-items:stretch;
+}
+.ef-grammar-page .ef-lesson-content .pickle,
+.ef-grammar-page .ef-lesson-content .pickle-card {
+  width:100%; min-width:0; max-width:none; min-height:130px; margin:0; padding:18px 12px; border:3px solid var(--ef-m3-border);
+  border-radius:20px; background:var(--ef-m3-panel); color:#f8fafc; box-shadow:none;
+  text-align:center; text-decoration:none; font:700 1.15rem/1.4 var(--ef-m3-body); cursor:pointer;
+  transition:border-color .2s,transform .2s,background .2s;
+}
+.ef-grammar-page .ef-lesson-content .pickle:hover,
+.ef-grammar-page .ef-lesson-content .pickle-card:hover {border-color:var(--ef-m3-accent);transform:translateY(-3px);background:#292323;color:#fff;box-shadow:none}
+.ef-grammar-page .ef-lesson-content .pickle small,
+.ef-grammar-page .ef-lesson-content .pickle-card span {color:var(--ef-m3-muted);font:400 1rem/1.4 var(--ef-m3-body);display:block;margin-top:8px;}
+.ef-grammar-page .ef-lesson-content .pickle > span {display:block;font-size:2rem;line-height:1.2;margin-bottom:8px}
+.ef-grammar-page .ef-lesson-content .exercise {border:2px solid var(--ef-m3-red);background:#161616}
+.ef-grammar-page :is(a,button,input,select):focus-visible {outline:3px solid var(--ef-m3-gold);outline-offset:3px}
+.ef-grammar-page .ef-grammar-footer {
+  color:#b8b8b8;background:transparent;border:0;padding:20px 12px 35px;margin:0;
+  text-align:center;font: .95rem/1.5 var(--ef-m3-body);
+}
+.ef-grammar-page .ef-grammar-footer p {margin:0;padding:0;color:inherit;font:inherit;}
+.ef-grammar-page .ef-lesson-content > .container {width:100%;max-width:var(--ef-m3-width);margin:0 auto;padding:24px;background:var(--ef-m3-panel);border:3px solid var(--ef-m3-border);border-radius:20px;box-shadow:none}
+.ef-grammar-page .ef-lesson-content #main-menu h1 {font:700 1.85rem/1.3 var(--ef-m3-body);color:var(--ef-m3-accent);margin:0 0 10px}
+.ef-grammar-page .ef-lesson-content #main-menu .subtitle {font-size:1rem}
+.ef-grammar-page .ef-lesson-content #main-menu h3 {font-size:1rem;}
+.ef-grammar-page .ef-lesson-content .item-label {font-size:1rem;line-height:1.3}
+.ef-grammar-page .ef-lesson-content .item-row {padding:12px;min-height:44px}
+.ef-grammar-page .ef-lesson-content .mode-selector button {font-size:.95rem;padding:10px}
+.ef-grammar-page .ef-lesson-content .start-btn {font:1.3rem/1.3 var(--ef-m3-heading);letter-spacing:.5px}
+@media (max-width:610px) {
+  .ef-grammar-page .ef-grammar-header {padding:2.2rem 1rem;min-height:unset}
+  .ef-grammar-page .ef-grammar-header h1 {font-size:clamp(2rem,9vw,3.1rem);letter-spacing:1.5px}
+  .ef-grammar-page .ef-grammar-header p {font-size:1rem}
+  .ef-grammar-page .ef-grammar-main {padding:17px 14px;margin:4px auto}
+  .ef-grammar-page .ef-grammar-nav {margin-top:15px;gap:9px}
+  .ef-grammar-page .ef-grammar-nav a {font-size:1.1rem;min-height:46px;padding:10px 13px}
+  .ef-grammar-page .ef-grammar-divider {margin:35px 0 17px}
+  .ef-grammar-page .ef-grammar-title {font-size:1.95rem}
+  .ef-grammar-page .ef-lesson-content {margin-top:23px}
+  .ef-grammar-page .ef-lesson-content > section,.ef-grammar-page .ef-lesson-content > .container {padding:16px;margin-bottom:16px}
+  .ef-grammar-page .ef-lesson-content > section > h2 {font-size:1.5rem}
+  .ef-grammar-page .ef-lesson-content th,.ef-grammar-page .ef-lesson-content td {padding:7px}
+  .ef-grammar-page .ef-lesson-content .selection-list {grid-template-columns:1fr}
+  .ef-grammar-page .ef-lesson-content .item-label {font-size:.95rem}
+  .ef-grammar-page .ef-lesson-content .ef-pickle-grid,.ef-grammar-page .ef-lesson-content .pickles {grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce) {.ef-grammar-page * {scroll-behavior:auto!important;transition:none!important}}
